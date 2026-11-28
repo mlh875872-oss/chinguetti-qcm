@@ -2982,6 +2982,7 @@ var score=0, mistakes=[0,0,0], levelStars=[0,0,0], sel=null, done=0;
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function toast(id,cls,msg){var t=document.getElementById(id);t.className='toast '+cls;t.innerHTML=msg}
 function addScore(n){score+=n;document.getElementById('score').textContent=score}
+function drawStars(){var f=function(n){return '\u2605'.repeat(n)+'\u2606'.repeat(3-n)};document.getElementById('stars').innerHTML=f(levelStars[0])+' '+f(levelStars[1])+' '+f(levelStars[2])}
 
 /* LEVEL 1 */
 var order=shuf(CHIPS.map(function(c,i){return i}));
@@ -3015,7 +3016,7 @@ document.querySelectorAll('.country').forEach(function(p){
       toast('toast1','ok','✔ أحسنت! '+chip.ex);
       sel=null;document.body.classList.remove('armed');
       done++;drawPlaced();
-      if(done===CHIPS.length){levelStars[0]=mistakes[0]===0?3:(mistakes[0]<=2?2:1);setTimeout(function(){startLevel(2)},1400)}
+      if(done===CHIPS.length){levelStars[0]=mistakes[0]===0?3:(mistakes[0]<=2?2:1);drawStars();setTimeout(function(){startLevel(2)},1400)}
     }else{
       p.classList.add('miss');setTimeout(function(){p.classList.remove('miss')},700);
       if(!chip.tried){mistakes[0]++;chip.tried=true}
@@ -3044,7 +3045,7 @@ function buildRank(){
         var r=document.createElement('div');r.className='rank-item';
         r.innerHTML='<div class="rank-n">'+picked.length+'</div><div><b>'+CN[k]+'</b>'+(picked.length===1?' — الأكثر إنتاجًا':(picked.length===5?' — الأقل إنتاجًا':''))+'</div>';
         document.getElementById('rankList').appendChild(r);addScore(10);
-        if(picked.length===5){levelStars[1]=mistakes[1]===0?3:(mistakes[1]<=2?2:1);toast('toast2','ok','✔ '+RANK_EX);setTimeout(function(){startLevel(3)},1600)}
+        if(picked.length===5){levelStars[1]=mistakes[1]===0?3:(mistakes[1]<=2?2:1);drawStars();toast('toast2','ok','✔ '+RANK_EX);setTimeout(function(){startLevel(3)},1600)}
       }else{
         mistakes[1]++;b.classList.add('sel');setTimeout(function(){b.classList.remove('sel')},600);
         toast('toast2','ko','✘ ليس الدور الصحيح. تذكّر: المغرب أولًا، وليبيا أخيرة.');
@@ -3079,7 +3080,7 @@ function answer(right,b){
 }
 
 function finish(){
-  levelStars[2]=mistakes[2]===0?3:(mistakes[2]<=2?2:1);
+  levelStars[2]=mistakes[2]===0?3:(mistakes[2]<=2?2:1);drawStars();
   document.getElementById('lvl3').classList.add('hidden');
   document.getElementById('final').classList.remove('hidden');
   var total=levelStars[0]+levelStars[1]+levelStars[2];
