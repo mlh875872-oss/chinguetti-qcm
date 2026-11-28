@@ -18,78 +18,236 @@
 </div>
 <script>
 window.QUIZ_DATA = {
-  labels: {
-    question: 'Question',
-    good: '✔ Bonne réponse !',
-    bad: '✘ Mauvaise réponse',
-    next: 'Question suivante',
-    result: 'Voir le résultat',
-    restart: 'Recommencer le quiz',
-    m1: 'Parfait ! Tu connais les 7 rôles du présent 🎉',
-    m2: 'Très bien ! Revois les rôles qui t\'ont manqué.',
-    m3: 'Pas mal. Regarde de nouveau la vidéo et réessaie.',
-    m4: 'Revois la leçon, puis retente ta chance.'
+  "labels": {
+    "question": "Question",
+    "good": "✔ Bonne réponse !",
+    "bad": "✘ Mauvaise réponse",
+    "next": "Question suivante",
+    "result": "Voir le résultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Parfait ! Tu connais les 7 rôles du présent 🎉",
+    "m2": "Très bien ! Revois les rôles qui t'ont manqué.",
+    "m3": "Pas mal. Regarde de nouveau la vidéo et réessaie.",
+    "m4": "Revois la leçon, puis retente ta chance."
   },
-  questions: [
+  "questions": [
     {
-      q: '« Le professeur explique la leçon. Les enfants jouent dans la cour. » Quel rôle du présent ?',
-      choices: ['Le présent de narration', 'Le présent d\'énonciation : ce qui se passe maintenant, comme une caméra en direct', 'Le présent à valeur de futur', 'Le présent de vérité générale'],
-      answer: 1,
-      explain: 'Le présent d\'énonciation filme le moment présent : « Je prépare mon cartable », maintenant, en direct.'
+      "q": "« Le professeur explique la leçon. Les enfants jouent dans la cour. » Quel rôle du présent ?",
+      "choices": [
+        "Le présent de narration",
+        "Le présent d'énonciation : ce qui se passe maintenant, comme une caméra en direct",
+        "Le présent à valeur de futur",
+        "Le présent de vérité générale"
+      ],
+      "answer": 1,
+      "explain": "Le présent d'énonciation filme le moment présent : « Je prépare mon cartable », maintenant, en direct."
     },
     {
-      q: '« La Terre tourne autour du Soleil. L\'eau bout à 100 °C. » Quel rôle du présent ?',
-      choices: ['Le présent d\'habitude', 'Le présent de description', 'Le présent de vérité générale : toujours vrai', 'Le présent à valeur de passé récent'],
-      answer: 2,
-      explain: 'Comme le tampon magique « toujours vrai » du scientifique : « Les poissons vivent dans l\'eau », « Un triangle possède trois côtés », « Les plantes ont besoin d\'eau et de lumière ».'
+      "q": "« La Terre tourne autour du Soleil. L'eau bout à 100 °C. » Quel rôle du présent ?",
+      "choices": [
+        "Le présent d'habitude",
+        "Le présent de description",
+        "Le présent de vérité générale : toujours vrai",
+        "Le présent à valeur de passé récent"
+      ],
+      "answer": 2,
+      "explain": "Comme le tampon magique « toujours vrai » du scientifique : « Les poissons vivent dans l'eau », « Un triangle possède trois côtés », « Les plantes ont besoin d'eau et de lumière »."
     },
     {
-      q: '« Chaque matin, Samy se lève à 7 heures. » Quel rôle du présent ?',
-      choices: ['Le présent d\'habitude : la roue qui tourne, chaque jour on recommence', 'Le présent d\'énonciation', 'Le présent de narration', 'Le présent de description'],
-      answer: 0,
-      explain: 'L\'habitude, c\'est la roue qui tourne : « Je me brosse les dents chaque soir », « Mon père prend son café tous les matins », « Nous jouons au football chaque samedi ».'
+      "q": "« Chaque matin, Samy se lève à 7 heures. » Quel rôle du présent ?",
+      "choices": [
+        "Le présent d'habitude : la roue qui tourne, chaque jour on recommence",
+        "Le présent d'énonciation",
+        "Le présent de narration",
+        "Le présent de description"
+      ],
+      "answer": 0,
+      "explain": "L'habitude, c'est la roue qui tourne : « Je me brosse les dents chaque soir », « Mon père prend son café tous les matins », « Nous jouons au football chaque samedi »."
     },
     {
-      q: '« En 1492, Christophe Colomb découvre l\'Amérique. » Pourquoi le présent pour un événement du passé ?',
-      choices: ['C\'est une erreur de grammaire', 'Le présent de narration : autrefois raconté comme maintenant, le livre qui devient film', 'Parce que Colomb est encore vivant', 'C\'est le présent d\'habitude'],
-      answer: 1,
-      explain: 'Le présent de narration fait voyager dans le passé comme si la scène se déroulait devant nous : « Le chevalier entre dans le château », « Les habitants prennent la forteresse » (Paris, 1789).'
+      "q": "« En 1492, Christophe Colomb découvre l'Amérique. » Pourquoi le présent pour un événement du passé ?",
+      "choices": [
+        "C'est une erreur de grammaire",
+        "Le présent de narration : autrefois raconté comme maintenant, le livre qui devient film",
+        "Parce que Colomb est encore vivant",
+        "C'est le présent d'habitude"
+      ],
+      "answer": 1,
+      "explain": "Le présent de narration fait voyager dans le passé comme si la scène se déroulait devant nous : « Le chevalier entre dans le château », « Les habitants prennent la forteresse » (Paris, 1789)."
     },
     {
-      q: '« Demain, je visite mon grand-père. » Quel rôle du présent ?',
-      choices: ['Le présent à valeur de futur : le calendrier qui regarde vers demain', 'Le présent de vérité générale', 'Le présent de passé récent', 'Le présent de description'],
-      answer: 0,
-      explain: 'L\'action n\'a pas encore commencé, mais elle est déjà programmée : « Ce soir, nous regardons un film », « La semaine prochaine, il passe son examen ».'
+      "q": "« Demain, je visite mon grand-père. » Quel rôle du présent ?",
+      "choices": [
+        "Le présent à valeur de futur : le calendrier qui regarde vers demain",
+        "Le présent de vérité générale",
+        "Le présent de passé récent",
+        "Le présent de description"
+      ],
+      "answer": 0,
+      "explain": "L'action n'a pas encore commencé, mais elle est déjà programmée : « Ce soir, nous regardons un film », « La semaine prochaine, il passe son examen »."
     },
     {
-      q: '« Je sors de l\'école. » (à l\'instant) Quel rôle du présent ?',
-      choices: ['Le présent d\'énonciation', 'Le présent à valeur de futur', 'Le présent à valeur de passé récent : la porte qui vient de se refermer', 'Le présent de narration'],
-      answer: 2,
-      explain: 'L\'action est terminée, mais elle est encore toute proche dans le temps : « Je sors à l\'instant », « Il arrive tout juste », « Nous terminons notre travail à l\'instant ».'
+      "q": "« Je sors de l'école. » (à l'instant) Quel rôle du présent ?",
+      "choices": [
+        "Le présent d'énonciation",
+        "Le présent à valeur de futur",
+        "Le présent à valeur de passé récent : la porte qui vient de se refermer",
+        "Le présent de narration"
+      ],
+      "answer": 2,
+      "explain": "L'action est terminée, mais elle est encore toute proche dans le temps : « Je sors à l'instant », « Il arrive tout juste », « Nous terminons notre travail à l'instant »."
     },
     {
-      q: '« Le château possède trois grandes tours. La jeune fille porte une robe bleue. » Quel rôle du présent ?',
-      choices: ['Le présent de description : le peintre et son tableau, ce que l\'on voit', 'Le présent d\'habitude', 'Le présent à valeur de futur', 'Le présent de narration'],
-      answer: 0,
-      explain: 'Le narrateur décrit tout ce qu\'on voit : « Le jardin est rempli de fleurs colorées », « Son toit est rouge ».'
+      "q": "« Le château possède trois grandes tours. La jeune fille porte une robe bleue. » Quel rôle du présent ?",
+      "choices": [
+        "Le présent de description : le peintre et son tableau, ce que l'on voit",
+        "Le présent d'habitude",
+        "Le présent à valeur de futur",
+        "Le présent de narration"
+      ],
+      "answer": 0,
+      "explain": "Le narrateur décrit tout ce qu'on voit : « Le jardin est rempli de fleurs colorées », « Son toit est rouge »."
     },
     {
-      q: 'Quelle image aide à retenir le présent de vérité générale ?',
-      choices: ['La caméra, en direct', 'Le scientifique, toujours vrai', 'La roue qui tourne', 'Le calendrier, demain'],
-      answer: 1,
-      explain: 'Les 7 rôles ont chacun leur image : la caméra (maintenant), le scientifique (toujours vrai), la roue (chaque jour), le livre qui devient film (autrefois raconté), le calendrier (demain), la porte (juste avant), le peintre (ce que l\'on voit).'
+      "q": "Quelle image aide à retenir le présent de vérité générale ?",
+      "choices": [
+        "La caméra, en direct",
+        "Le scientifique, toujours vrai",
+        "La roue qui tourne",
+        "Le calendrier, demain"
+      ],
+      "answer": 1,
+      "explain": "Les 7 rôles ont chacun leur image : la caméra (maintenant), le scientifique (toujours vrai), la roue (chaque jour), le livre qui devient film (autrefois raconté), le calendrier (demain), la porte (juste avant), le peintre (ce que l'on voit)."
     },
     {
-      q: 'Quelle image aide à retenir le présent à valeur de passé récent ?',
-      choices: ['La porte qui se referme', 'Le livre qui devient film', 'Le peintre et son tableau', 'La roue qui tourne'],
-      answer: 0,
-      explain: 'Le présent à valeur de passé récent, c\'est la porte qui vient de se refermer : l\'action vient de se produire, juste avant.'
+      "q": "Quelle image aide à retenir le présent à valeur de passé récent ?",
+      "choices": [
+        "La porte qui se referme",
+        "Le livre qui devient film",
+        "Le peintre et son tableau",
+        "La roue qui tourne"
+      ],
+      "answer": 0,
+      "explain": "Le présent à valeur de passé récent, c'est la porte qui vient de se refermer : l'action vient de se produire, juste avant."
     },
     {
-      q: 'Comment savoir quel rôle joue un verbe au présent ?',
-      choices: ['Il suffit de regarder le verbe seul', 'La valeur dépend de toute la phrase : c\'est le secret, il faut lire la phrase entière', 'C\'est toujours le présent d\'énonciation', 'On ne peut pas le savoir'],
-      answer: 1,
-      explain: 'Le secret : la valeur dépend de ce que la phrase veut exprimer. Il faut lire toute la phrase pour choisir le bon rôle.'
+      "q": "Comment savoir quel rôle joue un verbe au présent ?",
+      "choices": [
+        "Il suffit de regarder le verbe seul",
+        "La valeur dépend de toute la phrase : c'est le secret, il faut lire la phrase entière",
+        "C'est toujours le présent d'énonciation",
+        "On ne peut pas le savoir"
+      ],
+      "answer": 1,
+      "explain": "Le secret : la valeur dépend de ce que la phrase veut exprimer. Il faut lire toute la phrase pour choisir le bon rôle."
+    },
+    {
+      "q": "« Les poissons vivent dans l'eau. » Quel rôle du présent ?",
+      "choices": [
+        "Le présent de vérité générale : toujours vrai",
+        "Le présent d'énonciation",
+        "Le présent à valeur de futur",
+        "Le présent de description"
+      ],
+      "answer": 0,
+      "explain": "Comme le tampon du scientifique : c'est vrai aujourd'hui, hier et demain. Les poissons vivent dans l'eau, toujours."
+    },
+    {
+      "q": "« Je me brosse les dents chaque soir. » Quel rôle du présent ?",
+      "choices": [
+        "Le présent de narration",
+        "Le présent d'habitude : la roue qui tourne",
+        "Le présent à valeur de passé récent",
+        "Le présent de vérité générale"
+      ],
+      "answer": 1,
+      "explain": "Avec « chaque soir », l'action se répète régulièrement : c'est l'habitude, la roue qui tourne chaque jour."
+    },
+    {
+      "q": "« Le chevalier entre dans le château. » (dans un récit du passé) Quel rôle du présent ?",
+      "choices": [
+        "Le présent de narration : le livre qui devient film",
+        "Le présent d'énonciation",
+        "Le présent à valeur de futur",
+        "Le présent d'habitude"
+      ],
+      "answer": 0,
+      "explain": "Le présent de narration raconte autrefois comme si la scène se déroulait devant nous, comme un livre qui devient film."
+    },
+    {
+      "q": "« Ce soir, nous regardons un film. » Quel rôle du présent ?",
+      "choices": [
+        "Le présent de description",
+        "Le présent de vérité générale",
+        "Le présent à valeur de futur : le calendrier qui regarde vers demain",
+        "Le présent d'énonciation"
+      ],
+      "answer": 2,
+      "explain": "L'action n'a pas encore commencé, mais elle est déjà programmée pour ce soir : le présent regarde vers le futur."
+    },
+    {
+      "q": "« Il arrive tout juste. » Quel rôle du présent ?",
+      "choices": [
+        "Le présent à valeur de passé récent : la porte qui vient de se refermer",
+        "Le présent à valeur de futur",
+        "Le présent de narration",
+        "Le présent d'habitude"
+      ],
+      "answer": 0,
+      "explain": "L'action est terminée mais toute proche : il arrive juste maintenant, la porte vient de se refermer."
+    },
+    {
+      "q": "« Le jardin est rempli de fleurs colorées. » Quel rôle du présent ?",
+      "choices": [
+        "Le présent de description : le peintre et son tableau",
+        "Le présent de vérité générale",
+        "Le présent de narration",
+        "Le présent à valeur de passé récent"
+      ],
+      "answer": 0,
+      "explain": "Le narrateur peint ce qu'on voit : les fleurs, les couleurs. C'est le tableau du présent de description."
+    },
+    {
+      "q": "Quelle image aide à retenir le présent d'énonciation ?",
+      "choices": [
+        "La roue qui tourne",
+        "La caméra en direct",
+        "Le livre qui devient film",
+        "Le calendrier"
+      ],
+      "answer": 1,
+      "explain": "Le présent d'énonciation filme ce qui se passe maintenant, comme une caméra en direct."
+    },
+    {
+      "q": "Quelle image aide à retenir le présent d'habitude ?",
+      "choices": [
+        "La roue qui tourne : chaque jour on recommence",
+        "Le peintre et son tableau",
+        "La porte qui se referme",
+        "Le scientifique"
+      ],
+      "answer": 0,
+      "explain": "L'habitude, c'est la roue qui tourne : chaque jour, on recommence la même action."
+    },
+    {
+      "q": "Quelle image aide à retenir le présent de description ?",
+      "choices": [
+        "Le peintre et son tableau",
+        "La caméra en direct",
+        "La roue qui tourne",
+        "Le calendrier"
+      ],
+      "answer": 0,
+      "explain": "Décrire, c'est peindre ce qu'on voit : le peintre et son tableau retiennent le présent de description."
+    },
+    {
+      "q": "Vrai ou faux : dans « Demain, je visite mon grand-père », le présent sert à parler d'une action future.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0,
+      "explain": "Vrai : c'est le présent à valeur de futur ; l'action est déjà programmée pour demain, comme sur un calendrier."
     }
   ]
 };

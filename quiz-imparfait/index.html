@@ -18,78 +18,236 @@
 </div>
 <script>
 window.QUIZ_DATA = {
-  labels: {
-    question: 'Question',
-    good: '✔ Bonne réponse !',
-    bad: '✘ Mauvaise réponse',
-    next: 'Question suivante',
-    result: 'Voir le résultat',
-    restart: 'Recommencer le quiz',
-    m1: 'Parfait ! Tu maîtrises les 7 valeurs de l\'imparfait 🎉',
-    m2: 'Très bien ! Revois les valeurs qui t\'ont manqué.',
-    m3: 'Pas mal. Regarde de nouveau la vidéo et réessaie.',
-    m4: 'Revois la leçon, puis retente ta chance.'
+  "labels": {
+    "question": "Question",
+    "good": "✔ Bonne réponse !",
+    "bad": "✘ Mauvaise réponse",
+    "next": "Question suivante",
+    "result": "Voir le résultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Parfait ! Tu maîtrises les 7 valeurs de l'imparfait 🎉",
+    "m2": "Très bien ! Revois les valeurs qui t'ont manqué.",
+    "m3": "Pas mal. Regarde de nouveau la vidéo et réessaie.",
+    "m4": "Revois la leçon, puis retente ta chance."
   },
-  questions: [
+  "questions": [
     {
-      q: '« Quand j\'étais petit, je jouais au foot tous les soirs. » Pourquoi emploie-t-on l\'imparfait ici ?',
-      choices: ['Pour une action unique et soudaine', 'Pour une habitude : « tous les soirs », comme une vidéo qui tourne en boucle', 'Pour une action qui aura lieu demain', 'Pour donner un ordre'],
-      answer: 1,
-      explain: 'Avec « tous les jours », « chaque été », « souvent », « le dimanche »... l\'imparfait exprime l\'habitude : ça recommence, encore et encore.'
+      "q": "« Quand j'étais petit, je jouais au foot tous les soirs. » Pourquoi emploie-t-on l'imparfait ici ?",
+      "choices": [
+        "Pour une action unique et soudaine",
+        "Pour une habitude : « tous les soirs », comme une vidéo qui tourne en boucle",
+        "Pour une action qui aura lieu demain",
+        "Pour donner un ordre"
+      ],
+      "answer": 1,
+      "explain": "Avec « tous les jours », « chaque été », « souvent », « le dimanche »... l'imparfait exprime l'habitude : ça recommence, encore et encore."
     },
     {
-      q: '« La maison était grande et ses volets étaient bleus. » Quelle valeur de l\'imparfait ?',
-      choices: ['L\'hypothèse', 'La politesse', 'La description : comme une photo, on montre ce qu\'on voit', 'La cause'],
-      answer: 2,
-      explain: 'Décrire, c\'est appuyer sur pause et montrer ce qu\'on voit : les verbes « être », « avoir », « porter », « sembler » reviennent très souvent.'
+      "q": "« La maison était grande et ses volets étaient bleus. » Quelle valeur de l'imparfait ?",
+      "choices": [
+        "L'hypothèse",
+        "La politesse",
+        "La description : comme une photo, on montre ce qu'on voit",
+        "La cause"
+      ],
+      "answer": 2,
+      "explain": "Décrire, c'est appuyer sur pause et montrer ce qu'on voit : les verbes « être », « avoir », « porter », « sembler » reviennent très souvent."
     },
     {
-      q: '« Je lisais quand le téléphone a sonné. » Quel temps joue quel rôle ?',
-      choices: ['« lisais » = l\'événement ; « a sonné » = le décor', '« lisais » (imparfait) = l\'action en cours qui dure ; « a sonné » (passé composé) = l\'événement soudain qui coupe la scène', 'Les deux verbes sont des événements', 'Les deux verbes décrivent le décor'],
-      answer: 1,
-      explain: 'Le décor qui dure prend l\'imparfait ; l\'événement précis, une fois, d\'un coup, prend le passé composé.'
+      "q": "« Je lisais quand le téléphone a sonné. » Quel temps joue quel rôle ?",
+      "choices": [
+        "« lisais » = l'événement ; « a sonné » = le décor",
+        "« lisais » (imparfait) = l'action en cours qui dure ; « a sonné » (passé composé) = l'événement soudain qui coupe la scène",
+        "Les deux verbes sont des événements",
+        "Les deux verbes décrivent le décor"
+      ],
+      "answer": 1,
+      "explain": "Le décor qui dure prend l'imparfait ; l'événement précis, une fois, d'un coup, prend le passé composé."
     },
     {
-      q: '« Comme il faisait froid, elle a mis son manteau. » Pourquoi « faisait » est-il à l\'imparfait ?',
-      choices: ['Parce que l\'imparfait donne ici la cause, l\'explication', 'Parce que c\'est une habitude', 'Parce que c\'est un souhait poli', 'Parce que c\'est un jeu'],
-      answer: 0,
-      explain: 'Quatrième valeur : la cause et l\'explication. « Je suis resté à la maison parce que j\'étais malade » : l\'imparfait donne la raison cachée derrière ce qui s\'est passé.'
+      "q": "« Comme il faisait froid, elle a mis son manteau. » Pourquoi « faisait » est-il à l'imparfait ?",
+      "choices": [
+        "Parce que l'imparfait donne ici la cause, l'explication",
+        "Parce que c'est une habitude",
+        "Parce que c'est un souhait poli",
+        "Parce que c'est un jeu"
+      ],
+      "answer": 0,
+      "explain": "Quatrième valeur : la cause et l'explication. « Je suis resté à la maison parce que j'étais malade » : l'imparfait donne la raison cachée derrière ce qui s'est passé."
     },
     {
-      q: 'Après « si » pour exprimer une hypothèse, quelle construction est correcte ?',
-      choices: ['Si + conditionnel', 'Si + imparfait, et l\'autre verbe au conditionnel', 'Si + passé composé', 'Si + futur simple'],
-      answer: 1,
-      explain: '« Si j\'avais plus de temps, je lirais davantage. » Attention : jamais de conditionnel juste après « si » !'
+      "q": "Après « si » pour exprimer une hypothèse, quelle construction est correcte ?",
+      "choices": [
+        "Si + conditionnel",
+        "Si + imparfait, et l'autre verbe au conditionnel",
+        "Si + passé composé",
+        "Si + futur simple"
+      ],
+      "answer": 1,
+      "explain": "« Si j'avais plus de temps, je lirais davantage. » Attention : jamais de conditionnel juste après « si » !"
     },
     {
-      q: '« Je voulais vous demander un renseignement, madame. » Quelle valeur de l\'imparfait ?',
-      choices: ['La description', 'L\'action en cours', 'La politesse : l\'imparfait adoucit la demande', 'La vérité générale'],
-      answer: 2,
-      explain: '« Je voulais », « je venais » : l\'imparfait met un petit coussin sous la demande, tout en douceur. C\'est plus doux que « je veux ».'
+      "q": "« Je voulais vous demander un renseignement, madame. » Quelle valeur de l'imparfait ?",
+      "choices": [
+        "La description",
+        "L'action en cours",
+        "La politesse : l'imparfait adoucit la demande",
+        "La vérité générale"
+      ],
+      "answer": 2,
+      "explain": "« Je voulais », « je venais » : l'imparfait met un petit coussin sous la demande, tout en douceur. C'est plus doux que « je veux »."
     },
     {
-      q: '« On disait que tu étais le roi et moi le dragon. » Quelle valeur de l\'imparfait ?',
-      choices: ['Le jeu et le rêve : l\'imparfait installe le monde imaginaire', 'La cause', 'L\'habitude', 'La politesse'],
-      answer: 0,
-      explain: 'Dans la cour de récré, quand on invente les règles d\'un jeu — « on dirait que... » — l\'imparfait installe le monde imaginaire.'
+      "q": "« On disait que tu étais le roi et moi le dragon. » Quelle valeur de l'imparfait ?",
+      "choices": [
+        "Le jeu et le rêve : l'imparfait installe le monde imaginaire",
+        "La cause",
+        "L'habitude",
+        "La politesse"
+      ],
+      "answer": 0,
+      "explain": "Dans la cour de récré, quand on invente les règles d'un jeu — « on dirait que... » — l'imparfait installe le monde imaginaire."
     },
     {
-      q: 'Qu\'est-ce qui prend l\'imparfait dans un récit au passé ?',
-      choices: ['L\'événement précis, une fois, d\'un coup', 'Le décor, la durée, la répétition ou l\'explication', 'Uniquement les actions futures', 'Uniquement les ordres'],
-      answer: 1,
-      explain: 'L\'imparfait pose le décor, la durée, la répétition ou l\'explication ; le passé composé donne l\'événement précis.'
+      "q": "Qu'est-ce qui prend l'imparfait dans un récit au passé ?",
+      "choices": [
+        "L'événement précis, une fois, d'un coup",
+        "Le décor, la durée, la répétition ou l'explication",
+        "Uniquement les actions futures",
+        "Uniquement les ordres"
+      ],
+      "answer": 1,
+      "explain": "L'imparfait pose le décor, la durée, la répétition ou l'explication ; le passé composé donne l'événement précis."
     },
     {
-      q: '« Il pleuvait quand je suis sorti. » Pourquoi deux temps différents ?',
-      choices: ['« Il pleuvait » = le décor (imparfait) ; « je suis sorti » = l\'événement (passé composé)', 'C\'est une erreur, il faut un seul temps', '« Il pleuvait » = hypothèse ; « je suis sorti » = habitude', '« Il pleuvait » = politesse ; « je suis sorti » = cause'],
-      answer: 0,
-      explain: '« Il pleuvait », c\'est le décor qui dure ; « quand je suis sorti », c\'est l\'événement qui arrive d\'un coup.'
+      "q": "« Il pleuvait quand je suis sorti. » Pourquoi deux temps différents ?",
+      "choices": [
+        "« Il pleuvait » = le décor (imparfait) ; « je suis sorti » = l'événement (passé composé)",
+        "C'est une erreur, il faut un seul temps",
+        "« Il pleuvait » = hypothèse ; « je suis sorti » = habitude",
+        "« Il pleuvait » = politesse ; « je suis sorti » = cause"
+      ],
+      "answer": 0,
+      "explain": "« Il pleuvait », c'est le décor qui dure ; « quand je suis sorti », c'est l'événement qui arrive d'un coup."
     },
     {
-      q: '« Il est arrivé en retard car son bus était en panne. » « était » exprime ici...',
-      choices: ['une habitude', 'une description du paysage', 'la cause : « car » explique pourquoi', 'un jeu imaginaire'],
-      answer: 2,
-      explain: 'Avec « car » ou « parce que », l\'imparfait explique la cause : le bus en panne, c\'est la raison du retard.'
+      "q": "« Il est arrivé en retard car son bus était en panne. » « était » exprime ici...",
+      "choices": [
+        "une habitude",
+        "une description du paysage",
+        "la cause : « car » explique pourquoi",
+        "un jeu imaginaire"
+      ],
+      "answer": 2,
+      "explain": "Avec « car » ou « parce que », l'imparfait explique la cause : le bus en panne, c'est la raison du retard."
+    },
+    {
+      "q": "« Chaque été, nous partions chez mes grands-parents. » Pourquoi emploie-t-on l'imparfait ?",
+      "choices": [
+        "Pour une action unique et soudaine",
+        "Pour une habitude qui revenait chaque été",
+        "Pour donner un ordre",
+        "Pour parler du futur"
+      ],
+      "answer": 1,
+      "explain": "« Chaque été » : l'action recommençait tous les ans, comme une vidéo en boucle. C'est l'habitude à l'imparfait."
+    },
+    {
+      "q": "Quels petits mots annoncent souvent une habitude à l'imparfait ?",
+      "choices": [
+        "« tous les jours », « chaque été », « souvent », « le dimanche »",
+        "« demain », « bientôt »",
+        "« une fois », « soudain »",
+        "« hier soir »"
+      ],
+      "answer": 0,
+      "explain": "Avec « tous les jours », « chaque été », « souvent », « le dimanche », l'action se répète : l'imparfait exprime l'habitude."
+    },
+    {
+      "q": "« Le vieil homme avait les cheveux blancs et il portait un chapeau. » Quelle valeur de l'imparfait ?",
+      "choices": [
+        "La politesse",
+        "L'habitude",
+        "La description : comme une photo, on montre ce qu'on voit",
+        "L'hypothèse"
+      ],
+      "answer": 2,
+      "explain": "Décrire, c'est appuyer sur pause et montrer ce qu'on voit : les cheveux blancs, le chapeau."
+    },
+    {
+      "q": "Quels verbes reviennent très souvent dans une description à l'imparfait ?",
+      "choices": [
+        "être, avoir, porter, sembler",
+        "courir, sauter, partir",
+        "manger, boire, dormir",
+        "faire, dire, voir"
+      ],
+      "answer": 0,
+      "explain": "Dans les descriptions, les verbes « être », « avoir », « porter », « sembler » reviennent très souvent à l'imparfait."
+    },
+    {
+      "q": "« Je venais vous dire bonjour. » Quelle valeur de l'imparfait ?",
+      "choices": [
+        "La cause",
+        "Le jeu et le rêve",
+        "La politesse : l'imparfait adoucit la demande",
+        "La description"
+      ],
+      "answer": 2,
+      "explain": "« Je voulais », « je venais » : l'imparfait met un petit coussin sous la demande, tout en douceur."
+    },
+    {
+      "q": "« Je suis resté à la maison parce que j'étais malade. » Pourquoi « étais » est-il à l'imparfait ?",
+      "choices": [
+        "Parce que l'imparfait donne ici la cause, l'explication",
+        "Parce que c'est une habitude",
+        "Parce que c'est un ordre",
+        "Par erreur"
+      ],
+      "answer": 0,
+      "explain": "Avec « parce que », l'imparfait explique la cause : la maladie est la raison cachée de l'action."
+    },
+    {
+      "q": "Le passé composé est le champion pour exprimer...",
+      "choices": [
+        "le décor qui dure",
+        "l'événement précis, une fois, d'un coup",
+        "la répétition",
+        "l'explication"
+      ],
+      "answer": 1,
+      "explain": "Le passé composé donne l'événement précis qui arrive une fois, d'un coup ; l'imparfait pose le décor, la durée, la répétition."
+    },
+    {
+      "q": "Complète : « Tous les mercredis, nous ___ à la piscine. »",
+      "choices": [
+        "allons",
+        "irons",
+        "allions",
+        "sommes allés"
+      ],
+      "answer": 2,
+      "explain": "« Tous les mercredis » annonce une habitude : à l'imparfait, « nous allions »."
+    },
+    {
+      "q": "Complète : « Le ciel ___ gris et les rues ___ vides. »",
+      "choices": [
+        "était / étaient",
+        "est / sont",
+        "fut / furent",
+        "sera / seront"
+      ],
+      "answer": 0,
+      "explain": "C'est une description, comme une photo : « le ciel était gris et les rues étaient vides »."
+    },
+    {
+      "q": "Vrai ou faux : juste après « si », on peut mettre le conditionnel (« Si j'aurais... »).",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1,
+      "explain": "Faux : jamais de conditionnel juste après « si » ! On dit « Si j'avais plus de temps, je lirais davantage » : si + imparfait, puis conditionnel."
     }
   ]
 };
