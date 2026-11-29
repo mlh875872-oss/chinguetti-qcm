@@ -34,6 +34,7 @@
   function newCard(q) {
     var html = '<div class="card">' +
       (q.img ? '<img class="ill-img" alt="">' : '') +
+      (q.emoji ? '<div class="emoji-banner"></div>' : '') +
       '<div class="question"></div>' +
       '<div class="hint"></div>' +
       '<div class="body"></div>' +
@@ -43,6 +44,7 @@
     root.innerHTML = html;
     var card = root.querySelector('.card');
     if (q.img) card.querySelector('.ill-img').src = q.img;
+    if (q.emoji) card.querySelector('.emoji-banner').textContent = q.emoji;
     card.querySelector('.question').textContent = q.q;
     return card;
   }
@@ -102,9 +104,9 @@
     q.options.forEach(function (opt, idx) {
       var b = document.createElement('button');
       b.className = 'img-choice';
-      var im = document.createElement('img');
-      im.src = opt.img;
-      im.alt = opt.label;
+      var im;
+      if (opt.e) { im = document.createElement('div'); im.className = 'emoji-big'; im.textContent = opt.e; }
+      else { im = document.createElement('img'); im.src = opt.img; im.alt = opt.label; }
       var cap = document.createElement('span');
       cap.textContent = opt.label;
       b.appendChild(im); b.appendChild(cap);
