@@ -191,3 +191,8 @@ html.ph .quiz-link{padding:20px 18px}
 html.ph .quiz-link .icon{font-size:2.4rem}
 html.ph .quiz-link .title{font-size:1.35rem}
 html.ph .quiz-link .desc{font-size:1.1rem}
+
+/* v4: numbers never split; card sits at the top (no vertical centering) */
+bdi[dir=ltr]{white-space:nowrap;display:inline-block}
+html.ph .wrap,.wrap{margin:0 auto!important}
+@media (max-width:700px){.wrap{margin:0!important}}
