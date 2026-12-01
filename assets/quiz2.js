@@ -286,7 +286,7 @@ new Image().src=b+s+'_'+d;new Image().src=b+s+'_total';}catch(e){}})();
 /* LTR isolation for numbers/equations inside RTL pages + no emoji banner on maths quizzes */
 (function () {
   if ((document.documentElement.dir || '').toLowerCase() !== 'rtl') return;
-  var RE = /[0-9A-Za-z\[(][0-9A-Za-z\s.,:×÷+\-−=°%\/·\[\]()…²³⁴⁵⁶⁷⁸⁹¹⁰^]*(?:[0-9A-Za-z°%=\])…²³⁴⁵⁶⁷⁸⁹¹⁰]|\.\.\.)|[0-9A-Za-z]/g;
+  var RE = /[0-9A-Za-z\[(][0-9A-Za-z\s.,:°%\/·\[\]()…²³⁴⁵⁶⁷⁸⁹¹⁰^]*(?:[0-9A-Za-z°%=\])…²³⁴⁵⁶⁷⁸⁹¹⁰]|\.\.\.)|[0-9A-Za-z]/g;
   if (/quiz-math/.test(location.pathname)) {
     var st = document.createElement('style');
     st.textContent = '.emoji-banner{display:none!important}';
@@ -318,9 +318,17 @@ new Image().src=b+s+'_'+d;new Image().src=b+s+'_total';}catch(e){}})();
       t.parentNode.replaceChild(frag, t);
     });
   }
+
+  var AR=/[؀-ۿݐ-ݿﭐ-﻿]/;
+  function dirFix(){
+    document.querySelectorAll('.question,.choice,.explain,[class*=explain]').forEach(function(el){
+      var t=(el.textContent||'').trim();
+      if(t && !AR.test(t)) el.setAttribute('dir','ltr');
+    });
+  }
   function run() {
     if (busy) return; busy = true;
-    try { fix(document.body); } finally { busy = false; }
+    try { fix(document.body); dirFix(); } finally { busy = false; }
   }
   new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   run();
