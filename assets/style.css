@@ -165,3 +165,29 @@ a{color:var(--gold);text-decoration:none}
   .quiz-link .title{font-size:1.35rem}
   .quiz-link .desc{font-size:1.1rem}
 }
+/* same rules, forced by script on phones */
+html.ph body{padding:12px 10px 28px;min-height:100vh;min-height:100dvh}
+html.ph .wrap{max-width:none;margin:auto 0}
+html.ph .topbar a,html.ph .qcount{font-size:1.1rem}
+html.ph .progress{height:12px;margin-bottom:16px}
+html.ph .card{padding:22px 18px;border-radius:22px}
+html.ph .emoji-banner{font-size:6rem;padding:14px 0 18px;margin-bottom:12px}
+html.ph .emoji-big{font-size:5rem}
+html.ph .question{font-size:1.65rem;line-height:1.7;margin-bottom:22px}
+html.ph .hint{font-size:1.1rem}
+html.ph .choices{gap:14px}
+html.ph .choice{font-size:1.45rem;line-height:1.6;padding:20px 18px;min-height:68px;border-radius:18px}
+html.ph .tf-btn{font-size:1.7rem;padding:26px 10px}
+html.ph .img-choice,html.ph .match-item{font-size:1.3rem;padding:16px 12px}
+html.ph .explain{font-size:1.25rem;padding:18px;line-height:1.7}
+html.ph .next-btn,html.ph .restart-btn{font-size:1.4rem;padding:20px;min-height:68px;border-radius:18px}
+html.ph .score-num{font-size:4.5rem}
+html.ph .score-msg{font-size:1.4rem}
+html.ph .stars{font-size:2.4rem}
+html.ph .footer{font-size:1rem}
+html.ph .brand .logo{font-size:2.6rem}
+html.ph .brand .sub{font-size:1.25rem}
+html.ph .quiz-link{padding:20px 18px}
+html.ph .quiz-link .icon{font-size:2.4rem}
+html.ph .quiz-link .title{font-size:1.35rem}
+html.ph .quiz-link .desc{font-size:1.1rem}
