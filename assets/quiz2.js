@@ -285,6 +285,7 @@ new Image().src=b+s+'_'+d;new Image().src=b+s+'_total';}catch(e){}})();
 
 /* LTR isolation for numbers/equations inside RTL pages + no emoji banner on maths quizzes */
 (function () {
+  if ((document.documentElement.dir || '').toLowerCase() !== 'rtl') return;
   var RE = /[0-9A-Za-z\[(][0-9A-Za-z\s.,:×÷+\-−=°%\/·\[\]()…²³⁴⁵⁶⁷⁸⁹¹⁰^]*(?:[0-9A-Za-z°%=\])…²³⁴⁵⁶⁷⁸⁹¹⁰]|\.\.\.)|[0-9A-Za-z]/g;
   if (/quiz-math/.test(location.pathname)) {
     var st = document.createElement('style');
