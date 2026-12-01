@@ -34,20 +34,20 @@ var B="https://abacus.jasoncameron.dev/get/"+NS+"/";
 function today(){return new Date().toISOString().slice(0,10)}
 async function get(k){for(var a=0;a<4;a++){try{var r=await fetch(B+k);if(r.status==404)return 0;if(r.ok){var j=await r.json();return +j.value||0}}catch(e){}await sleep(6000)}return null}
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
-var busy=false;
+var busy=false,CK="cqstats";try{var c0=JSON.parse(localStorage.getItem(CK)||"null");if(c0&&c0.d===new Date().toISOString().slice(0,10))window.__c=c0.r}catch(e){}
 function render(res){var L=document.getElementById("list");L.innerHTML="";var gt=0,gd=0;
 Q.slice().sort(function(a,b){return ((res[b.s]||{}).t||0)-((res[a.s]||{}).t||0)}).forEach(function(q){var r=res[q.s]||{};var t=r.t==null?"…":r.t,d=r.d==null?"…":r.d;gt+=r.t||0;gd+=r.d||0;
 var el=document.createElement("div");el.className="row"+((r.t||0)==0?" z":"");
 el.innerHTML='<div class="n"></div><div class="c"><b>'+t+'</b><i>الكل</i></div><div class="c"><b>'+d+'</b><i>اليوم</i></div>';el.firstChild.textContent=q.t;L.appendChild(el)});
 document.getElementById("gt").textContent=gt;document.getElementById("gd").textContent=gd}
-async function load(){if(busy)return;busy=true;var res={},st=document.getElementById("st"),n=0,D=today();
-render(res);var batch=20;
+async function load(){if(busy)return;busy=true;var res=window.__c?JSON.parse(JSON.stringify(window.__c)):{},st=document.getElementById("st"),n=0,D=today();
+render(res);var batch=24;
 for(var i=0;i<Q.length;i+=batch){var part=Q.slice(i,i+batch);
-await Promise.all(part.map(async function(q){var t=await get(q.s+"_total");res[q.s]={t:t,d:t===0?0:null}}));
-n+=part.length;st.textContent="جاري التحميل… "+n+" / "+Q.length;render(res);if(i+batch<Q.length)await sleep(7000)}
+await Promise.all(part.map(async function(q){var t=await get(q.s+"_total");res[q.s]={t:t,d:t===0?0:(res[q.s]&&res[q.s].d!=null?res[q.s].d:null)}}));
+n+=part.length;st.textContent="جاري التحميل… "+n+" / "+Q.length;render(res);if(i+batch<Q.length)await sleep(5000)}
 var need=Q.filter(function(q){return res[q.s].t==null||res[q.s].t>0});
 for(var j=0;j<need.length;j+=batch){var p2=need.slice(j,j+batch);
-await Promise.all(p2.map(async function(q){res[q.s].d=await get(q.s+"_"+D)}));render(res);if(j+batch<need.length)await sleep(7000)}
-st.textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar")+" (اليوم بتوقيت غرينتش)";busy=false}
-document.getElementById("rf").onclick=load;load();
+await Promise.all(p2.map(async function(q){res[q.s].d=await get(q.s+"_"+D)}));render(res);if(j+batch<need.length)await sleep(5000)}
+st.textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar")+" (اليوم بتوقيت غرينتش)";try{localStorage.setItem(CK,JSON.stringify({d:D,r:res}))}catch(e){}busy=false}
+document.getElementById("rf").onclick=load;load();document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});window.addEventListener("pageshow",function(e){if(e.persisted)load()});
 </script></body></html>
