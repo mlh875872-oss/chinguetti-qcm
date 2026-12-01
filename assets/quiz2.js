@@ -282,3 +282,45 @@ new Image().src=b+s+'_'+d;new Image().src=b+s+'_total';}catch(e){}})();
 
   renderQuestion();
 })();
+
+/* LTR isolation for numbers/equations inside RTL pages + no emoji banner on maths quizzes */
+(function () {
+  var RE = /[0-9][0-9\s.,:×÷+\-−=°%\/·]*[0-9°%=]|[0-9]/g;
+  if (/quiz-math/.test(location.pathname)) {
+    var st = document.createElement('style');
+    st.textContent = '.emoji-banner{display:none!important}';
+    document.head.appendChild(st);
+  }
+  var busy = false;
+  function fix(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode;
+      if (!p || p.nodeName === 'BDI' || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE') continue;
+      if (p.classList && p.classList.contains('emoji-banner')) continue;
+      RE.lastIndex = 0;
+      if (RE.test(n.nodeValue)) list.push(n);
+    }
+    list.forEach(function (t) {
+      var s = t.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+      RE.lastIndex = 0;
+      while ((m = RE.exec(s))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+        var b = document.createElement('bdi');
+        b.setAttribute('dir', 'ltr');
+        b.style.unicodeBidi = 'isolate';
+        b.textContent = m[0];
+        frag.appendChild(b);
+        last = m.index + m[0].length;
+      }
+      if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+  function run() {
+    if (busy) return; busy = true;
+    try { fix(document.body); } finally { busy = false; }
+  }
+  new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  run();
+})();
