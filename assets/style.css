@@ -139,3 +139,29 @@ a{color:var(--gold);text-decoration:none}
 
 .emoji-banner{text-align:center;font-size:3.4rem;line-height:1.2;padding:10px 0 14px;background:radial-gradient(circle,rgba(255,211,77,.18),transparent 70%);border-radius:14px;margin-bottom:10px}
 .emoji-big{font-size:3.2rem;line-height:1.3;padding:8px 0;pointer-events:none}
+
+/* ===== phone-friendly v3: big card, big text, big tap targets, centered ===== */
+@media (max-width:700px){
+  body{padding:12px 10px 28px;min-height:100vh;min-height:100dvh}
+  .wrap{max-width:none;margin:auto 0}
+  .topbar a,.qcount{font-size:1.1rem}
+  .progress{height:12px;margin-bottom:16px}
+  .card{padding:22px 18px;border-radius:22px}
+  .emoji-banner{font-size:6rem;padding:14px 0 18px;margin-bottom:12px}
+  .emoji-big{font-size:5rem}
+  .question{font-size:1.65rem;line-height:1.7;margin-bottom:22px}
+  .hint{font-size:1.1rem}
+  .choices{gap:14px}
+  .choice{font-size:1.45rem;line-height:1.6;padding:20px 18px;min-height:68px;border-radius:18px}
+  .tf-btn{font-size:1.7rem;padding:26px 10px}
+  .img-choice,.match-item{font-size:1.3rem;padding:16px 12px}
+  .explain{font-size:1.25rem;padding:18px;line-height:1.7}
+  .next-btn,.restart-btn{font-size:1.4rem;padding:20px;min-height:68px;border-radius:18px}
+  .score-num{font-size:4.5rem}.score-msg{font-size:1.4rem}.stars{font-size:2.4rem}
+  .footer{font-size:1rem}
+  .brand .logo{font-size:2.6rem}.brand .sub{font-size:1.25rem}
+  .quiz-link{padding:20px 18px}
+  .quiz-link .icon{font-size:2.4rem}
+  .quiz-link .title{font-size:1.35rem}
+  .quiz-link .desc{font-size:1.1rem}
+}
