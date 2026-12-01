@@ -1,3 +1,9 @@
+/* visit counter: no cookies, no personal data, fails silently */
+(function(){try{var p=location.pathname.split('/').filter(Boolean),s=p[p.length-1]||'index';
+if(!/^[a-z0-9-]+$/i.test(s))return;
+var k='v_'+s;if(window.sessionStorage&&sessionStorage.getItem(k))return;if(window.sessionStorage)sessionStorage.setItem(k,'1');
+var d=new Date().toISOString().slice(0,10),b='https://abacus.jasoncameron.dev/hit/cq-e668ee3c/';
+new Image().src=b+s+'_'+d;new Image().src=b+s+'_total';}catch(e){}})();
 (function () {
   var data = window.QUIZ_DATA;
   var i = 0, score = 0;
