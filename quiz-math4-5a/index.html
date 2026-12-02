@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: المعادلات من الدرجة الأولى (équations) — رياضيات السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: المعادلات من الدرجة الأولى (équations)</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+  {
+    "emoji": "📖",
+    "q": "Une équation, c'est…\nالمعادلة (équation) هي…",
+    "choices": [
+      "شكل هندسي",
+      "جمع أعداد فقط",
+      "كسر عشري",
+      "مساواة فيها حرف قيمته مجهولة"
+    ],
+    "answer": 3,
+    "explain": "مثال: 2x − 11 = 7 − x — المساواة فيها الحرف x."
+  },
+  {
+    "emoji": "📖",
+    "q": "L'inconnue, c'est…\nالمجهول (inconnue) هو…",
+    "choices": [
+      "العدد الأكبر",
+      "علامة الجمع",
+      "الحرف الذي قيمته مجهولة",
+      "الناتج دائما"
+    ],
+    "answer": 2,
+    "explain": "نسمي الحرف x: inconnue أي المجهول."
+  },
+  {
+    "emoji": "📖",
+    "q": "Un membre, c'est…\nالطرف (membre) هو…",
+    "choices": [
+      "الحرف فقط",
+      "النتيجة النهائية",
+      "العدد فقط",
+      "كل جانب من جانبي المساواة"
+    ],
+    "answer": 3,
+    "explain": "طرف أيمن وطرف أيسر: مثل كفتي ميزان."
+  },
+  {
+    "emoji": "📖",
+    "q": "Une solution, c'est…\nالحل (solution) هو…",
+    "choices": [
+      "أي عدد نجربه",
+      "أكبر عدد",
+      "قيمة تجعل المساواة صحيحة",
+      "عدد موجب دائما"
+    ],
+    "answer": 2,
+    "explain": "نعوض بها فنجد الطرفين متساويين."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Est-ce que 6 est solution de 2x − 11 = 7 − x ?\nهل ستة حل للمعادلة 2x − 11 = 7 − x؟",
+    "choices": [
+      "لا: −5 ≠ 4",
+      "نعم: 12 = 12",
+      "لا نستطيع المعرفة",
+      "نعم: 1 = 1"
+    ],
+    "answer": 3,
+    "explain": "الطرف الأول: 2×6 − 11 = 1، والثاني: 7 − 6 = 1. متساويان!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "Est-ce que 3 est solution de 2x − 11 = 7 − x ?\nهل ثلاثة حل للمعادلة 2x − 11 = 7 − x؟",
+    "choices": [
+      "نعم: 4 = 4",
+      "نعم دائما",
+      "لا: 1 ≠ 0",
+      "لا: −5 ≠ 4"
+    ],
+    "answer": 3,
+    "explain": "الطرف الأول: 2×3 − 11 = −5، والثاني: 7 − 3 = 4. ليسا متساويين!"
+  },
+  {
+    "emoji": "📖",
+    "q": "Résoudre une équation, c'est…\nحل المعادلة (résoudre) يعني…",
+    "choices": [
+      "حذف الحرف",
+      "تخمين الجواب",
+      "إيجاد كل قيم x التي تحقق المساواة",
+      "جمع الطرفين"
+    ],
+    "answer": 2,
+    "explain": "لا نخمن، بل نتبع طريقة مضمونة!"
+  },
+  {
+    "emoji": "🔑",
+    "q": "La règle de la balance :\nقاعدة الميزان الذهبية:",
+    "choices": [
+      "نغير طرفا واحدا فقط",
+      "نجمع الحروف فقط",
+      "ما تفعله بطرف تفعله بالطرف الآخر",
+      "نضرب طرفا ونقسم الآخر"
+    ],
+    "answer": 2,
+    "explain": "المعادلة ميزان: نفس العملية على الطرفين تبقيه متوازنا."
+  },
+  {
+    "emoji": "🔑",
+    "q": "On peut diviser les deux membres par…\nنستطيع قسمة الطرفين على…",
+    "choices": [
+      "أي عدد غير الصفر",
+      "أي عدد حتى الصفر",
+      "الصفر",
+      "الأعداد الموجبة فقط"
+    ],
+    "answer": 0,
+    "explain": "القسمة على صفر ممنوعة! غير ذلك مسموح."
+  },
+  {
+    "emoji": "🔑",
+    "q": "Les 4 étapes, dans l'ordre :\nالخطوات الأربع بالترتيب:",
+    "choices": [
+      "الأعداد ثم القسمة ثم الحدود",
+      "نخمن ثم نتحقق",
+      "développer et réduire، ثم الأعداد في طرف، ثم حدود x في الآخر، ثم القسمة على coefficient",
+      "القسمة أولا ثم développer"
+    ],
+    "answer": 2,
+    "explain": "هذا هو ترتيب الكتاب: رتب الأطراف أولا، والقسمة آخر خطوة."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Résous : 7x − 2 = 6 + 5x\nاحلل: 7x − 2 = 6 + 5x",
+    "choices": [
+      "x = 8",
+      "x = 2",
+      "x = −4",
+      "x = 4"
+    ],
+    "answer": 3,
+    "explain": "نزيد 2: 7x = 8 + 5x. ننقص 5x: 2x = 8. نقسم على 2: x = 4."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Résous : x + 5 = 12\nاحلل: x + 5 = 12",
+    "choices": [
+      "x = −7",
+      "x = 5",
+      "x = 17",
+      "x = 7"
+    ],
+    "answer": 3,
+    "explain": "ننقص خمسة من الطرفين: x = 12 − 5 = 7."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Résous : 3x = 15\nاحلل: 3x = 15",
+    "choices": [
+      "x = 3",
+      "x = 45",
+      "x = 5",
+      "x = 12"
+    ],
+    "answer": 2,
+    "explain": "نقسم الطرفين على 3: x = 15/3 = 5."
+  },
+  {
+    "emoji": "🔑",
+    "q": "a + x = b donne…\nحل a + x = b هو…",
+    "choices": [
+      "x = b + a",
+      "x = b × a",
+      "x = a − b",
+      "x = b − a"
+    ],
+    "answer": 3,
+    "explain": "ننقص a من الطرفين."
+  },
+  {
+    "emoji": "🔑",
+    "q": "a × x = b (a ≠ 0) donne…\nحل a × x = b هو…",
+    "choices": [
+      "x = b/a",
+      "x = a/b",
+      "x = a × b",
+      "x = b − a"
+    ],
+    "answer": 0,
+    "explain": "نقسم الطرفين على coefficient a، بشرط ألا يكون صفرا."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Problème : x est l'âge de Brahim, 3x − 5 = 5(x − 5). Alors…\nمسألة عائشة: 3x − 5 = 5(x − 5)، إذن…",
+    "choices": [
+      "x = 10 وعمرها 10",
+      "x = 10 وعمر عائشة 30 سنة",
+      "x = 20 وعمرها 60",
+      "x = 5 وعمرها 15"
+    ],
+    "answer": 1,
+    "explain": "ننشر: 3x − 5 = 5x − 25، فنجد 20 = 2x أي x = 10، وعائشة: 3×10 = 30."
+  },
+  {
+    "emoji": "⚠️",
+    "q": "Faire un vérifier, c'est…\nالتحقق (vérifier) يعني…",
+    "choices": [
+      "نرسم جدولا",
+      "نحذف الحرف",
+      "نغير المعادلة",
+      "نعوض x بقيمة الحل ونقارن الطرفين"
+    ],
+    "answer": 3,
+    "explain": "نعوض: إن تساوى الطرفان فالحل صحيح مائة بالمائة."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Résous l'équation du livre : 3(x − 2) = 4x + 1\nحل تمرين الكتاب: 3(x − 2) = 4x + 1",
+    "choices": [
+      "x = 7",
+      "x = 5",
+      "x = −7",
+      "x = −5"
+    ],
+    "answer": 2,
+    "explain": "ننشر: 3x − 6 = 4x + 1. ننقص 3x: −6 = x + 1. ننقص 1: x = −7."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Vérifie x = −7 dans 3(x − 2) = 4x + 1\nتحقق من الحل x = −7",
+    "choices": [
+      "لا يمكن التحقق",
+      "27 = 27: صحيح",
+      "−27 = 27: خطأ",
+      "−27 = −27: صحيح"
+    ],
+    "answer": 3,
+    "explain": "3×(−9) = −27 و 4×(−7) + 1 = −27. متساويان!"
+  },
+  {
+    "emoji": "📖",
+    "q": "Pour résoudre un problème avec une équation :\nخطوات حل مسألة بالمعادلة:",
+    "choices": [
+      "نختار inconnue، نكتب équation، نحلها، ثم نتحقق ونجيب",
+      "نخمن الجواب مباشرة",
+      "نرسم شكلا فقط",
+      "نجمع كل الأعداد"
+    ],
+    "answer": 0,
+    "explain": "أربع خطوات: المجهول، المعادلة، الحل، التحقق والجواب."
+  }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
