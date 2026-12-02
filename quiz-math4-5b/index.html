@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: valeur absolue و équation produit — رياضيات السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: valeur absolue و équation produit</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+  {
+    "emoji": "📖",
+    "q": "La valeur absolue, c'est…\nالقيمة المطلقة (valeur absolue) هي…",
+    "choices": [
+      "عكس العدد",
+      "جذر العدد",
+      "العدد نفسه دائمًا",
+      "بعد العدد عن الصفر على خط الأعداد"
+    ],
+    "answer": 3,
+    "explain": "خمسة بعيدة عن الصفر بخمس خطوات، وناقص خمسة أيضًا."
+  },
+  {
+    "emoji": "🧮",
+    "q": "|5| = ?\nvaleur absolue لخمسة تساوي؟",
+    "choices": [
+      "0",
+      "5",
+      "−5",
+      "25"
+    ],
+    "answer": 1,
+    "explain": "البعد عن الصفر خمس خطوات."
+  },
+  {
+    "emoji": "🧮",
+    "q": "|−5| = ?\nvaleur absolue لناقص خمسة تساوي؟",
+    "choices": [
+      "5",
+      "−5",
+      "0",
+      "10"
+    ],
+    "answer": 0,
+    "explain": "ناقص خمسة بعيدة عن الصفر بخمس خطوات أيضًا!"
+  },
+  {
+    "emoji": "📖",
+    "q": "La valeur absolue peut être négative ?\nهل يمكن أن تكون valeur absolue سالبة؟",
+    "choices": [
+      "أحيانًا",
+      "نعم، إذا كان العدد سالبًا",
+      "نعم، في المعادلات",
+      "لا، أبدًا: هي موجبة أو صفر"
+    ],
+    "answer": 3,
+    "explain": "البعد لا يكون سالبًا أبدًا."
+  },
+  {
+    "emoji": "🧮",
+    "q": "|x| = 3, alors x = ?\nإذا كان |x| = 3 فما هي x؟",
+    "choices": [
+      "x = 3 أو x = −3",
+      "x = 3 فقط",
+      "لا حل",
+      "x = −3 فقط"
+    ],
+    "answer": 0,
+    "explain": "احتمالان: العدد نفسه أو عكسه. نأخذهما كليهما!"
+  },
+  {
+    "emoji": "🔑",
+    "q": "|E| = k avec k < 0 : nombre de solutions ?\nإذا كان العدد بعد المساواة سالبًا؟",
+    "choices": [
+      "حل واحد",
+      "حلان",
+      "لا حل أبدًا",
+      "لا نهائي"
+    ],
+    "answer": 2,
+    "explain": "valeur absolue لا تكون سالبة، إذن مستحيل!"
+  },
+  {
+    "emoji": "🔑",
+    "q": "|E| = 0 : nombre de solutions ?\nإذا كان |E| = 0؟",
+    "choices": [
+      "حلان",
+      "لا حل",
+      "كل الأعداد",
+      "حل واحد: E = 0"
+    ],
+    "answer": 3,
+    "explain": "نحل ما داخل valeur absolue يساوي صفرًا."
+  },
+  {
+    "emoji": "🔑",
+    "q": "|E| = k avec k > 0 :\nإذا كان العدد موجبًا؟",
+    "choices": [
+      "لا حل",
+      "E = −k فقط",
+      "E = k أو E = −k",
+      "E = k فقط"
+    ],
+    "answer": 2,
+    "explain": "جوابان: بالزائد وبالناقص."
+  },
+  {
+    "emoji": "🧮",
+    "q": "|4x + 3| = 5, cas 1 : 4x + 3 = 5 donne…\nالحالة الأولى: 4x + 3 = 5 تعطي…",
+    "choices": [
+      "x = −2",
+      "x = 2",
+      "x = 1/2",
+      "x = 8"
+    ],
+    "answer": 2,
+    "explain": "ننقص ثلاثة: 4x = 2، نقسم على أربعة: x = نصف."
+  },
+  {
+    "emoji": "🧮",
+    "q": "|4x + 3| = 5, cas 2 : 4x + 3 = −5 donne…\nالحالة الثانية: 4x + 3 = −5 تعطي…",
+    "choices": [
+      "x = 2",
+      "x = −2",
+      "x = −5",
+      "x = 1/2"
+    ],
+    "answer": 1,
+    "explain": "ننقص ثلاثة: 4x = −8، نقسم على أربعة: x = −2."
+  },
+  {
+    "emoji": "🧮",
+    "q": "|4x + 3| = 5 : les solutions sont…\nحلول |4x + 3| = 5 هي…",
+    "choices": [
+      "نصف فقط",
+      "ناقص اثنين فقط",
+      "نصف وناقص اثنين",
+      "لا حل"
+    ],
+    "answer": 2,
+    "explain": "عدد موجب بعد المساواة: جوابان معًا."
+  },
+  {
+    "emoji": "⚠️",
+    "q": "|5x − 2| = −4 : que faire ?\nماذا نفعل مع |5x − 2| = −4؟",
+    "choices": [
+      "نحل عاديًا",
+      "نغير الإشارة ونحل",
+      "نجرب أعدادًا",
+      "قف: pas de solution، لا نبدأ الحل"
+    ],
+    "answer": 3,
+    "explain": "valeur absolue لا تكون سالبة. وفرت تمرينًا كاملًا!"
+  },
+  {
+    "emoji": "🔑",
+    "q": "Si un produit de deux nombres vaut 0, alors…\nإذا كان جداء عددين يساوي صفرًا، فإن…",
+    "choices": [
+      "أحدهما صفر لا محالة",
+      "الأول موجب",
+      "لا نستطيع المعرفة",
+      "كلاهما صفر"
+    ],
+    "answer": 0,
+    "explain": "خمسة في صفر صفر، صفر في سبعة صفر. لا طريقة أخرى!"
+  },
+  {
+    "emoji": "📖",
+    "q": "Une équation produit, c'est…\nالمعادلة الجدائية (équation produit) هي…",
+    "choices": [
+      "معادلة بلا حروف",
+      "كسر يساوي صفرًا",
+      "جداء يساوي واحدًا",
+      "معادلة فيها جداء عاملين يساوي صفرًا"
+    ],
+    "answer": 3,
+    "explain": "مثل (ax + b)(cx + d) = 0."
+  },
+  {
+    "emoji": "🔑",
+    "q": "(ax + b)(cx + d) = 0 : comment résoudre ?\nكيف نحل équation produit؟",
+    "choices": [
+      "نحذف أحد العاملين",
+      "نضرب العاملين أولًا",
+      "نخمن الجواب",
+      "نحل كل عامل = صفر على حدة"
+    ],
+    "answer": 3,
+    "explain": "كل جواب هو solution."
+  },
+  {
+    "emoji": "🧮",
+    "q": "(3x − 6)(x − 1) = 0 : les solutions sont…\nحلول (3x − 6)(x − 1) = 0 هي…",
+    "choices": [
+      "اثنان وواحد",
+      "ناقص اثنان وواحد",
+      "ستة وواحد",
+      "اثنان وناقص واحد"
+    ],
+    "answer": 0,
+    "explain": "3x = 6 أي x = 2، وx − 1 = 0 أي x = 1."
+  },
+  {
+    "emoji": "📖",
+    "q": "L'identité remarquable : a² − b² = ?\nالمتطابقة الشهيرة: a² − b² تساوي؟",
+    "choices": [
+      "a² + b²",
+      "(a − b)(a − b)",
+      "(a − b)(a + b)",
+      "(a + b)(a + b)"
+    ],
+    "answer": 2,
+    "explain": "هي مفتاح factoriser هنا."
+  },
+  {
+    "emoji": "🧮",
+    "q": "4x² − 49 = 0 : les solutions sont…\nحلول 4x² − 49 = 0 هي…",
+    "choices": [
+      "لا حل",
+      "سبعة وناقص سبعة",
+      "سبعة على اثنين وناقص سبعة على اثنين",
+      "أربعة وناقص أربعة"
+    ],
+    "answer": 2,
+    "explain": "نحلل: (2x − 7)(2x + 7) = 0، إذن x = 7/2 أو x = −7/2."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Exercice du livre : x² − 2x − 8 = 0 donne…\nتمرين الكتاب: x² − 2x − 8 = 0 تعطي…",
+    "choices": [
+      "x = 2 أو x = −4",
+      "x = −2 أو x = 4",
+      "لا حل",
+      "x = 8 فقط"
+    ],
+    "answer": 1,
+    "explain": "نفكك −2x إلى −4x + 2x، فنصل إلى (x + 2)(x − 4) = 0."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Vérifie x = 4 dans x² − 2x − 8 = 0\nتحقق من x = 4 في المعادلة",
+    "choices": [
+      "16 − 8 − 8 = 8: خطأ",
+      "16 + 8 − 8 = 16",
+      "لا يمكن التحقق",
+      "16 − 8 − 8 = 0: صحيح"
+    ],
+    "answer": 3,
+    "explain": "نعوض أربعة: ست عشرة ناقص ثمانية ناقص ثمانية يساوي صفرًا. صحيح!"
+  }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
