@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>لوحة الرسم الهندسي | Académie Legweissi</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>لوحة الرسم الهندسي | Académie Legweissi</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;background:#eef3f8;color:#1b2b3a;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;width:100%;touch-action:none;font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;background:#eef3f8;color:#1b2b3a;user-select:none;-webkit-user-select:none}
 #app{display:flex;flex-direction:column;height:100%;height:100dvh}
 header{background:#12355b;color:#fff;padding:6px 8px;display:flex;flex-direction:column;gap:6px}
 .row{display:flex;gap:6px;align-items:center;justify-content:space-between}
@@ -23,13 +23,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 #hint{position:absolute;top:6px;left:6px;right:6px;text-align:center;pointer-events:none}
 #hint span{display:inline-block;background:#12355bdd;color:#fff;padding:6px 12px;border-radius:14px;font-size:15px;max-width:100%}
 #video{position:absolute;bottom:6px;left:6px;width:110px;height:82px;border-radius:10px;object-fit:cover;transform:scaleX(-1);display:none;border:2px solid #fff;z-index:3}
-footer{background:#fff;border-top:2px solid #cfd9e4;display:flex;gap:6px;padding:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#ver{position:absolute;bottom:4px;right:6px;font-size:11px;color:#678;background:#fffc;padding:1px 6px;border-radius:8px;pointer-events:none}footer{touch-action:pan-x;background:#fff;border-top:2px solid #cfd9e4;display:flex;gap:6px;padding:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tb{flex:0 0 auto;min-width:64px;height:64px;background:#e6eef7;color:#12355b;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.2;padding:2px 6px}
 .tb b{font-size:24px;font-weight:normal;line-height:1.1}
 .tb.on{background:#12355b;color:#fff}
 #sheet{position:fixed;inset:0;background:#0007;display:none;z-index:10;align-items:flex-end}
 #sheet.show{display:flex}
-#sheetin{background:#fff;width:100%;max-height:82%;overflow:auto;border-radius:20px 20px 0 0;padding:14px;display:flex;flex-direction:column;gap:10px}
+#sheetin{touch-action:pan-y;overscroll-behavior:contain;background:#fff;width:100%;max-height:82%;overflow:auto;border-radius:20px 20px 0 0;padding:14px;display:flex;flex-direction:column;gap:10px}
 #sheetin h3{margin:0;font-size:17px}
 .big{background:#e6eef7;color:#12355b;min-height:52px;font-size:17px;padding:8px 12px;text-align:center}
 .big.on{background:#12355b;color:#fff}
@@ -63,7 +63,7 @@ select{font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px so
 <div id="wrap">
  <canvas id="cv"></canvas>
  <div id="hint"><span id="hintT"></span></div>
- <video id="video" playsinline muted></video>
+ <div id="ver">v2</div><video id="video" playsinline muted></video>
 </div>
 <footer id="tools"></footer>
 </div>
@@ -461,6 +461,8 @@ function camLoop(){
 }
 
 $('bCam').onclick=camClick;$('bCamTop').onclick=camClick;
+document.addEventListener('touchmove',e=>{if(!e.target.closest('#tools')&&!e.target.closest('#sheetin'))e.preventDefault()},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
 /* init */
 setTool('pencil');
 setTimeout(resize,0);
