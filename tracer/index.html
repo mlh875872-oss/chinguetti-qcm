@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>لوحة الرسم الهندسي | Académie Legweissi</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- Air-drawing gesture scheme (index alone draws, index+middle lifts) is the common one used by MediaPipe virtual-painter projects, e.g. github.com/naseemap47/VirtualPainter-ComputerVision-python (MIT) and github.com/shard-c6/aurora-air-canvas (MIT). No code copied; reimplemented. -->
+<title>لوحة الرسم الهندسي | Académie Legweissi</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;width:100%;touch-action:none;font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;background:#eef3f8;color:#1b2b3a;user-select:none;-webkit-user-select:none}
@@ -63,7 +64,7 @@ select{font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px so
 <div id="wrap">
  <canvas id="cv"></canvas>
  <div id="hint"><span id="hintT"></span></div>
- <div id="ver">v3</div><video id="video" playsinline muted></video>
+ <div id="ver">v4</div><video id="video" playsinline muted></video>
 </div>
 <footer id="tools"></footer>
 </div>
@@ -438,7 +439,7 @@ const camClick=async()=>{sheet.classList.remove('show');if(S.cam){stopCam();retu
   hl=await vm.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},runningMode:'VIDEO',numHands:1});
   camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480},audio:false});
   const v=$('video');v.srcObject=camStream;await v.play();v.style.display='block';
-  S.cam=true;$('bCamTop').classList.add('on');$('bCamTop').lastElementChild.textContent='إيقاف';S.free=null;smooth=null;$('hintT').textContent='ارفع السبّابة فقط وحرّكها لترسم. اقبض يدك أو افتحها لترفع القلم';camLoop();toast('الكاميرا جاهزة 📷',1500);
+  S.cam=true;$('bCamTop').classList.add('on');$('bCamTop').lastElementChild.textContent='إيقاف';S.free=null;smooth=null;$('hintT').textContent='السبّابة وحدها = رسم. السبّابة مع الوسطى (✌) أو قبضة أو كفّ مفتوح = رفع القلم';camLoop();toast('الكاميرا جاهزة 📷',1500);
  }catch(err){toast('تعذّر تشغيل الكاميرا. اسمح بالكاميرا أو استعمل اللمس ✏️',3500);console.error(err);stopCam()}
 };
 function stopCam(){S.cam=false;$('bCamTop').classList.remove('on');$('bCamTop').lastElementChild.textContent='كاميرا';S.camCur=null;S.camDown=false;cancelAnimationFrame(raf);if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;$('video').style.display='none';
@@ -448,11 +449,13 @@ function oneEuro(minC,beta){let xp=null,dxp=0,tp=0;const al=(c,dt)=>{const r=2*M
  return {reset(){xp=null},f(x,t){if(xp===null){xp=x;tp=t;dxp=0;return x}const dt=Math.max((t-tp)/1000,1e-3);tp=t;const dx=(x-xp)/dt;dxp=dxp+al(1,dt)*(dx-dxp);
   const c=minC+beta*Math.abs(dxp);xp=xp+al(c,dt)*(x-xp);return xp}}}
 const fx=oneEuro(1.2,0.02),fy=oneEuro(1.2,0.02);let penFrames=0,liftFrames=0;
-function pointing(L){ // index extended, other fingers curled
+function pointing(L){ // Draw = index up ALONE. Index+middle up (victory), fist or open palm = pen up.
+ // Same gesture scheme as common MediaPipe "virtual painter" projects (index = draw, index+middle = selection/lift),
+ // but finger extension is measured by distance to the wrist so it works at any hand rotation.
  const w=L[0];const dd=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const ext=(tip,pip)=>dd(tip,w)>dd(pip,w)*1.08;
- const idx=ext(L[8],L[6]);const others=[ext(L[12],L[10]),ext(L[16],L[14]),ext(L[20],L[18])].filter(Boolean).length;
- return idx&&others<=1;}
+ const idx=ext(L[8],L[6]),mid=ext(L[12],L[10]),ring=ext(L[16],L[14]),pinky=ext(L[20],L[18]);
+ return idx&&!mid&&(+ring+ +pinky)<=1;}
 function camLoop(){
  if(!S.cam)return;const v=$('video');
  if(v.readyState>=2&&v.currentTime!==lastT){lastT=v.currentTime;const now=performance.now();
