@@ -18,7 +18,7 @@ button{font:inherit;border:0;border-radius:12px;cursor:pointer}
 .colors{display:flex;gap:8px;align-items:center}
 .sw{width:32px;height:32px;border-radius:50%;border:3px solid #fff3}
 .sw.on{border-color:#fff;transform:scale(1.15)}
-.sz{background:#2a5a8c;color:#fff;height:34px;min-width:44px;font-size:15px}
+.sz.on{background:#1f9d55}.sz{background:#2a5a8c;color:#fff;height:34px;min-width:44px;font-size:15px}
 #wrap{position:relative;flex:1;min-height:0;background:#fff}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #hint{position:absolute;top:6px;left:6px;right:6px;text-align:center;pointer-events:none}
@@ -57,6 +57,7 @@ select{font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px so
   <div class="colors" id="colors"></div>
   <div class="row" style="gap:6px">
    <button class="sz" id="bSize">● رفيع</button>
+   <button class="sz" id="bShape"><span>تصحيح: لا</span></button>
    <button class="sz" id="bGrid">▦ شبكة</button>
   </div>
  </div>
@@ -64,7 +65,7 @@ select{font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px so
 <div id="wrap">
  <canvas id="cv"></canvas>
  <div id="hint"><span id="hintT"></span></div>
- <div id="cstat"></div><div id="ver">v5</div><video id="video" playsinline muted></video>
+ <div id="cstat"></div><div id="ver">v6</div><video id="video" playsinline muted></video>
 </div>
 <footer id="tools"></footer>
 </div>
@@ -76,6 +77,8 @@ select{font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px so
   <button class="big go" id="bCheck">تحقّق (Score)</button>
   <button class="big" id="bNoGuide">إخفاء الشكل</button>
  </div>
+ <h3>التنعيم (Lissage) <span id="smv">4</span>/5</h3>
+ <input type="range" id="smooth" min="1" max="5" value="4" style="width:100%;height:36px">
  <h3>أدوات على الشاشة</h3>
  <div class="grid2">
   <button class="big" id="bProt">المنقلة (Rapporteur)</button>
@@ -355,7 +358,7 @@ cv.addEventListener('pointermove',e=>{
 function endPtr(e){
  if(S.cam)return;
  if(ovDrag){ovDrag=null;return}
- if(S.free){const f=S.free;S.free=null;if(f.p.length>1||true){add(f)}return}
+ if(S.free){const f=S.free;S.free=null;commitFree(f);return}
  const raw=pos(e);
  if(S.dragging){S.dragging=false;const p=snapPt(raw);const t=T(S.tool);
   if(d(raw,S.dragFrom)>14&&S.pts.length===1&&t.n!==99){S.pts.push(p);S.cur=p;if(S.pts.length>=t.n)finish();else{hint();draw()}}
@@ -447,7 +450,7 @@ const camClick=async()=>{sheet.classList.remove('show');if(S.cam){stopCam();retu
   cstat('2/3 تشغيل الكاميرا… اضغط «سماح» (Autoriser)');
   camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
   const v=$('video');v.srcObject=camStream;v.setAttribute('playsinline','');v.muted=true;await v.play();v.style.display='block';
-  S.cam=true;$('bCamTop').classList.add('on');$('bCamTop').lastElementChild.textContent='إيقاف';S.free=null;lastT=-1;penFrames=0;liftFrames=0;fx.reset();fy.reset();
+  S.cam=true;$('bCamTop').classList.add('on');$('bCamTop').lastElementChild.textContent='إيقاف';S.free=null;lastT=-1;penScore=0;lost=0;mkFilters();S.shapeSnap=true;$('bShape').classList.add('on');$('bShape').querySelector('span').textContent='تصحيح: نعم';
   $('hintT').textContent='السبّابة وحدها = رسم. السبّابة مع الوسطى أو قبضة أو كفّ مفتوح = رفع القلم. (أو قرصة الإبهام والسبّابة)';
   cstat('3/3 جاهز ✔ أظهر يدك أمام الكاميرا');camLoop();
  }catch(err){
@@ -462,45 +465,91 @@ const camClick=async()=>{sheet.classList.remove('show');if(S.cam){stopCam();retu
  }
 };
 function stopCam(keep){S.cam=false;$('bCamTop').classList.remove('on');$('bCamTop').lastElementChild.textContent='كاميرا';S.camCur=null;S.camDown=false;cancelAnimationFrame(raf);if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;$('video').style.display='none';
- if(S.free){add(S.free);S.free=null}if(!keep)cstat('');hint();draw()}
+ endCamStroke();if(!keep)cstat('');hint();draw()}
 /* One Euro filter */
 function oneEuro(minC,beta){let xp=null,dxp=0,tp=0;const al=(c,dt)=>{const r=2*Math.PI*c*dt;return r/(r+1)};
  return {reset(){xp=null},f(x,t){if(xp===null){xp=x;tp=t;dxp=0;return x}const dt=Math.max((t-tp)/1000,1e-3);tp=t;const dx=(x-xp)/dt;dxp=dxp+al(1,dt)*(dx-dxp);
   const c=minC+beta*Math.abs(dxp);xp=xp+al(c,dt)*(x-xp);return xp}}}
-const fx=oneEuro(1.2,0.02),fy=oneEuro(1.2,0.02);let penFrames=0,liftFrames=0;
-function pointing(L){ // Draw = index up ALONE. Index+middle up (victory), fist or open palm = pen up.
- // Same gesture scheme as common MediaPipe "virtual painter" projects (index = draw, index+middle = selection/lift),
- // but finger extension is measured by distance to the wrist so it works at any hand rotation.
+const SM_CUT=[3,2,1.2,0.7,0.4],SM_EMA=[0.7,0.5,0.35,0.25,0.15];
+S.smooth=4;S.shapeSnap=false;
+let fx,fy,ex=null,ey=null;
+function mkFilters(){const c=SM_CUT[S.smooth-1];fx=oneEuro(c,0.008);fy=oneEuro(c,0.008);ex=null;ey=null}
+mkFilters();
+let penScore=0,lost=0,penDown=false,lastGood=null;
+function pointing(L){ // Draw = index up ALONE. Index+middle (victory), fist or open palm = pen up.
+ // Gesture scheme used by common MediaPipe "virtual painter" projects (index = draw, index+middle = selection/lift); reimplemented here.
  const w=L[0];const dd=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const ext=(tip,pip)=>dd(tip,w)>dd(pip,w)*1.08;
  const idx=ext(L[8],L[6]),mid=ext(L[12],L[10]),ring=ext(L[16],L[14]),pinky=ext(L[20],L[18]);
  return idx&&!mid&&(+ring+ +pinky)<=1;}
+function endCamStroke(){if(S.free){if(S.free.p.length>3)commitFree(S.free);S.free=null}penDown=false;S.camDown=false;penScore=0}
 function camLoop(){
  if(!S.cam)return;const v=$('video');
  if(v.readyState>=2&&v.currentTime!==lastT){lastT=v.currentTime;const now=performance.now();
   const res=hl.detectForVideo(v,now);
-  if(res.landmarks&&res.landmarks.length){const L=res.landmarks[0];const tip=L[8];
-   // mirror + map the central part of the camera view to the whole canvas
-   const nx=Math.min(1,Math.max(0,((1-tip.x)-0.12)/0.76)),ny=Math.min(1,Math.max(0,(tip.y-0.1)/0.75));
-   const x=fx.f(nx*W,now),y=fy.f(ny*H,now);S.camCur=[x,y];cstat(S.free?'✔ اليد ظاهرة · القلم نازل (يرسم)':'✔ اليد ظاهرة · القلم مرفوع');
-   const pinch=Math.hypot(L[4].x-L[8].x,L[4].y-L[8].y)<Math.hypot(L[0].x-L[5].x,L[0].y-L[5].y)*0.4;if(pointing(L)||pinch){penFrames++;liftFrames=0}else{liftFrames++;penFrames=0}
-   if(penFrames>=2&&!S.free){S.free={t:'free',p:[[x,y]],c:S.color,w:S.size,size:S.size==2?5:7,cam:1};S.camDown=true}
-   if(S.free){if(liftFrames>=3){if(S.free.p.length>2)add(S.free);S.free=null;S.camDown=false}
-    else{const Lp=S.free.p[S.free.p.length-1];if(d(Lp,[x,y])>1.5)S.free.p.push([x,y])}}
-  }else{cstat('✋ لا أرى اليد. قرّبها من الكاميرا وفي ضوء جيّد');S.camCur=null;fx.reset();fy.reset();penFrames=0;liftFrames++;if(S.free&&liftFrames>=3){if(S.free.p.length>2)add(S.free);S.free=null;S.camDown=false}}
+  if(res.landmarks&&res.landmarks.length){lost=0;const L=res.landmarks[0];const tip=L[8];
+   // mirror; mild stretch of the central camera area (small hand move = small line move)
+   const nx=Math.min(1,Math.max(0,((1-tip.x)-0.1)/0.8)),ny=Math.min(1,Math.max(0,(tip.y-0.1)/0.8));
+   let x=fx.f(nx*W,now),y=fy.f(ny*H,now);
+   const a=SM_EMA[S.smooth-1];ex=ex===null?x:ex+a*(x-ex);ey=ey===null?y:ey+a*(y-ey);x=ex;y=ey;
+   const dz=2+S.smooth;
+   if(!S.camCur||Math.hypot(x-S.camCur[0],y-S.camCur[1])>dz*0.5)S.camCur=[x,y];
+   const pinch=Math.hypot(L[4].x-L[8].x,L[4].y-L[8].y)<Math.hypot(L[0].x-L[5].x,L[0].y-L[5].y)*0.35;
+   const want=(pointing(L)||pinch)?1:0;penScore=penScore*0.75+want*0.25;
+   if(!penDown&&penScore>0.8){penDown=true;S.free={t:'free',p:[S.camCur.slice()],c:S.color,w:S.size,size:S.size==2?5:7,cam:1};S.camDown=true}
+   else if(penDown&&penScore<0.3){endCamStroke()}
+   if(penDown&&S.free){const Lp=S.free.p[S.free.p.length-1];if(d(Lp,S.camCur)>dz)S.free.p.push(S.camCur.slice())}
+   cstat(penDown?'✔ اليد ظاهرة · القلم نازل (يرسم)':'✔ اليد ظاهرة · القلم مرفوع');
+  }else{lost++;
+   if(lost<=3){/* hold last position, keep pen state */}
+   else{cstat('✋ لا أرى اليد. قرّبها من الكاميرا وفي ضوء جيّد');if(lost>7){endCamStroke();S.camCur=null;mkFilters()}}
+  }
   draw();
  }
  raf=requestAnimationFrame(camLoop);
 }
 
+/* ---------- shape snap: line / circle / rectangle / triangle ---------- */
+function rdp(P,eps){if(P.length<3)return P;let dm=0,ix=0;const a=P[0],b=P[P.length-1];
+ for(let i=1;i<P.length-1;i++){const f=foot(a,b,P[i]);let dd=d(P[i],d(a,b)<1e-6?a:f);if(dd>dm){dm=dd;ix=i}}
+ if(dm>eps){const l=rdp(P.slice(0,ix+1),eps),r=rdp(P.slice(ix),eps);return l.slice(0,-1).concat(r)}return [a,b]}
+function snapStroke(p){
+ if(p.length<8)return null;let len=0;for(let i=1;i<p.length;i++)len+=d(p[i-1],p[i]);if(len<60)return null;
+ const a=p[0],b=p[p.length-1],chord=d(a,b);
+ // line
+ let dev=0;for(const q of p)dev=Math.max(dev,d(q,foot(a,b,q)));
+ if(chord>0.85*len&&dev<0.07*chord)return {t:'line',p:[a,b]};
+ if(chord>0.3*len)return null; // not closed
+ // closed: circle?
+ let cx=0,cy=0;p.forEach(q=>{cx+=q[0];cy+=q[1]});cx/=p.length;cy/=p.length;
+ const rs=p.map(q=>d(q,[cx,cy]));const rm=rs.reduce((u,v)=>u+v,0)/rs.length;const sd=Math.sqrt(rs.reduce((u,v)=>u+(v-rm)*(v-rm),0)/rs.length);
+ if(sd/rm<0.13)return {t:'circle',o:[cx,cy],r:rm};
+ // polygon
+ const closed=p.concat([p[0]]);let v=rdp(closed,0.045*len/4*2.2);
+ v=v.slice(0,-1);
+ // merge near-duplicate vertices
+ const w=[];v.forEach(q=>{if(!w.length||d(q,w[w.length-1])>0.08*len/4)w.push(q)});if(w.length>1&&d(w[0],w[w.length-1])<0.08*len/4)w.pop();
+ if(w.length===3)return {t:'poly',p:w};
+ if(w.length===4){let xs=w.map(q=>q[0]),ys=w.map(q=>q[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  // axis-aligned rectangle if corners are near the bbox corners
+  const cs=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];const tol=0.18*Math.max(x1-x0,y1-y0);
+  if(cs.every(c=>w.some(q=>d(q,c)<tol)))return {t:'poly',p:cs};
+  return {t:'poly',p:w}}
+ return null}
+function commitFree(f){
+ if(S.shapeSnap){const r=snapStroke(f.p);if(r){const sh=Object.assign({c:f.c,w:S.size},r);add(sh);toast('تم تصحيح الشكل ✔',900);return}}
+ add(f)}
+
 $('bCam').onclick=camClick;$('bCamTop').onclick=camClick;
 document.addEventListener('touchmove',e=>{if(!e.target.closest('#tools')&&!e.target.closest('#sheetin'))e.preventDefault()},{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());
+$('smooth').oninput=function(){S.smooth=+this.value;$('smv').textContent=this.value;mkFilters()};
+$('bShape').onclick=function(){S.shapeSnap=!S.shapeSnap;this.classList.toggle('on',S.shapeSnap);this.querySelector('span').textContent=S.shapeSnap?'تصحيح: نعم':'تصحيح: لا';toast(S.shapeSnap?'سيُصحَّح الخط المستقيم والدائرة والمثلث والمستطيل تلقائيا':'التصحيح متوقف',2000)};
 /* init */
 setTool('pencil');
 setTimeout(resize,0);
 new ResizeObserver(resize).observe($('wrap'));
-window.__S=S;
+window.__S=S;window.__snap=snapStroke;
 })();
 </script>
 </body>
