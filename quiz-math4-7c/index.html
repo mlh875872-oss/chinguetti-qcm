@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: critère de colinéarité · orthogonalité — رياضيات السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: critère de colinéarité · orthogonalité</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+  {
+    "emoji": "📖",
+    "q": "colinéaires يعني المتجهان…\nمتجهان colinéaires يعني…",
+    "choices": [
+      "لهما نفس البداية",
+      "لهما نفس الطول فقط",
+      "أحدهما k fois الآخر: المركّبتان proportionnelles",
+      "متعامدان"
+    ],
+    "answer": 2,
+    "explain": "نفس الاتجاه: x = k·x′ و y = k·y′ بنفس k."
+  },
+  {
+    "emoji": "📖",
+    "q": "critère de colinéarité هو…\nمعيار الاستقامية هو…",
+    "choices": [
+      "x × x′ = y × y′",
+      "x × y′ − x′ × y = 0",
+      "x × x′ + y × y′ = 0",
+      "x + y = 0"
+    ],
+    "answer": 1,
+    "explain": "ضرب متقاطع ثم طرح!"
+  },
+  {
+    "emoji": "🔑",
+    "q": "colinéarité نحسبها بـ… و orthogonalité بـ…\nمعيار الاستقامية بـ… ومعيار التعامد بـ…",
+    "choices": [
+      "طرح في كلتيهما",
+      "جمع في كلتيهما",
+      "طرح في الأولى وجمع في الثانية",
+      "جمع في الأولى وطرح في الثانية"
+    ],
+    "answer": 2,
+    "explain": "احفظها: colinéarité طرح، orthogonalité جمع."
+  },
+  {
+    "emoji": "📖",
+    "q": "critère d'orthogonalité هو…\nمعيار التعامد هو…",
+    "choices": [
+      "x × x′ + y × y′ = 0",
+      "x × y = x′ × y′",
+      "x + x′ = 0",
+      "x × y′ − x′ × y = 0"
+    ],
+    "answer": 0,
+    "explain": "ضرب المركّبتين المتناظرتين ثم الجمع."
+  },
+  {
+    "emoji": "⚠️",
+    "q": "critère d'orthogonalité يعمل فقط في…\nمعيار التعامد يعمل فقط في…",
+    "choices": [
+      "الشبكة بدون محاور",
+      "أي repère",
+      "repère quelconque",
+      "repère orthonormé: محوران متعامدان وبنفس الوحدة"
+    ],
+    "answer": 3,
+    "explain": "انتبه: الشرط orthonormé ضروري للتعامد."
+  },
+  {
+    "emoji": "🎯",
+    "q": "vecteur u(4 ; −7) و vecteur v(−12 ; 21): هل هما colinéaires؟\nu(4 ; −7) و v(−12 ; 21): هل هما على نفس الاتجاه؟",
+    "choices": [
+      "لا، الطرح ليس صفرًا",
+      "متعامدان",
+      "نعم: 4×21 = 84 و −7×(−12) = 84، الطرح صفر",
+      "لا نستطيع المعرفة"
+    ],
+    "answer": 2,
+    "explain": "84 − 84 = 0: colinéaires!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "vecteur u(5 ; −2) و vecteur v(15 ; −7): النتيجة؟\nu(5 ; −2) و v(15 ; −7): ما نتيجة المعيار؟",
+    "choices": [
+      "colinéaires لأن النتيجة صفر",
+      "orthogonaux",
+      "المعيار = 65",
+      "pas colinéaires: −35 − (−30) = −5 ≠ 0"
+    ],
+    "answer": 3,
+    "explain": "انتبه للناقص مع الناقص: −35 + 30 = −5."
+  },
+  {
+    "emoji": "🎯",
+    "q": "vecteur u(2 ; 3) و vecteur v(−3 ; 2): هل هما orthogonaux؟\nu(2 ; 3) و v(−3 ; 2): هل هما متعامدان؟",
+    "choices": [
+      "colinéaires",
+      "لا، النتيجة 12",
+      "نعم: −6 + 6 = 0، نكتب u perpendiculaire à v",
+      "لا نستطيع المعرفة"
+    ],
+    "answer": 2,
+    "explain": "2×(−3) + 3×2 = −6 + 6 = 0."
+  },
+  {
+    "emoji": "🎯",
+    "q": "vecteur a(−2 ; 4) و vecteur b(5 ; 2): هل هما orthogonaux؟\na(−2 ; 4) و b(5 ; 2): هل هما متعامدان؟",
+    "choices": [
+      "لا: −10 + 8 = −2 ≠ 0",
+      "نعم، لأن 4 = 2×2",
+      "نعم، النتيجة صفر",
+      "colinéaires"
+    ],
+    "answer": 0,
+    "explain": "مثال مضاد من الدرس: ليسا متعامدين."
+  },
+  {
+    "emoji": "📖",
+    "q": "المستقيمان (AB) و (CD) parallèles يعني…\nتوازي المستقيمين (AB) و (CD) يعني…",
+    "choices": [
+      "لهما نقطة مشتركة",
+      "AB = CD في الطول",
+      "زاويتهما قائمة",
+      "vecteur AB و vecteur CD colinéaires"
+    ],
+    "answer": 3,
+    "explain": "التوازي = نفس الاتجاه = الاستقامية."
+  },
+  {
+    "emoji": "📖",
+    "q": "ثلاث نقاط E و B و D alignés يعني…\nثلاث نقاط على خط واحد يعني…",
+    "choices": [
+      "النقاط مختلفة",
+      "المسافات متساوية",
+      "EB عمودي على ED",
+      "vecteur EB و vecteur ED colinéaires"
+    ],
+    "answer": 3,
+    "explain": "نفس النقطة E والاتجاه نفسه: على خط واحد."
+  },
+  {
+    "emoji": "🎯",
+    "q": "A(−1 ; 1) B(3 ; 2) C(−2 ; −3) D(6 ; −1): ماذا عن (AB) و (CD)؟\nمع هذه النقاط: المستقيمان (AB) و (CD)…",
+    "choices": [
+      "perpendiculaires",
+      "parallèles: AB(4 ; 1) و CD(8 ; 2) و 4×2 − 8×1 = 0",
+      "متطابقان",
+      "ليسا parallèles"
+    ],
+    "answer": 1,
+    "explain": "AB = (4;1)، CD = (8;2)، والطرح: 8 − 8 = 0."
+  },
+  {
+    "emoji": "🎯",
+    "q": "E(5 ; 0) B(3 ; 2) D(6 ; −1): هل النقاط alignés؟\nهل النقاط E و B و D على خط واحد؟",
+    "choices": [
+      "فقط E و B",
+      "نعم: EB(−2 ; 2) و ED(1 ; −1) و 2 − 2 = 0",
+      "فقط B و D",
+      "لا، ليست على خط واحد"
+    ],
+    "answer": 1,
+    "explain": "−2×(−1) − 1×2 = 2 − 2 = 0: alignés!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "vecteur u(1 ; 2) و vecteur v(3 ; 6): هل هما colinéaires؟\nu(1 ; 2) و v(3 ; 6): هل هما على نفس الاتجاه؟",
+    "choices": [
+      "orthogonaux",
+      "لا، النتيجة 12",
+      "نعم: 1×6 − 3×2 = 6 − 6 = 0",
+      "نعم لأن 3 = 3×1 فقط"
+    ],
+    "answer": 2,
+    "explain": "لاحظ: v = 3u."
+  },
+  {
+    "emoji": "🧮",
+    "q": "vecteur u(4 ; −2) و vecteur v(1 ; 2): هل هما orthogonaux؟\nu(4 ; −2) و v(1 ; 2): هل هما متعامدان؟",
+    "choices": [
+      "نعم: 4×1 + (−2)×2 = 4 − 4 = 0",
+      "لا نستطيع المعرفة",
+      "colinéaires",
+      "لا، النتيجة 8"
+    ],
+    "answer": 0,
+    "explain": "الضرب ثم الجمع: 4 − 4 = 0."
+  },
+  {
+    "emoji": "🧮",
+    "q": "vecteur u(3 ; 1) و vecteur v(1 ; 3): ماذا عنهما؟\nu(3 ; 1) و v(1 ; 3): ما حالهما؟",
+    "choices": [
+      "colinéaires",
+      "لا colinéaires ولا orthogonaux: 9 − 1 = 8 و 3 + 3 = 6",
+      "orthogonaux",
+      "colinéaires و orthogonaux معًا"
+    ],
+    "answer": 1,
+    "explain": "كلا المعيارين لا يساوي صفرًا."
+  },
+  {
+    "emoji": "🔑",
+    "q": "إذا كان vecteur v = −3 fois vecteur u فالمتجهان…\nإذا كان v = −3u فالمتجهان…",
+    "choices": [
+      "متساويان",
+      "لا علاقة بينهما",
+      "colinéaires دائمًا: أحدهما k fois الآخر",
+      "orthogonaux دائمًا"
+    ],
+    "answer": 2,
+    "explain": "k = −3: نفس الاتجاه مع انعكاس الجهة."
+  },
+  {
+    "emoji": "⚠️",
+    "q": "الفخ الشهير: في critère de colinéarité نحسب…\nفي معيار الاستقامية نحسب…",
+    "choices": [
+      "x × y + x′ × y′",
+      "x × y′ − x′ × y: ضرب متقاطع ثم طرح",
+      "x × x′ + y × y′: هذا للتعامد",
+      "x′ × y′ − x × y فقط"
+    ],
+    "answer": 1,
+    "explain": "لا تخلط: الاستقامية طرح، التعامد جمع!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "vecteur u(6 ; −3) و vecteur v(−2 ; 1): هل هما colinéaires؟\nu(6 ; −3) و v(−2 ; 1): هل هما على نفس الاتجاه؟",
+    "choices": [
+      "orthogonaux",
+      "نعم: 6×1 − (−2)×(−3) = 6 − 6 = 0",
+      "لا، النتيجة −12",
+      "لا، النتيجة 12"
+    ],
+    "answer": 1,
+    "explain": "u = −3v: colinéaires!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "تمرين الكتاب: فحصنا u و v و (AB) مع (CD) و E مع B و D. النتيجة؟\nتمرين الكتاب: ما النتائج الثلاث؟",
+    "choices": [
+      "فقط alignés",
+      "فقط parallèles",
+      "colinéaires نعم · parallèles نعم · alignés نعم",
+      "كلها لا"
+    ],
+    "answer": 2,
+    "explain": "الطرح صفر في الحالات الثلاث: نتيجة الكتاب بالضبط!"
+  }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
