@@ -24,7 +24,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 #hint{position:absolute;top:6px;left:6px;right:6px;text-align:center;pointer-events:none}
 #hint span{display:inline-block;background:#12355bdd;color:#fff;padding:6px 12px;border-radius:14px;font-size:15px;max-width:100%}
 #video{position:absolute;bottom:6px;left:6px;width:110px;height:82px;border-radius:10px;object-fit:cover;transform:scaleX(-1);display:none;border:2px solid #fff;z-index:3}
-#ver{position:absolute;bottom:4px;right:6px;font-size:11px;color:#678;background:#fffc;padding:1px 6px;border-radius:8px;pointer-events:none}footer{touch-action:pan-x;background:#fff;border-top:2px solid #cfd9e4;display:flex;gap:6px;padding:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#cstat{position:absolute;left:8px;right:8px;bottom:34px;display:none;color:#fff;padding:8px 12px;border-radius:12px;font-size:15px;text-align:center;z-index:4;pointer-events:none}#ver{position:absolute;bottom:4px;right:6px;font-size:11px;color:#678;background:#fffc;padding:1px 6px;border-radius:8px;pointer-events:none}footer{touch-action:pan-x;background:#fff;border-top:2px solid #cfd9e4;display:flex;gap:6px;padding:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tb{flex:0 0 auto;min-width:64px;height:64px;background:#e6eef7;color:#12355b;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.2;padding:2px 6px}
 .tb b{font-size:24px;font-weight:normal;line-height:1.1}
 .tb.on{background:#12355b;color:#fff}
@@ -64,7 +64,7 @@ select{font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px so
 <div id="wrap">
  <canvas id="cv"></canvas>
  <div id="hint"><span id="hintT"></span></div>
- <div id="ver">v4</div><video id="video" playsinline muted></video>
+ <div id="cstat"></div><div id="ver">v5</div><video id="video" playsinline muted></video>
 </div>
 <footer id="tools"></footer>
 </div>
@@ -431,19 +431,38 @@ function swapCtx(c){ctx=c}
 
 /* ---------- camera air drawing ---------- */
 let hl=null,raf=0,camStream=null,lastT=-1,smooth=null;
+const CDNS=['https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14','https://unpkg.com/@mediapipe/tasks-vision@0.10.14'];
+const MODEL='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+function cstat(t,bad){const e=$('cstat');e.style.display=t?'block':'none';e.textContent=t||'';e.style.background=bad?'#c1121f':'#12355bee'}
 const camClick=async()=>{sheet.classList.remove('show');if(S.cam){stopCam();return}
- toast('جارٍ تشغيل الكاميرا… اضغط «سماح» (Autoriser)',4000);
  try{
-  const vm=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
-  const fs=await vm.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
-  hl=await vm.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},runningMode:'VIDEO',numHands:1});
-  camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480},audio:false});
-  const v=$('video');v.srcObject=camStream;await v.play();v.style.display='block';
-  S.cam=true;$('bCamTop').classList.add('on');$('bCamTop').lastElementChild.textContent='إيقاف';S.free=null;smooth=null;$('hintT').textContent='السبّابة وحدها = رسم. السبّابة مع الوسطى (✌) أو قبضة أو كفّ مفتوح = رفع القلم';camLoop();toast('الكاميرا جاهزة 📷',1500);
- }catch(err){toast('تعذّر تشغيل الكاميرا. اسمح بالكاميرا أو استعمل اللمس ✏️',3500);console.error(err);stopCam()}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw {name:'NoMedia'};
+  cstat('1/3 تحميل نموذج اليد… (Chargement du modèle)');
+  let vm=null,base=null,lastErr=null;
+  for(const c of CDNS){try{vm=await import(c+'/vision_bundle.mjs');base=c;break}catch(e){lastErr=e;cstat('الخادم الأول لم يعمل، أجرّب خادما آخر…')}}
+  if(!vm)throw {name:'NoLib',m:lastErr};
+  const fs=await vm.FilesetResolver.forVisionTasks(base+'/wasm');
+  try{hl=await vm.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:'GPU'},runningMode:'VIDEO',numHands:1})}
+  catch(e){hl=await vm.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'VIDEO',numHands:1})}
+  cstat('2/3 تشغيل الكاميرا… اضغط «سماح» (Autoriser)');
+  camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+  const v=$('video');v.srcObject=camStream;v.setAttribute('playsinline','');v.muted=true;await v.play();v.style.display='block';
+  S.cam=true;$('bCamTop').classList.add('on');$('bCamTop').lastElementChild.textContent='إيقاف';S.free=null;lastT=-1;penFrames=0;liftFrames=0;fx.reset();fy.reset();
+  $('hintT').textContent='السبّابة وحدها = رسم. السبّابة مع الوسطى أو قبضة أو كفّ مفتوح = رفع القلم. (أو قرصة الإبهام والسبّابة)';
+  cstat('3/3 جاهز ✔ أظهر يدك أمام الكاميرا');camLoop();
+ }catch(err){
+  const n=err&&err.name;let m='تعذّر تشغيل الكاميرا.';
+  if(n==='NotAllowedError'||n==='PermissionDeniedError')m='الكاميرا مرفوضة. افتح إعدادات المتصفح واسمح للكاميرا لهذا الموقع، ثم أعد المحاولة.';
+  else if(n==='NotFoundError'||n==='DevicesNotFoundError')m='لا توجد كاميرا في هذا الجهاز.';
+  else if(n==='NotReadableError')m='الكاميرا مستعملة في تطبيق آخر. أغلقه ثم أعد المحاولة.';
+  else if(n==='NoMedia')m='هذا المتصفح لا يدعم الكاميرا. استعمل Chrome أو Safari.';
+  else if(n==='NoLib')m='تعذّر تحميل مكتبة تتبّع اليد. تحقّق من الإنترنت ثم أعد المحاولة.';
+  else m+=' ('+(n||'')+' '+((err&&err.message)||'')+')';
+  cstat(m,true);console.error(err);stopCam(true);
+ }
 };
-function stopCam(){S.cam=false;$('bCamTop').classList.remove('on');$('bCamTop').lastElementChild.textContent='كاميرا';S.camCur=null;S.camDown=false;cancelAnimationFrame(raf);if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;$('video').style.display='none';
- if(S.free){add(S.free);S.free=null}hint();draw()}
+function stopCam(keep){S.cam=false;$('bCamTop').classList.remove('on');$('bCamTop').lastElementChild.textContent='كاميرا';S.camCur=null;S.camDown=false;cancelAnimationFrame(raf);if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;$('video').style.display='none';
+ if(S.free){add(S.free);S.free=null}if(!keep)cstat('');hint();draw()}
 /* One Euro filter */
 function oneEuro(minC,beta){let xp=null,dxp=0,tp=0;const al=(c,dt)=>{const r=2*Math.PI*c*dt;return r/(r+1)};
  return {reset(){xp=null},f(x,t){if(xp===null){xp=x;tp=t;dxp=0;return x}const dt=Math.max((t-tp)/1000,1e-3);tp=t;const dx=(x-xp)/dt;dxp=dxp+al(1,dt)*(dx-dxp);
@@ -463,17 +482,20 @@ function camLoop(){
   if(res.landmarks&&res.landmarks.length){const L=res.landmarks[0];const tip=L[8];
    // mirror + map the central part of the camera view to the whole canvas
    const nx=Math.min(1,Math.max(0,((1-tip.x)-0.12)/0.76)),ny=Math.min(1,Math.max(0,(tip.y-0.1)/0.75));
-   const x=fx.f(nx*W,now),y=fy.f(ny*H,now);S.camCur=[x,y];
-   if(pointing(L)){penFrames++;liftFrames=0}else{liftFrames++;penFrames=0}
+   const x=fx.f(nx*W,now),y=fy.f(ny*H,now);S.camCur=[x,y];cstat(S.free?'✔ اليد ظاهرة · القلم نازل (يرسم)':'✔ اليد ظاهرة · القلم مرفوع');
+   const pinch=Math.hypot(L[4].x-L[8].x,L[4].y-L[8].y)<Math.hypot(L[0].x-L[5].x,L[0].y-L[5].y)*0.4;if(pointing(L)||pinch){penFrames++;liftFrames=0}else{liftFrames++;penFrames=0}
    if(penFrames>=2&&!S.free){S.free={t:'free',p:[[x,y]],c:S.color,w:S.size,size:S.size==2?5:7,cam:1};S.camDown=true}
    if(S.free){if(liftFrames>=3){if(S.free.p.length>2)add(S.free);S.free=null;S.camDown=false}
     else{const Lp=S.free.p[S.free.p.length-1];if(d(Lp,[x,y])>1.5)S.free.p.push([x,y])}}
-  }else{S.camCur=null;fx.reset();fy.reset();penFrames=0;liftFrames++;if(S.free&&liftFrames>=3){if(S.free.p.length>2)add(S.free);S.free=null;S.camDown=false}}
+  }else{cstat('✋ لا أرى اليد. قرّبها من الكاميرا وفي ضوء جيّد');S.camCur=null;fx.reset();fy.reset();penFrames=0;liftFrames++;if(S.free&&liftFrames>=3){if(S.free.p.length>2)add(S.free);S.free=null;S.camDown=false}}
   draw();
  }
  raf=requestAnimationFrame(camLoop);
 }
 
+$('bCam').onclick=camClick;$('bCamTop').onclick=camClick;
+document.addEventListener('touchmove',e=>{if(!e.target.closest('#tools')&&!e.target.closest('#sheetin'))e.preventDefault()},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
 /* init */
 setTool('pencil');
 setTimeout(resize,0);
