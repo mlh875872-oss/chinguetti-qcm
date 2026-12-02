@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: multiplication par un réel · colinéarité — رياضيات السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: multiplication par un réel · colinéarité</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+  {
+    "emoji": "📖",
+    "q": "k·u : la longueur du résultat est…\nطول المتجه k·u هو…",
+    "choices": [
+      "k فقط",
+      "k + norme de u",
+      "valeur absolue de k × norme de u",
+      "norme de u فقط"
+    ],
+    "answer": 2,
+    "explain": "الطول يتضاعف في |k|."
+  },
+  {
+    "emoji": "📖",
+    "q": "k·u : sa direction est…\nاتجاه المتجه k·u هو…",
+    "choices": [
+      "toujours la direction de u",
+      "لا اتجاه له",
+      "حسب k",
+      "direction عمودية على u"
+    ],
+    "answer": 0,
+    "explain": "direction نفس direction الـ u دائمًا!"
+  },
+  {
+    "emoji": "📖",
+    "q": "k·u : son sens est…\nجهة المتجه k·u هي…",
+    "choices": [
+      "حسب طول u",
+      "دائمًا المعاكس",
+      "sens de u si k>0, opposé si k<0",
+      "دائمًا نفس sens de u"
+    ],
+    "answer": 2,
+    "explain": "انظر إلى signe العدد أولًا."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Si k = 0, alors k·u = ?\nإذا كان k = 0 فإن k·u يساوي؟",
+    "choices": [
+      "vecteur u",
+      "vecteur nul",
+      "opposé de u",
+      "لا يوجد"
+    ],
+    "answer": 1,
+    "explain": "صفر في أي متجه = vecteur nul."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Si k = 1, alors k·u = ?\nإذا كان k = 1 فإن k·u يساوي؟",
+    "choices": [
+      "opposé de u",
+      "vecteur u نفسه",
+      "2u",
+      "vecteur nul"
+    ],
+    "answer": 1,
+    "explain": "الواحد لا يغير شيئًا."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Si k = −1, alors k·u = ?\nإذا كان k = −1 فإن k·u يساوي؟",
+    "choices": [
+      "vecteur nul",
+      "vecteur u",
+      "opposé de u · معاكس u",
+      "2u"
+    ],
+    "answer": 2,
+    "explain": "ناقص واحد يقلب الجهة فقط."
+  },
+  {
+    "emoji": "🔑",
+    "q": "k(u + v) = ?\nk(u + v) يساوي؟",
+    "choices": [
+      "ku + v",
+      "k + u + v",
+      "kuv",
+      "ku + kv"
+    ],
+    "answer": 3,
+    "explain": "التوزيع كما في الحساب العادي."
+  },
+  {
+    "emoji": "🔑",
+    "q": "(k + k′)u = ?\n(k + k′)u يساوي؟",
+    "choices": [
+      "ku + k′",
+      "ku + k′u",
+      "2ku",
+      "kk′u"
+    ],
+    "answer": 1,
+    "explain": "نجمع العددين في نفس المتجه."
+  },
+  {
+    "emoji": "🔑",
+    "q": "k(k′u) = ?\nk(k′u) يساوي؟",
+    "choices": [
+      "kk′ + u",
+      "k′(ku) مختلف",
+      "(k × k′)u",
+      "(k + k′)u"
+    ],
+    "answer": 2,
+    "explain": "الأعداد تتضاعف والمتجه يبقى."
+  },
+  {
+    "emoji": "📖",
+    "q": "u et v non nuls sont colinéaires si…\nمتجهان غير nul يكونان colinéaires إذا…",
+    "choices": [
+      "il existe k avec v = k·u",
+      "لهما نفس الطول فقط",
+      "كانا متعامدين",
+      "مجموعهما صفر"
+    ],
+    "answer": 0,
+    "explain": "علاقة من هذا الشكل = relation de colinéarité."
+  },
+  {
+    "emoji": "🔑",
+    "q": "colinéaires veut dire géométriquement…\ncolinéaires تعني هندسيًا…",
+    "choices": [
+      "نفس البداية",
+      "نفس الطول",
+      "متعامدين",
+      "même direction : parallèles ou sur une même droite"
+    ],
+    "answer": 3,
+    "explain": "نفس direction فقط: متوازيان أو على خط واحد."
+  },
+  {
+    "emoji": "🔑",
+    "q": "La grande règle : k·u et u ont toujours…\nالقاعدة الكبرى: k·u و u لهما دائمًا…",
+    "choices": [
+      "نفس الطول",
+      "la même direction",
+      "نفس البداية",
+      "نفس الجهة"
+    ],
+    "answer": 1,
+    "explain": "direction محفوظة، الجهة قد تنقلب."
+  },
+  {
+    "emoji": "🎯",
+    "q": "A, M, B alignés ⟺ ?\nالنقاط A و M و B على خط واحد ⟺؟",
+    "choices": [
+      "MA = MB",
+      "vecteurs MA et MB colinéaires",
+      "AB = 0",
+      "MA عمودي على MB"
+    ],
+    "answer": 1,
+    "explain": "الاستقامة تصبح colinéarité = حساب!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "2AB + 2BC = ? (Chasles)\n2AB + 2BC يساوي؟",
+    "choices": [
+      "2AC",
+      "4BC",
+      "0",
+      "2AB + 2CB"
+    ],
+    "answer": 0,
+    "explain": "أخرج 2 عاملًا ثم طبق Chasles."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Exercice : 3MA − MB = 0. Première étape ?\nتمرين: 3MA − MB = 0. الخطوة الأولى؟",
+    "choices": [
+      "M milieu de AB",
+      "ضرب في 3",
+      "décomposer MB = MA + AB par Chasles",
+      "خذ القيمة المطلقة"
+    ],
+    "answer": 2,
+    "explain": "خدعة الجزء الماضي: فكك بـ Chasles."
+  },
+  {
+    "emoji": "🎯",
+    "q": "3MA − MB = 0 donne…\n3MA − MB = 0 تعطي…",
+    "choices": [
+      "2MB = AB",
+      "3MA = MB فقط",
+      "2MA = AB",
+      "MA = AB"
+    ],
+    "answer": 2,
+    "explain": "3MA − MA − AB = 0."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Donc vecteur MA = ?\nإذن vecteur MA يساوي؟",
+    "choices": [
+      "AB",
+      "−½ AB",
+      "2 AB",
+      "½ AB"
+    ],
+    "answer": 3,
+    "explain": "اقسم على 2: MA = ½AB."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Ici k = ½ > 0 donc MA et AB ont…\nهنا k = ½ موجب إذن MA و AB لهما…",
+    "choices": [
+      "جهتان متعاكستان",
+      "même sens, et A est entre M et B",
+      "لا علاقة",
+      "M بين A و B"
+    ],
+    "answer": 1,
+    "explain": "k موجب: نفس الجهة! MA نصف AB ويبدأ قبله."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Conclusion de l'exercice : A, M, B sont…\nخلاصة التمرين: النقاط A و M و B هي…",
+    "choices": [
+      "M milieu de AB",
+      "مثلث قائم",
+      "غير مرتبطة",
+      "alignés · على خط واحد"
+    ],
+    "answer": 3,
+    "explain": "MA et AB colinéaires + A مشتركة = alignés."
+  },
+  {
+    "emoji": "🔑",
+    "q": "Pour prouver que des points sont alignés, l'outil du chapitre est…\nالأداة التي تثبت بها أن نقاطًا على خط واحد هي…",
+    "choices": [
+      "colinéarité de deux vecteurs",
+      "التناظر",
+      "المسافات فقط",
+      "الزوايا فقط"
+    ],
+    "answer": 0,
+    "explain": "اكتب vecteur = k × vecteur وانتهى!"
+  }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
