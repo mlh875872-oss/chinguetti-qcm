@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: الحساب الحرفي: النشر (développer) — رياضيات السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: الحساب الحرفي: النشر (développer)</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+  {
+    "emoji": "📖",
+    "q": "Développer, c'est…\nالنشر (développer) يعني…",
+    "choices": [
+      "حذف الحروف من العبارة",
+      "تحويل الجمع إلى ضرب",
+      "جعل كل الحدود موجبة",
+      "تحويل الضرب إلى جمع"
+    ],
+    "answer": 3,
+    "explain": "مثال: 3(x+2) = 3x + 6 — الضرب صار جمعا."
+  },
+  {
+    "emoji": "🔑",
+    "q": "La distributivité dit : k(a + b) = …\nقاعدة التوزيع: k(a + b) = …",
+    "choices": [
+      "k×a + b",
+      "(k+a) × (k+b)",
+      "k×a + k×b",
+      "k×a × k×b"
+    ],
+    "answer": 2,
+    "explain": "نوزع k على كل حد داخل القوس: لا ننسى أحدا!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "Développe : 3(x + 2)\nانشر: 3(x + 2)",
+    "choices": [
+      "3x + 2",
+      "6x",
+      "3x + 5",
+      "3x + 6"
+    ],
+    "answer": 3,
+    "explain": "ثلاثة أكياس في كل واحد x حمراء و2 زرقاء: 3x حمراء و6 زرقاء."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Développe : 5(x + 4)\nانشر: 5(x + 4)",
+    "choices": [
+      "5x + 4",
+      "5x + 9",
+      "5x + 20",
+      "20x"
+    ],
+    "answer": 2,
+    "explain": "5×x = 5x و5×4 = 20."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Développe : 7(2x − 3)\nانشر: 7(2x − 3)",
+    "choices": [
+      "14x − 3",
+      "14x + 21",
+      "9x − 21",
+      "14x − 21"
+    ],
+    "answer": 3,
+    "explain": "7×2x = 14x و7×(−3) = −21. الناقص يبقى ناقصا."
+  },
+  {
+    "emoji": "⚠️",
+    "q": "Le signe devant un terme…\nالإشارة (signe) أمام الحد…",
+    "choices": [
+      "تختفي دائما",
+      "تنتقل إلى الحد الآخر",
+      "تصبح موجبة دائما",
+      "تبقى معه عند النشر"
+    ],
+    "answer": 3,
+    "explain": "كل حد يحمل إشارته الخاصة به."
+  },
+  {
+    "emoji": "⚠️",
+    "q": "Négatif × négatif donne…\nسالب × سالب يعطي…",
+    "choices": [
+      "صفرا",
+      "عددا سالبا",
+      "عددا موجبا",
+      "حسب العدد الأكبر"
+    ],
+    "answer": 2,
+    "explain": "احفظها: سالب في سالب = موجب!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "Développe : −3(x − 5)\nانشر: −3(x − 5)",
+    "choices": [
+      "−3x − 15",
+      "−3x − 5",
+      "−3x + 15",
+      "3x + 15"
+    ],
+    "answer": 2,
+    "explain": "−3×x = −3x و−3×(−5) = +15. أكبر خطأ: نسيان الموجب!"
+  },
+  {
+    "emoji": "🔑",
+    "q": "La distributivité double : (a + b)(x + y) = …\nالتوزيع المزدوج: (a + b)(x + y) = …",
+    "choices": [
+      "ax + ay + bx + by",
+      "ax + ay فقط",
+      "ax + by فقط",
+      "abxy"
+    ],
+    "answer": 0,
+    "explain": "أربع مصافحات: كل حد من القوس الأول مع كل حد من الثاني."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Développe : (x + 3)(x + 2)\nانشر: (x + 3)(x + 2)",
+    "choices": [
+      "x² + 5x + 5",
+      "x² + 6",
+      "x² + 5x + 6",
+      "x² + 6x + 5"
+    ],
+    "answer": 2,
+    "explain": "x² و2x و3x و6، ثم نختزل: 2x + 3x = 5x."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Vérifie (x + 3)(x + 2) = x² + 5x + 6 pour x = 4\nتحقق من النشر عندما x = 4",
+    "choices": [
+      "36 و 42: النشر خاطئ",
+      "42 و 36: النشر خاطئ",
+      "لا نستطيع التحقق",
+      "42 و 42: النشر صحيح"
+    ],
+    "answer": 3,
+    "explain": "الأصل: 7×6 = 42. النتيجة: 16 + 20 + 6 = 42."
+  },
+  {
+    "emoji": "📖",
+    "q": "Après un développement, il faut toujours…\nبعد كل نشر يجب دائما…",
+    "choices": [
+      "تغيير الإشارات",
+      "حذف الحرف x",
+      "إضافة أقواس جديدة",
+      "البحث عن حدود من نفس العائلة واختزالها"
+    ],
+    "answer": 3,
+    "explain": "مثال: x² + 2x + 3x + 6 = x² + 5x + 6."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Développe puis réduis : (x − 1)(x + 5)\nانشر ثم اختزل: (x − 1)(x + 5)",
+    "choices": [
+      "x² + 4x + 5",
+      "x² + 5x − 5",
+      "x² + 4x − 5",
+      "x² − 4x − 5"
+    ],
+    "answer": 2,
+    "explain": "x² + 5x − x − 5، و5x − x = 4x."
+  },
+  {
+    "emoji": "⚠️",
+    "q": "Dans (2x − 3)(x − 2), le produit (−3) × (−2) donne…\nفي (2x − 3)(x − 2)، حاصل (−3) × (−2) هو…",
+    "choices": [
+      "−1",
+      "+5",
+      "−6",
+      "+6"
+    ],
+    "answer": 3,
+    "explain": "هذا هو الفخ الأخير: سالب في سالب = موجب!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "Développe puis réduis : (2x − 3)(x − 2)\nانشر ثم اختزل: (2x − 3)(x − 2)",
+    "choices": [
+      "2x² − 7x + 6",
+      "2x² − 7x − 6",
+      "2x² − 5x + 6",
+      "2x² + 7x + 6"
+    ],
+    "answer": 0,
+    "explain": "2x² − 4x − 3x + 6، و−4x − 3x = −7x."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Développe : (4x + 1)(7 + x)\nانشر: (4x + 1)(7 + x)",
+    "choices": [
+      "4x² + 11x + 7",
+      "4x² + 28x + x + 7",
+      "28x² + 4x + 7",
+      "4x² + 28x + 7"
+    ],
+    "answer": 1,
+    "explain": "4x×7 = 28x، 4x×x = 4x²، 1×7 = 7، 1×x = x."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Développe : (2x − 4)(5 + x)\nانشر: (2x − 4)(5 + x)",
+    "choices": [
+      "2x² + 10x − 20",
+      "2x² + 6x + 20",
+      "2x² − 6x − 20",
+      "2x² + 10x − 4x − 20"
+    ],
+    "answer": 3,
+    "explain": "2x×5 = 10x، 2x×x = 2x²، −4×5 = −20، −4×x = −4x."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Développe puis simplifie : (4x + 1)(7 + x) + (2x − 4)(5 + x)\nانشر ثم بسّط: (4x + 1)(7 + x) + (2x − 4)(5 + x)",
+    "choices": [
+      "6x² + 35x + 13",
+      "6x² + 27x − 13",
+      "6x² + 35x − 13",
+      "8x² + 35x − 13"
+    ],
+    "answer": 2,
+    "explain": "تمرين الكتاب: 4x²+2x² = 6x²، و28x+x+10x−4x = 35x، و7−20 = −13."
+  },
+  {
+    "emoji": "📖",
+    "q": "La prochaine leçon, factoriser, c'est…\nالدرس القادم factoriser (التحليل) هو…",
+    "choices": [
+      "جمع العائلات فقط",
+      "حذف الأقواس فقط",
+      "نفس النشر تماما",
+      "الطريقة العكسية: تحويل الجمع إلى ضرب"
+    ],
+    "answer": 3,
+    "explain": "النشر يفكك الأقواس، والتحليل يبنيها."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Développe : 10x + 3×2 où 3(x + 2) = …\nأكمل: 3(x + 2) = …",
+    "choices": [
+      "3x + 6",
+      "3x + 2",
+      "6x + 2",
+      "3x + 5"
+    ],
+    "answer": 0,
+    "explain": "نوزع 3 على x وعلى 2."
+  }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
