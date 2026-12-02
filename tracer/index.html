@@ -63,7 +63,7 @@ select{font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px so
 <div id="wrap">
  <canvas id="cv"></canvas>
  <div id="hint"><span id="hintT"></span></div>
- <div id="ver">v2</div><video id="video" playsinline muted></video>
+ <div id="ver">v3</div><video id="video" playsinline muted></video>
 </div>
 <footer id="tools"></footer>
 </div>
@@ -195,7 +195,7 @@ function lenLabel(a,b,c){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];const dx=b[0]-a[0
 function drawShape(s,prev){
  const dash=prev?[6,5]:null;
  switch(s.t){
-  case 'free':setStroke(s.c,s.size||s.w,dash);ctx.beginPath();s.p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));if(s.p.length==1)ctx.lineTo(s.p[0][0]+.1,s.p[0][1]);ctx.stroke();break;
+  case 'free':{setStroke(s.c,s.size||s.w,dash);const P=s.p;ctx.beginPath();ctx.moveTo(P[0][0],P[0][1]);if(P.length==1)ctx.lineTo(P[0][0]+.1,P[0][1]);else if(P.length==2)ctx.lineTo(P[1][0],P[1][1]);else{for(let i=1;i<P.length-1;i++){const mx=(P[i][0]+P[i+1][0])/2,my=(P[i][1]+P[i+1][1])/2;ctx.quadraticCurveTo(P[i][0],P[i][1],mx,my)}ctx.lineTo(P[P.length-1][0],P[P.length-1][1])}ctx.stroke();break}
   case 'line':setStroke(s.c,s.w,dash);ctx.beginPath();ctx.moveTo(...s.p[0]);ctx.lineTo(...s.p[1]);ctx.stroke();dot(s.p[0],s.c);dot(s.p[1],s.c);if(S.showLen)lenLabel(s.p[0],s.p[1]);break;
   case 'poly':{setStroke(s.c,s.w,dash);ctx.beginPath();s.p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));if(!prev||s.closed)ctx.closePath();ctx.stroke();s.p.forEach(q=>dot(q,s.c));
    if(S.showLen)for(let i=0;i<s.p.length;i++){if(prev&&!s.closed&&i==s.p.length-1)break;lenLabel(s.p[i],s.p[(i+1)%s.p.length])}break}
@@ -279,7 +279,7 @@ function draw(){
   for(const p of S.pts)dot(p,'#e63946')}
  if(S.cur&&!S.dragging&&['line','poly','rect','circle','arc','angle','perp','para','axis','meas','text'].includes(S.tool)){ctx.save();ctx.strokeStyle='#e63946';ctx.lineWidth=2;ctx.beginPath();ctx.arc(S.cur[0],S.cur[1],8,0,6.3);ctx.stroke();ctx.restore()}
  drawOverlay('prot');drawOverlay('rule');drawOverlay('set');
- if(S.camCur){ctx.save();ctx.fillStyle=S.camDown?'#e63946':'#1d6fd8';ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(S.camCur[0],S.camCur[1],S.camDown?9:14,0,6.3);ctx.fill();ctx.restore()}
+ if(S.camCur){ctx.save();ctx.fillStyle=S.camDown?'#e63946':'#1d6fd8';ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(S.camCur[0],S.camCur[1],S.camDown?8:13,0,6.3);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.restore()}
 }
 
 /* ---------- sampling (for eraser, score) ---------- */
@@ -438,31 +438,39 @@ const camClick=async()=>{sheet.classList.remove('show');if(S.cam){stopCam();retu
   hl=await vm.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},runningMode:'VIDEO',numHands:1});
   camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480},audio:false});
   const v=$('video');v.srcObject=camStream;await v.play();v.style.display='block';
-  S.cam=true;$('bCamTop').classList.add('on');$('bCamTop').lastElementChild.textContent='إيقاف';S.free=null;smooth=null;$('hintT').textContent='قرّب الإبهام من السبابة (قرصة) لتبدأ الرسم، وافتح يدك لتتوقف ✋';camLoop();toast('الكاميرا جاهزة 📷',1500);
+  S.cam=true;$('bCamTop').classList.add('on');$('bCamTop').lastElementChild.textContent='إيقاف';S.free=null;smooth=null;$('hintT').textContent='ارفع السبّابة فقط وحرّكها لترسم. اقبض يدك أو افتحها لترفع القلم';camLoop();toast('الكاميرا جاهزة 📷',1500);
  }catch(err){toast('تعذّر تشغيل الكاميرا. اسمح بالكاميرا أو استعمل اللمس ✏️',3500);console.error(err);stopCam()}
 };
 function stopCam(){S.cam=false;$('bCamTop').classList.remove('on');$('bCamTop').lastElementChild.textContent='كاميرا';S.camCur=null;S.camDown=false;cancelAnimationFrame(raf);if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;$('video').style.display='none';
  if(S.free){add(S.free);S.free=null}hint();draw()}
+/* One Euro filter */
+function oneEuro(minC,beta){let xp=null,dxp=0,tp=0;const al=(c,dt)=>{const r=2*Math.PI*c*dt;return r/(r+1)};
+ return {reset(){xp=null},f(x,t){if(xp===null){xp=x;tp=t;dxp=0;return x}const dt=Math.max((t-tp)/1000,1e-3);tp=t;const dx=(x-xp)/dt;dxp=dxp+al(1,dt)*(dx-dxp);
+  const c=minC+beta*Math.abs(dxp);xp=xp+al(c,dt)*(x-xp);return xp}}}
+const fx=oneEuro(1.2,0.02),fy=oneEuro(1.2,0.02);let penFrames=0,liftFrames=0;
+function pointing(L){ // index extended, other fingers curled
+ const w=L[0];const dd=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ const ext=(tip,pip)=>dd(tip,w)>dd(pip,w)*1.08;
+ const idx=ext(L[8],L[6]);const others=[ext(L[12],L[10]),ext(L[16],L[14]),ext(L[20],L[18])].filter(Boolean).length;
+ return idx&&others<=1;}
 function camLoop(){
  if(!S.cam)return;const v=$('video');
- if(v.readyState>=2&&v.currentTime!==lastT){lastT=v.currentTime;
-  const res=hl.detectForVideo(v,performance.now());
-  if(res.landmarks&&res.landmarks.length){const L=res.landmarks[0];const idx=L[8],th=L[4],wr=L[0],mc=L[5];
-   const sz=Math.hypot(wr.x-mc.x,wr.y-mc.y)||0.1;const pinch=Math.hypot(idx.x-th.x,idx.y-th.y)<sz*0.45;
-   const tx=(1-(idx.x+th.x)/2)*W,ty=((idx.y+th.y)/2)*H;
-   smooth=smooth?[smooth[0]*0.6+tx*0.4,smooth[1]*0.6+ty*0.4]:[tx,ty];
-   S.camCur=smooth.slice();
-   if(pinch){if(!S.free)S.free={t:'free',p:[],c:S.color,w:S.size};S.free.p.push(smooth.slice());S.camDown=true}
-   else{if(S.free){if(S.free.p.length>1)add(S.free);S.free=null}S.camDown=false}
-  }else{S.camCur=null;if(S.free){if(S.free.p.length>1)add(S.free);S.free=null}S.camDown=false}
+ if(v.readyState>=2&&v.currentTime!==lastT){lastT=v.currentTime;const now=performance.now();
+  const res=hl.detectForVideo(v,now);
+  if(res.landmarks&&res.landmarks.length){const L=res.landmarks[0];const tip=L[8];
+   // mirror + map the central part of the camera view to the whole canvas
+   const nx=Math.min(1,Math.max(0,((1-tip.x)-0.12)/0.76)),ny=Math.min(1,Math.max(0,(tip.y-0.1)/0.75));
+   const x=fx.f(nx*W,now),y=fy.f(ny*H,now);S.camCur=[x,y];
+   if(pointing(L)){penFrames++;liftFrames=0}else{liftFrames++;penFrames=0}
+   if(penFrames>=2&&!S.free){S.free={t:'free',p:[[x,y]],c:S.color,w:S.size,size:S.size==2?5:7,cam:1};S.camDown=true}
+   if(S.free){if(liftFrames>=3){if(S.free.p.length>2)add(S.free);S.free=null;S.camDown=false}
+    else{const Lp=S.free.p[S.free.p.length-1];if(d(Lp,[x,y])>1.5)S.free.p.push([x,y])}}
+  }else{S.camCur=null;fx.reset();fy.reset();penFrames=0;liftFrames++;if(S.free&&liftFrames>=3){if(S.free.p.length>2)add(S.free);S.free=null;S.camDown=false}}
   draw();
  }
  raf=requestAnimationFrame(camLoop);
 }
 
-$('bCam').onclick=camClick;$('bCamTop').onclick=camClick;
-document.addEventListener('touchmove',e=>{if(!e.target.closest('#tools')&&!e.target.closest('#sheetin'))e.preventDefault()},{passive:false});
-document.addEventListener('gesturestart',e=>e.preventDefault());
 /* init */
 setTool('pencil');
 setTimeout(resize,0);
