@@ -10,7 +10,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:"Noto Naskh Arabic","
 #app{display:flex;flex-direction:column;height:100%;height:100dvh}
 header{background:#12355b;color:#fff;padding:6px 8px;display:flex;flex-direction:column;gap:6px}
 .row{display:flex;gap:6px;align-items:center;justify-content:space-between}
-.title{font-size:16px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.camb{white-space:nowrap;flex:1;background:#1f9d55;color:#fff;height:44px;font-size:17px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px}.camb.on{background:#e63946}.hb{display:flex;align-items:center;justify-content:center}.title{font-size:16px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button{font:inherit;border:0;border-radius:12px;cursor:pointer}
 .hb{background:#2a5a8c;color:#fff;min-width:44px;height:40px;font-size:20px;padding:0 8px}
 .hb:active{background:#3b78b5}
@@ -43,13 +43,13 @@ select{font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px so
 <div id="app">
 <header>
  <div class="row">
-  <div class="title">📐 لوحة الرسم الهندسي</div>
+  <button class="camb" id="bCamTop"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg> <span>كاميرا</span></button>
   <div class="row" style="gap:6px">
-   <button class="hb" id="bUndo" title="تراجع">↩️</button>
-   <button class="hb" id="bRedo" title="إعادة">↪️</button>
-   <button class="hb" id="bClear" title="مسح الكل">🗑️</button>
-   <button class="hb" id="bSave" title="حفظ صورة">💾</button>
-   <button class="hb" id="bMore" title="المزيد">⚙️</button>
+   <button class="hb" id="bUndo" title="تراجع"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+   <button class="hb" id="bRedo" title="إعادة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button>
+   <button class="hb" id="bClear" title="مسح الكل"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg></button>
+   <button class="hb" id="bSave" title="حفظ صورة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button>
+   <button class="hb" id="bMore" title="المزيد"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
   </div>
  </div>
  <div class="row">
@@ -69,27 +69,27 @@ select{font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px so
 </div>
 
 <div id="sheet"><div id="sheetin">
- <h3>🎯 شكل للتتبّع (Figure guide)</h3>
+ <h3>شكل للتتبّع (Figure guide)</h3>
  <select id="guideSel"></select>
  <div class="grid2">
-  <button class="big go" id="bCheck">✅ تحقّق (Score)</button>
+  <button class="big go" id="bCheck">تحقّق (Score)</button>
   <button class="big" id="bNoGuide">إخفاء الشكل</button>
  </div>
- <h3>🧰 أدوات على الشاشة</h3>
+ <h3>أدوات على الشاشة</h3>
  <div class="grid2">
-  <button class="big" id="bProt">📐 المنقلة (Rapporteur)</button>
-  <button class="big" id="bRule">📏 المسطرة (Règle)</button>
-  <button class="big" id="bSet">📐 المثلث القائم (Équerre)</button>
-  <button class="big" id="bHand">✋ تحريك الأدوات</button>
+  <button class="big" id="bProt">المنقلة (Rapporteur)</button>
+  <button class="big" id="bRule">المسطرة (Règle)</button>
+  <button class="big" id="bSet">المثلث القائم (Équerre)</button>
+  <button class="big" id="bHand">تحريك الأدوات</button>
  </div>
- <h3>⚙️ خيارات</h3>
+ <h3>خيارات</h3>
  <div class="grid2">
-  <button class="big on" id="bSnap">🧲 الالتصاق بالشبكة</button>
-  <button class="big" id="bLen">🔢 إظهار الأطوال (cm)</button>
-  <button class="big" id="bReflect">🪞 انعكاس حول المحور (Symétrie)</button>
-  <button class="big" id="bLabel">🔤 تغيير الحرف التالي</button>
-  <button class="big" id="bCam">📷 الرسم بالهواء (Caméra)</button>
-  <button class="big" id="bClose">إغلاق ✖</button>
+  <button class="big on" id="bSnap">الالتصاق بالشبكة</button>
+  <button class="big" id="bLen">إظهار الأطوال (cm)</button>
+  <button class="big" id="bReflect">انعكاس حول المحور (Symétrie)</button>
+  <button class="big" id="bLabel">تغيير الحرف التالي</button>
+  <button class="big" id="bCam">الرسم بالهواء (Caméra)</button>
+  <button class="big" id="bClose">إغلاق </button>
  </div>
  <div style="font-size:13px;color:#456">كل 1 cm = 40 نقطة على الشبكة. الرسم لا يُرسل لأي مكان، يبقى على جهازك.</div>
 </div></div>
@@ -105,8 +105,8 @@ const COLORS=['#111111','#d62828','#1d6fd8','#1f9d55','#e07a00','#7b2cbf'];
 const S={tool:'pencil',color:COLORS[0],size:2,grid:true,snap:true,showLen:false,shapes:[],undo:[],redo:[],pts:[],cur:null,dragging:false,label:'A',guide:null,ink:null,axisLast:null,overlays:{prot:{on:false,x:150,y:300,r:0},rule:{on:false,x:60,y:400,r:0},set:{on:false,x:100,y:250,r:0}},free:null,cam:false};
 
 const TOOLS=[
- {id:'pencil',ic:'✏️',nm:'قلم حر',n:0,h:'ارسم بإصبعك أو بالفأرة'},
- {id:'line',ic:'📏',nm:'مستقيم',n:2,h:'اسحب من نقطة إلى نقطة، أو المس نقطتين'},
+ {id:'pencil',ic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>',nm:'قلم حر',n:0,h:'ارسم بإصبعك أو بالفأرة'},
+ {id:'line',ic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><circle cx="4" cy="20" r="2" fill="currentColor"/><circle cx="20" cy="4" r="2" fill="currentColor"/></svg>',nm:'مستقيم',n:2,h:'اسحب من نقطة إلى نقطة، أو المس نقطتين'},
  {id:'poly',ic:'⬠',nm:'مضلع',n:99,h:'المس الرؤوس بالترتيب، ثم المس الرأس الأول للإغلاق'},
  {id:'rect',ic:'▭',nm:'مستطيل',n:2,h:'المس زاويتين متقابلتين'},
  {id:'circle',ic:'⭕',nm:'دائرة',n:2,h:'المس المركز ثم نقطة على الدائرة (Compas)'},
@@ -115,10 +115,10 @@ const TOOLS=[
  {id:'perp',ic:'⊥',nm:'عمودي',n:3,h:'المس نقطتين لتحديد المستقيم، ثم المس النقطة التي يمر منها العمودي'},
  {id:'para',ic:'∥',nm:'موازٍ',n:3,h:'المس نقطتين لتحديد المستقيم، ثم المس النقطة التي يمر منها الموازي'},
  {id:'axis',ic:'┆',nm:'محور تناظر',n:2,h:'ارسم محور التناظر ثم اضغط ⚙️ ثم «انعكاس»'},
- {id:'meas',ic:'📐',nm:'قياس',n:2,h:'المس نقطتين لقياس المسافة بـ cm'},
+ {id:'meas',ic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>',nm:'قياس',n:2,h:'المس نقطتين لقياس المسافة بـ cm'},
  {id:'text',ic:'A',nm:'حرف / نص',n:1,h:'المس مكان النقطة لوضع الحرف التالي'},
- {id:'erase',ic:'🧽',nm:'ممحاة',n:1,h:'المس رسما لحذفه'},
- {id:'hand',ic:'✋',nm:'تحريك',n:1,h:'حرّك المنقلة أو المسطرة أو المثلث، واسحب النقطة الحمراء للتدوير'}
+ {id:'erase',ic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l8-10 8 6-6 8H8z"/><path d="M8 20h12"/></svg>',nm:'ممحاة',n:1,h:'المس رسما لحذفه'},
+ {id:'hand',ic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12V5a1.5 1.5 0 013 0v6M12 11V4a1.5 1.5 0 013 0v7M15 11V6a1.5 1.5 0 013 0v9a6 6 0 01-6 6h-1a6 6 0 01-5-3l-3-5a1.5 1.5 0 012-2l2 2"/></svg>',nm:'تحريك',n:1,h:'حرّك المنقلة أو المسطرة أو المثلث، واسحب النقطة الحمراء للتدوير'}
 ];
 const T=id=>TOOLS.find(t=>t.id===id);
 
@@ -393,7 +393,7 @@ GUIDES.forEach((g,i)=>{const o=document.createElement('option');o.value=i;o.text
 $('guideSel').onchange=()=>{const g=GUIDES[+$('guideSel').value];S.guide=(g.poly||g.circ)?g:null;draw();if(S.guide){sheet.classList.remove('show');toast('تتبّع الشكل المنقّط ثم اضغط ⚙️ ← تحقّق',2500)}};
 $('bNoGuide').onclick=()=>{S.guide=null;$('guideSel').value=0;draw();sheet.classList.remove('show')};
 $('bCheck').onclick=()=>{sheet.classList.remove('show');const sc=score();if(sc===null){toast('اختر شكلا للتتبّع أولا');return}
- toast(sc>=85?'ممتاز! 🌟 '+sc+'%':sc>=60?'جيد 👍 '+sc+'% ، حاول أن تكون أدق':'حاول من جديد 💪 '+sc+'%',3000)};
+ toast(sc>=85?'ممتاز! '+sc+'%':sc>=60?'جيد 👍 '+sc+'% ، حاول أن تكون أدق':'حاول من جديد 💪 '+sc+'%',3000)};
 function tog(btn,k,on){const o=S.overlays[k];o.on=!o.on;btn.classList.toggle('on',o.on);if(o.on){S.overlays[k].on=true;setTool('hand');sheet.classList.remove('show');toast('اسحب الأداة لتحريكها، والنقطة الحمراء للتدوير',2500)}draw()}
 $('bProt').onclick=function(){tog(this,'prot')};$('bRule').onclick=function(){tog(this,'rule')};$('bSet').onclick=function(){tog(this,'set')};
 $('bHand').onclick=()=>{setTool('hand');sheet.classList.remove('show')};
@@ -430,18 +430,18 @@ function swapCtx(c){ctx=c}
 
 /* ---------- camera air drawing ---------- */
 let hl=null,raf=0,camStream=null,lastT=-1,smooth=null;
-$('bCam').onclick=async()=>{sheet.classList.remove('show');if(S.cam){stopCam();return}
- toast('جارٍ تشغيل الكاميرا… (Chargement)',4000);
+const camClick=async()=>{sheet.classList.remove('show');if(S.cam){stopCam();return}
+ toast('جارٍ تشغيل الكاميرا… اضغط «سماح» (Autoriser)',4000);
  try{
   const vm=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
   const fs=await vm.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
   hl=await vm.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},runningMode:'VIDEO',numHands:1});
   camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480},audio:false});
   const v=$('video');v.srcObject=camStream;await v.play();v.style.display='block';
-  S.cam=true;S.free=null;smooth=null;$('hintT').textContent='قرّب الإبهام من السبابة (قرصة) لتبدأ الرسم، وافتح يدك لتتوقف ✋';camLoop();toast('الكاميرا جاهزة 📷',1500);
+  S.cam=true;$('bCamTop').classList.add('on');$('bCamTop').lastElementChild.textContent='إيقاف';S.free=null;smooth=null;$('hintT').textContent='قرّب الإبهام من السبابة (قرصة) لتبدأ الرسم، وافتح يدك لتتوقف ✋';camLoop();toast('الكاميرا جاهزة 📷',1500);
  }catch(err){toast('تعذّر تشغيل الكاميرا. اسمح بالكاميرا أو استعمل اللمس ✏️',3500);console.error(err);stopCam()}
 };
-function stopCam(){S.cam=false;S.camCur=null;S.camDown=false;cancelAnimationFrame(raf);if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;$('video').style.display='none';
+function stopCam(){S.cam=false;$('bCamTop').classList.remove('on');$('bCamTop').lastElementChild.textContent='كاميرا';S.camCur=null;S.camDown=false;cancelAnimationFrame(raf);if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;$('video').style.display='none';
  if(S.free){add(S.free);S.free=null}hint();draw()}
 function camLoop(){
  if(!S.cam)return;const v=$('video');
@@ -460,6 +460,7 @@ function camLoop(){
  raf=requestAnimationFrame(camLoop);
 }
 
+$('bCam').onclick=camClick;$('bCamTop').onclick=camClick;
 /* init */
 setTool('pencil');
 setTimeout(resize,0);
