@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;width:100%;touch-action:none;font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;background:#eef3f8;color:#1b2b3a;user-select:none;-webkit-user-select:none}
-#app{display:flex;flex-direction:column;height:100%;height:100dvh}
+#app{position:relative;display:flex;flex-direction:column;height:100%;height:100dvh}
 header{background:#12355b;color:#fff;padding:6px 8px;display:flex;flex-direction:column;gap:6px}
 .row{display:flex;gap:6px;align-items:center;justify-content:space-between}
 .camb{white-space:nowrap;flex:1;background:#1f9d55;color:#fff;height:44px;font-size:17px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px}.camb.on{background:#e63946}.hb{display:flex;align-items:center;justify-content:center}.title{font-size:16px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -16,14 +16,22 @@ button{font:inherit;border:0;border-radius:12px;cursor:pointer}
 .hb{background:#2a5a8c;color:#fff;min-width:44px;height:40px;font-size:20px;padding:0 8px}
 .hb:active{background:#3b78b5}
 .colors{display:flex;gap:8px;align-items:center}
-.sw{width:32px;height:32px;border-radius:50%;border:3px solid #fff3}
+.sw{width:28px;height:28px;border-radius:50%;border:3px solid #fff3}
 .sw.on{border-color:#fff;transform:scale(1.15)}
 .sz.on{background:#1f9d55}.sz{background:#2a5a8c;color:#fff;height:34px;min-width:44px;font-size:15px}
 #wrap{position:relative;flex:1;min-height:0;background:#fff}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #hint{position:absolute;top:6px;left:6px;right:6px;text-align:center;pointer-events:none}
 #hint span{display:inline-block;background:#12355bdd;color:#fff;padding:6px 12px;border-radius:14px;font-size:15px;max-width:100%}
-#video{position:absolute;bottom:6px;left:6px;width:110px;height:82px;border-radius:10px;object-fit:cover;transform:scaleX(-1);display:none;border:2px solid #fff;z-index:3}
+#video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none;z-index:0;background:#000}
+canvas{z-index:1}
+#app.cam header{position:absolute;top:0;left:0;right:0;z-index:6;background:rgba(18,53,91,.45)}
+#app.cam footer{position:absolute;bottom:0;left:0;right:0;z-index:6;background:rgba(255,255,255,.5);border-top:0}
+#app.cam #wrap{position:absolute;inset:0}
+#app.cam #hint{top:112px}
+#app.cam #cstat{bottom:92px}
+#app.cam #ver{bottom:92px}
+#app.cam .tb{min-width:56px;height:54px;opacity:.92}
 #cstat{position:absolute;left:8px;right:8px;bottom:34px;display:none;color:#fff;padding:8px 12px;border-radius:12px;font-size:15px;text-align:center;z-index:4;pointer-events:none}#ver{position:absolute;bottom:4px;right:6px;font-size:11px;color:#678;background:#fffc;padding:1px 6px;border-radius:8px;pointer-events:none}footer{touch-action:pan-x;background:#fff;border-top:2px solid #cfd9e4;display:flex;gap:6px;padding:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tb{flex:0 0 auto;min-width:64px;height:64px;background:#e6eef7;color:#12355b;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.2;padding:2px 6px}
 .tb b{font-size:24px;font-weight:normal;line-height:1.1}
@@ -65,7 +73,7 @@ select{font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px so
 <div id="wrap">
  <canvas id="cv"></canvas>
  <div id="hint"><span id="hintT"></span></div>
- <div id="cstat"></div><div id="ver">v7</div><video id="video" playsinline muted></video>
+ <div id="cstat"></div><div id="ver">v8</div><video id="video" playsinline muted></video>
 </div>
 <footer id="tools"></footer>
 </div>
@@ -105,7 +113,7 @@ const CM=40;
 const cv=document.getElementById('cv');let ctx=cv.getContext('2d');const mainCtx=ctx;
 const $=id=>document.getElementById(id);
 let W=0,H=0,dpr=1;
-const COLORS=['#111111','#d62828','#1d6fd8','#1f9d55','#e07a00','#7b2cbf'];
+const COLORS=['#111111','#d62828','#1d6fd8','#1f9d55','#e07a00','#7b2cbf','#ffd60a'];
 const S={tool:'pencil',color:COLORS[0],size:2,grid:true,snap:true,showLen:false,shapes:[],undo:[],redo:[],pts:[],cur:null,dragging:false,label:'A',guide:null,ink:null,axisLast:null,overlays:{prot:{on:false,x:150,y:300,r:0},rule:{on:false,x:60,y:400,r:0},set:{on:false,x:100,y:250,r:0}},free:null,cam:false};
 
 const TOOLS=[
@@ -265,10 +273,12 @@ function drawOverlay(k){
 }
 function handle(x,y){ctx.fillStyle='#e63946';ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,13,0,6.3);ctx.fill();ctx.stroke()}
 function draw(){
- ctx.direction='ltr';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
- if(S.grid)drawGrid();drawGuide();
+ ctx.direction='ltr';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(!S.cam){ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);}
+ if(S.grid&&!S.cam)drawGrid();drawGuide();
+ if(S.cam){ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=5}
  for(const s of S.shapes)drawShape(s);
  if(S.free)drawShape(S.free);
+ ctx.shadowBlur=0;
  // preview
  const t=T(S.tool);
  if(S.pts.length&&S.cur&&t.n>1){const pts=S.pts.concat(t.n==99?[S.cur]:(S.pts.length<t.n?[S.cur]:[]));
@@ -282,7 +292,7 @@ function draw(){
   }catch(e){}
   for(const p of S.pts)dot(p,'#e63946')}
  if(S.cur&&!S.dragging&&['line','poly','rect','circle','arc','angle','perp','para','axis','meas','text'].includes(S.tool)){ctx.save();ctx.strokeStyle='#e63946';ctx.lineWidth=2;ctx.beginPath();ctx.arc(S.cur[0],S.cur[1],8,0,6.3);ctx.stroke();ctx.restore()}
- drawOverlay('prot');drawOverlay('rule');drawOverlay('set');drawString();
+ drawOverlay('prot');drawOverlay('rule');drawOverlay('set');drawString();drawHands();
  if(S.camCur){ctx.save();ctx.fillStyle=S.camDown?'#e63946':'#1d6fd8';ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(S.camCur[0],S.camCur[1],S.camDown?8:13,0,6.3);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.restore()}
 }
 
@@ -383,7 +393,8 @@ function setTool(id){S.tool=id;S.pts=[];S.dragging=false;S.free=null;
  $('hintT').textContent=T(id).h;draw()}
 const tb=$('tools');
 TOOLS.forEach(t=>{const b=document.createElement('button');b.className='tb';b.dataset.id=t.id;b.innerHTML='<b>'+t.ic+'</b>'+t.nm;b.onclick=()=>setTool(t.id);tb.appendChild(b)});
-COLORS.forEach((c,i)=>{const b=document.createElement('button');b.className='sw'+(i==0?' on':'');b.style.background=c;b.onclick=()=>{S.color=c;document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on')};$('colors').appendChild(b)});
+function pickColor(c){S.color=c;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x.dataset.c===c))}
+COLORS.forEach((c,i)=>{const b=document.createElement('button');b.className='sw'+(i==0?' on':'');b.dataset.c=c;b.style.background=c;b.onclick=()=>pickColor(c);$('colors').appendChild(b)});
 $('bSize').onclick=()=>{S.size=S.size==2?4:2;$('bSize').textContent=S.size==2?'● رفيع':'⬤ سميك'};
 $('bGrid').onclick=()=>{S.grid=!S.grid;$('bGrid').textContent=S.grid?'▦ شبكة':'□ بلا شبكة';draw()};
 $('bUndo').onclick=()=>{if(S.pts.length){S.pts=[];hint();draw();return}if(!S.undo.length)return;S.redo.push(JSON.stringify(S.shapes));S.shapes=JSON.parse(S.undo.pop());S.ink=null;draw()};
@@ -450,7 +461,7 @@ const camClick=async()=>{sheet.classList.remove('show');if(S.cam){stopCam();retu
   cstat('2/3 تشغيل الكاميرا… اضغط «سماح» (Autoriser)');
   camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
   const v=$('video');v.srcObject=camStream;v.setAttribute('playsinline','');v.muted=true;await v.play();v.style.display='block';
-  S.cam=true;$('bCamTop').classList.add('on');$('bCamTop').lastElementChild.textContent='إيقاف';S.free=null;lastT=-1;penScore=0;lost=0;mkFilters();S.shapeSnap=true;$('bShape').classList.add('on');$('bShape').querySelector('span').textContent='تصحيح: نعم';
+  S.cam=true;$('app').classList.add('cam');if(S.color==='#111111')pickColor('#ffd60a');S.smooth=2;$('smooth').value=2;$('smv').textContent=2;mkFilters();$('bCamTop').classList.add('on');$('bCamTop').lastElementChild.textContent='إيقاف';S.free=null;lastT=-1;penScore=0;lost=0;mkFilters();S.shapeSnap=true;$('bShape').classList.add('on');$('bShape').querySelector('span').textContent='تصحيح: نعم';
   $('hintT').textContent='السبّابة وحدها = رسم. السبّابة مع الوسطى أو قبضة أو كفّ مفتوح = رفع القلم. (أو قرصة الإبهام والسبّابة)';
   cstat('3/3 جاهز ✔ يد واحدة: السبّابة ترسم. يدان: اقرص بهما لتمدّ خيطا مستقيما');camLoop();
  }catch(err){
@@ -464,8 +475,16 @@ const camClick=async()=>{sheet.classList.remove('show');if(S.cam){stopCam();retu
   cstat(m,true);console.error(err);stopCam(true);
  }
 };
-function stopCam(keep){S.cam=false;$('bCamTop').classList.remove('on');$('bCamTop').lastElementChild.textContent='كاميرا';S.camCur=null;S.camDown=false;cancelAnimationFrame(raf);if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;$('video').style.display='none';
+function stopCam(keep){S.cam=false;S.hands=null;$('app').classList.remove('cam');setTimeout(resize,50);$('bCamTop').classList.remove('on');$('bCamTop').lastElementChild.textContent='كاميرا';S.camCur=null;S.camDown=false;cancelAnimationFrame(raf);if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;$('video').style.display='none';
  S.string=null;endCamStroke();if(!keep)cstat('');hint();draw()}
+
+/* map a normalized video point to canvas pixels, exactly like the mirrored object-fit:cover video */
+function camMap(nx,ny){const v=$('video');const vw=v.videoWidth||640,vh=v.videoHeight||480;const sc=Math.max(W/vw,H/vh);
+ return [(W-vw*sc)/2+(1-nx)*vw*sc,(H-vh*sc)/2+ny*vh*sc]}
+const HC=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+function drawHands(){if(!S.hands)return;ctx.save();ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle='rgba(60,220,90,.9)';
+ for(const h of S.hands){ctx.beginPath();for(const [a,b] of HC){ctx.moveTo(h[a][0],h[a][1]);ctx.lineTo(h[b][0],h[b][1])}ctx.stroke();ctx.fillStyle='#e63946';for(const p of h){ctx.beginPath();ctx.arc(p[0],p[1],3,0,6.3);ctx.fill()}}ctx.restore()}
+
 /* One Euro filter */
 function oneEuro(minC,beta){let xp=null,dxp=0,tp=0;const al=(c,dt)=>{const r=2*Math.PI*c*dt;return r/(r+1)};
  return {reset(){xp=null},f(x,t){if(xp===null){xp=x;tp=t;dxp=0;return x}const dt=Math.max((t-tp)/1000,1e-3);tp=t;const dx=(x-xp)/dt;dxp=dxp+al(1,dt)*(dx-dxp);
@@ -487,11 +506,12 @@ function camLoop(){
  if(!S.cam)return;const v=$('video');
  if(v.readyState>=2&&v.currentTime!==lastT){lastT=v.currentTime;const now=performance.now();
   const res=hl.detectForVideo(v,now);
+  S.hands=(res.landmarks&&res.landmarks.length)?res.landmarks.map(L=>L.map(p=>camMap(p.x,p.y))):null;
   if(res.landmarks&&res.landmarks.length>=2){twoHands(res.landmarks,now)}
   else if(res.landmarks&&res.landmarks.length){if(S.string)commitString();lost=0;const L=res.landmarks[0];const tip=L[8];
    // mirror; mild stretch of the central camera area (small hand move = small line move)
-   const nx=Math.min(1,Math.max(0,((1-tip.x)-0.1)/0.8)),ny=Math.min(1,Math.max(0,(tip.y-0.1)/0.8));
-   let x=fx.f(nx*W,now),y=fy.f(ny*H,now);
+   const rawp=camMap(tip.x,tip.y);
+   let x=fx.f(rawp[0],now),y=fy.f(rawp[1],now);
    const a=SM_EMA[S.smooth-1];ex=ex===null?x:ex+a*(x-ex);ey=ey===null?y:ey+a*(y-ey);x=ex;y=ey;
    const dz=2+S.smooth;
    if(!S.camCur||Math.hypot(x-S.camCur[0],y-S.camCur[1])>dz*0.5)S.camCur=[x,y];
@@ -507,7 +527,7 @@ function camLoop(){
   }
   draw();
  }
- raf=requestAnimationFrame(camLoop);
+ if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(()=>camLoop());else raf=requestAnimationFrame(camLoop);
 }
 
 
@@ -518,8 +538,8 @@ function twoHands(LL,now){
  const hs=LL.slice(0,2).sort((a,b)=>a[8].x-b[8].x).map(L=>L);
  const pts=[],on=[];
  hs.forEach((L,i)=>{const mx=(L[4].x+L[8].x)/2,my=(L[4].y+L[8].y)/2;
-  const nx=Math.min(1,Math.max(0,((1-mx)-0.05)/0.9)),ny=Math.min(1,Math.max(0,(my-0.05)/0.9));
-  pts.push([hx[i].f(nx*W,now),hy[i].f(ny*H,now)]);
+  const rp=camMap(mx,my);
+  pts.push([hx[i].f(rp[0],now),hy[i].f(rp[1],now)]);
   const palm=Math.hypot(L[0].x-L[5].x,L[0].y-L[5].y)||0.1;const want=Math.hypot(L[4].x-L[8].x,L[4].y-L[8].y)<palm*0.5?1:0;hps[i]=hps[i]*0.7+want*0.3;on.push(hps[i]>0.6)});
  // sorted by camera x, mirrored view: hs[0] is on the right of the screen. Fine, only the two points matter.
  if(on[0]&&on[1]){hlost=0;S.string={a:pts[0],b:pts[1],t:now};cstat('✔ خيط بين اليدين: افتح الأصابع لتثبيت الخط')}
