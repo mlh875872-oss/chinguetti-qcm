@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: positions relatives · médiatrice — رياضيات السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: positions relatives · médiatrice</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+  {
+    "emoji": "📖",
+    "q": "مستقيمان parallèles معناه…\nمستقيمان متوازيان معناه…",
+    "choices": [
+      "متعامدان",
+      "لهما نفس الاتجاه: vecteurs directeurs colinéaires",
+      "لهما نقطة مشتركة",
+      "لهما نفس الطول"
+    ],
+    "answer": 1,
+    "explain": "نفس الاتجاه = متجهات موجهة على استقامة واحدة!"
+  },
+  {
+    "emoji": "🔑",
+    "q": "d: a x + b y + c = 0 و d': a' x + b' y + c' = 0 parallèles إذا وفقط إذا…\nشرط توازي المستقيمين هو…",
+    "choices": [
+      "a b + a' b' = 0",
+      "a b' − a' b = 0",
+      "a + b = a' + b'",
+      "a a' + b b' = 0"
+    ],
+    "answer": 1,
+    "explain": "ضرب متقاطع ثم طرح!"
+  },
+  {
+    "emoji": "🔑",
+    "q": "d و d' perpendiculaires إذا وفقط إذا…\nشرط تعامد المستقيمين هو…",
+    "choices": [
+      "a b' − a' b = 0",
+      "a × b = 0",
+      "a a' = b b'",
+      "a a' + b b' = 0"
+    ],
+    "answer": 3,
+    "explain": "ضرب المركّبتين المتناظرتين ثم الجمع!"
+  },
+  {
+    "emoji": "⚠️",
+    "q": "قاعدة التعامد a a' + b b' = 0 تعمل فقط في…\nقاعدة التعامد تعمل فقط في…",
+    "choices": [
+      "repère quelconque",
+      "الشبكة فقط",
+      "repère orthonormé: محوران متعامدان وبنفس الوحدة",
+      "أي repère"
+    ],
+    "answer": 2,
+    "explain": "انتبه: orthonormé شرط للتعامد!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "d: 2√3 x + y − 7 = 0 و d': −6x − √3 y + 5 = 0. هما…\n2√3 x + y − 7 = 0 و −6x − √3 y + 5 = 0: المستقيمان…",
+    "choices": [
+      "sécantes",
+      "perpendiculaires",
+      "لا نستطيع المعرفة",
+      "parallèles: −6 + 6 = 0"
+    ],
+    "answer": 3,
+    "explain": "2√3×(−√3) − (−6)×1 = −6 + 6 = 0!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "d: 3x + 2y − 3 = 0 و d': −x + 2y + 5 = 0. هما…\n3x + 2y − 3 = 0 و −x + 2y + 5 = 0: المستقيمان…",
+    "choices": [
+      "sécantes: 6 + 2 = 8 ≠ 0",
+      "perpendiculaires",
+      "متطابقان",
+      "parallèles"
+    ],
+    "answer": 0,
+    "explain": "3×2 − (−1)×2 = 8 ≠ 0: متقاطعان!"
+  },
+  {
+    "emoji": "📖",
+    "q": "مستقيمان ليسا parallèles هما…\nمستقيمان غير متوازيين هما…",
+    "choices": [
+      "متطابقان",
+      "sécantes · أي متقاطعان",
+      "confondus",
+      "perpendiculaires دائمًا"
+    ],
+    "answer": 1,
+    "explain": "في المستوى: متوازيان أو متقاطعان!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "d: √2 x − √3 y + 7 = 0 و d': √3 x + √2 y − 6 = 0. هما…\n√2 x − √3 y + 7 = 0 و √3 x + √2 y − 6 = 0: المستقيمان…",
+    "choices": [
+      "parallèles",
+      "sécantes",
+      "perpendiculaires: √6 − √6 = 0",
+      "لا نستطيع المعرفة"
+    ],
+    "answer": 2,
+    "explain": "√2×√3 + (−√3)×√2 = √6 − √6 = 0!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "d: x + 2y − 4 = 0 و d': 2x + y + 1 = 0. هما perpendiculaires؟\nx + 2y − 4 = 0 و 2x + y + 1 = 0: هل هما متعامدان؟",
+    "choices": [
+      "نعم، لأن 2 = 2×1",
+      "نعم، النتيجة صفر",
+      "parallèles",
+      "لا: 1×2 + 2×1 = 4 ≠ 0"
+    ],
+    "answer": 3,
+    "explain": "ضرب وجمع: 4 لا تساوي صفرًا!"
+  },
+  {
+    "emoji": "📖",
+    "q": "بالمعادلة المختزلة: مستقيمان parallèles إذا…\nفي y = m x + p: شرط التوازي هو…",
+    "choices": [
+      "m = −m'",
+      "m = m' · نفس coefficient directeur",
+      "m × m' = −1",
+      "p = p'"
+    ],
+    "answer": 1,
+    "explain": "نفس معامل التوجيه = نفس الميل!"
+  },
+  {
+    "emoji": "📖",
+    "q": "بالمعادلة المختزلة: مستقيمان perpendiculaires إذا…\nفي y = m x + p: شرط التعامد هو…",
+    "choices": [
+      "m × m' = −1",
+      "m × m' = 1",
+      "m = m'",
+      "m + m' = 0"
+    ],
+    "answer": 0,
+    "explain": "جداء معاملَي التوجيه = ناقص واحد!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "y = 2x و y = −1/2 x: المستقيمان…\ny = 2x و y = −1/2 x: المستقيمان…",
+    "choices": [
+      "متطابقان",
+      "perpendiculaires: 2 × (−1/2) = −1",
+      "parallèles",
+      "sécantes غير متعامدان"
+    ],
+    "answer": 1,
+    "explain": "2 fois ناقص نصف = ناقص واحد!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "y = 3x + 1 و y = 3x − 8: المستقيمان…\ny = 3x + 1 و y = 3x − 8: المستقيمان…",
+    "choices": [
+      "parallèles: m = m' = 3",
+      "متطابقان لأن p مختلفان",
+      "sécantes",
+      "perpendiculaires"
+    ],
+    "answer": 0,
+    "explain": "نفس الميل: متوازيان!"
+  },
+  {
+    "emoji": "⚠️",
+    "q": "الفخ الشهير: التوازي بـ… والتعامد بـ…\nلا تخلط: التوازي بـ… والتعامد بـ…",
+    "choices": [
+      "جمع في كلتيهما",
+      "طرح للتوازي وجمع للتعامد",
+      "طرح في كلتيهما",
+      "جمع للتوازي وطرح للتعامد"
+    ],
+    "answer": 1,
+    "explain": "parallèles: a b' − a' b · perpendiculaires: a a' + b b'!"
+  },
+  {
+    "emoji": "📖",
+    "q": "médiatrice لقطعة [AB] هي…\nالمنصف العمودي لقطعة [AB] هو…",
+    "choices": [
+      "عمودي من A فقط",
+      "نصف القطعة",
+      "المستقيم المار من A و B",
+      "المستقيم المار من milieu القطعة والعمودي عليها"
+    ],
+    "answer": 3,
+    "explain": "يمر من المنتصف ويعامد القطعة!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "A(0 ; 3) و B(−1 ; −2): milieu القطعة [AB] هو…\nمنتصف القطعة [AB] هو…",
+    "choices": [
+      "I( −1/2 ; 1/2 )",
+      "I( 0 ; −2 )",
+      "I( −1 ; −5 )",
+      "I( 1/2 ; −1/2 )"
+    ],
+    "answer": 0,
+    "explain": "((0+(−1))/2 ; (3+(−2))/2) = (−1/2 ; 1/2)!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "A(0 ; 3) و B(−1 ; −2): vecteur AB هو…\nالمتجه AB هو…",
+    "choices": [
+      "AB( 1 ; 5 )",
+      "AB( 0 ; −5 )",
+      "AB( −1 ; 1 )",
+      "AB( −1 ; −5 )"
+    ],
+    "answer": 3,
+    "explain": "النهاية ناقص البداية: (−1−0 ; −2−3)!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "M(x ; y) و I( −1/2 ; 1/2 ): vecteur IM هو…\nالمتجه IM هو…",
+    "choices": [
+      "IM( x + 1/2 ; y − 1/2 )",
+      "IM( x − 1/2 ; y + 1/2 )",
+      "IM( 1/2 − x ; 1/2 − y )",
+      "IM( x ; y )"
+    ],
+    "answer": 0,
+    "explain": "النهاية ناقص البداية: x−(−1/2) = x+1/2!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "M في médiatrice معناه IM و AB…\nانتساب M للمنصف العمودي معناه أن IM و AB…",
+    "choices": [
+      "متساويان",
+      "parallèles",
+      "orthogonaux: −1×(x+1/2) + (−5)×(y−1/2) = 0",
+      "colinéaires"
+    ],
+    "answer": 2,
+    "explain": "المنصف يعامد القطعة: معيار التعامد!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "تمرين الكتاب: معادلة médiatrice لـ [AB] هي…\nتمرين الكتاب: معادلة المنصف العمودي هي…",
+    "choices": [
+      "5x − y + 2 = 0",
+      "x + 5y − 2 = 0",
+      "−x − 5y + 2 = 0",
+      "−x − 5y − 2 = 0"
+    ],
+    "answer": 2,
+    "explain": "نبسّط: −x − 1/2 − 5y + 5/2 = 0 أي −x − 5y + 2 = 0!"
+  }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
