@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>السعة ووحدات السائل</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: السعة</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+        "q": "ما السعة؟",
+        "choices": [
+            "كمية السائل التي يحملها الإناء",
+            "طول الإناء",
+            "وزن الإناء",
+            "لون الإناء"
+        ],
+        "answer": 0,
+        "explanation": "السعة هي كمية السائل التي يحملها الإناء."
+    },
+    {
+        "q": "ما الوحدة الأساسية لقياس السعة؟",
+        "choices": [
+            "المتر",
+            "الغرام",
+            "اللتر",
+            "الساعة"
+        ],
+        "answer": 2,
+        "explanation": "وحدة السعة الأساسية هي اللتر."
+    },
+    {
+        "q": "كم ديسيلترا في اللتر الواحد؟",
+        "choices": [
+            "100",
+            "10",
+            "1000",
+            "1"
+        ],
+        "answer": 1,
+        "explanation": "1 l = 10 dl."
+    },
+    {
+        "q": "كم سنتيلترا في اللتر الواحد؟",
+        "choices": [
+            "10",
+            "1000",
+            "1",
+            "100"
+        ],
+        "answer": 3,
+        "explanation": "1 l = 100 cl."
+    },
+    {
+        "q": "كم مليلترا في اللتر الواحد؟",
+        "choices": [
+            "1000",
+            "10",
+            "100",
+            "10000"
+        ],
+        "answer": 0,
+        "explanation": "1 l = 1000 ml."
+    },
+    {
+        "q": "كم لترا في الديكالتر الواحد؟",
+        "choices": [
+            "100",
+            "1000",
+            "10",
+            "1"
+        ],
+        "answer": 2,
+        "explanation": "1 dal = 10 l."
+    },
+    {
+        "q": "كم لترا في الهكتولتر الواحد؟",
+        "choices": [
+            "10",
+            "100",
+            "1000",
+            "1"
+        ],
+        "answer": 1,
+        "explanation": "1 hl = 100 l."
+    },
+    {
+        "q": "ما الوحدة الأكبر من اللتر؟",
+        "choices": [
+            "الديسيلتر",
+            "السنتيلتر",
+            "المليلتر",
+            "الديكالتر"
+        ],
+        "answer": 3,
+        "explanation": "الديكالتر والهكتولتر أكبر من اللتر."
+    },
+    {
+        "q": "للانتقال إلى وحدة أصغر بدرجة واحدة نقوم بـ:",
+        "choices": [
+            "الضرب في 10",
+            "القسمة على 10",
+            "الجمع مع 10",
+            "الطرح من 10"
+        ],
+        "answer": 0,
+        "explanation": "ننتقل إلى وحدة أصغر بالضرب في 10."
+    },
+    {
+        "q": "للانتقال إلى وحدة أكبر بدرجة واحدة نقوم بـ:",
+        "choices": [
+            "الضرب في 10",
+            "الجمع مع 10",
+            "القسمة على 10",
+            "الضرب في 100"
+        ],
+        "answer": 2,
+        "explanation": "ننتقل إلى وحدة أكبر بالقسمة على 10."
+    },
+    {
+        "q": "40 cl تساوي:",
+        "choices": [
+            "40 dl",
+            "4 dl",
+            "400 dl",
+            "0,4 dl"
+        ],
+        "answer": 1,
+        "explanation": "40 ÷ 10 = 4 dl."
+    },
+    {
+        "q": "40 cl تساوي:",
+        "choices": [
+            "4 ml",
+            "40 ml",
+            "4000 ml",
+            "400 ml"
+        ],
+        "answer": 3,
+        "explanation": "40 × 10 = 400 ml."
+    },
+    {
+        "q": "20 dl تساوي:",
+        "choices": [
+            "2 l",
+            "20 l",
+            "200 l",
+            "0,2 l"
+        ],
+        "answer": 0,
+        "explanation": "20 ÷ 10 = 2 l."
+    },
+    {
+        "q": "607 dl تساوي:",
+        "choices": [
+            "6070 l",
+            "6,07 l",
+            "60,7 l",
+            "607 l"
+        ],
+        "answer": 2,
+        "explanation": "607 ÷ 10 = 60,7 l."
+    },
+    {
+        "q": "أي مقارنة صحيحة؟",
+        "choices": [
+            "67 l < 607 dl",
+            "67 l > 607 dl",
+            "67 l = 607 dl",
+            "607 dl > 67 l"
+        ],
+        "answer": 1,
+        "explanation": "607 dl = 60,7 l و 67 > 60,7."
+    },
+    {
+        "q": "37 dl تساوي:",
+        "choices": [
+            "37 l",
+            "0,37 l",
+            "370 l",
+            "3,7 l"
+        ],
+        "answer": 3,
+        "explanation": "37 ÷ 10 = 3,7 l."
+    },
+    {
+        "q": "6 زجاجات في كل واحدة 2 dl. كم لترا في المجموع؟",
+        "choices": [
+            "1,2 l",
+            "12 l",
+            "0,12 l",
+            "8 l"
+        ],
+        "answer": 0,
+        "explanation": "6 × 2 = 12 dl و 12 ÷ 10 = 1,2 l."
+    },
+    {
+        "q": "198000 cl تساوي:",
+        "choices": [
+            "19800 l",
+            "198 l",
+            "1980 l",
+            "198000 l"
+        ],
+        "answer": 2,
+        "explanation": "198000 ÷ 100 = 1980 l."
+    },
+    {
+        "q": "129 dal تساوي:",
+        "choices": [
+            "12,9 l",
+            "1290 l",
+            "129 l",
+            "12900 l"
+        ],
+        "answer": 1,
+        "explanation": "129 × 10 = 1290 l."
+    },
+    {
+        "q": "مدن: A = 1980 l و B = 2020 l و C = 1530 l و D = 1290 l. أي مدينة تستهلك أكثر؟",
+        "choices": [
+            "A",
+            "C",
+            "D",
+            "B"
+        ],
+        "answer": 3,
+        "explanation": "2020 هو أكبر عدد."
+    }
+]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
