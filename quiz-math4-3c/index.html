@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: الجذر التربيعي: التبسيط والقوى — رياضيات السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: الجذر التربيعي: التبسيط والقوى</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+  {
+    "emoji": "📖",
+    "q": "Pour simplifier √a, on écrit a sous la forme…\nلتبسيط √a، نكتب a على شكل…",
+    "choices": [
+      "b² × c (مربع كامل في عدد)",
+      "b + c",
+      "b × c فقط",
+      "2b × c"
+    ],
+    "answer": 0,
+    "explain": "نكتب a = b² × c ثم √a = √(b²) × √c = b√c."
+  },
+  {
+    "emoji": "✅",
+    "q": "Écris √75 sous la forme a√b\nاكتب √75 على شكل a√b",
+    "choices": [
+      "لا يمكن تبسيطها",
+      "5√3",
+      "3√5",
+      "25√3"
+    ],
+    "answer": 1,
+    "explain": "75 = 25 × 3، و √25 = 5، إذن √75 = 5√3."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Écris √48 sous la forme a√b\nاكتب √48 على شكل a√b",
+    "choices": [
+      "16√3",
+      "4√3",
+      "2√3",
+      "12√3"
+    ],
+    "answer": 1,
+    "explain": "48 = 16 × 3، أكبر مربع كامل هو 16، و √16 = 4."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Écris √27 sous la forme a√b\nاكتب √27 على شكل a√b",
+    "choices": [
+      "9√3",
+      "لا يمكن تبسيطها",
+      "3√9",
+      "3√3"
+    ],
+    "answer": 3,
+    "explain": "27 = 9 × 3، و √9 = 3."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Écris √300 sous la forme a√b\nاكتب √300 على شكل a√b",
+    "choices": [
+      "3√10",
+      "100√3",
+      "10√3",
+      "10√30"
+    ],
+    "answer": 2,
+    "explain": "300 = 100 × 3، و √100 = 10."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Écris √32 sous la forme a√b\nاكتب √32 على شكل a√b",
+    "choices": [
+      "16√2",
+      "8√2",
+      "لا يمكن تبسيطها",
+      "4√2"
+    ],
+    "answer": 3,
+    "explain": "32 = 16 × 2، و √16 = 4."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Écris √20 sous la forme a√b\nاكتب √20 على شكل a√b",
+    "choices": [
+      "10√2",
+      "4√5",
+      "2√5",
+      "5√2"
+    ],
+    "answer": 2,
+    "explain": "20 = 4 × 5، و √4 = 2."
+  },
+  {
+    "emoji": "⚠️",
+    "q": "On a écrit √48 = 2√12. Est-ce la forme finale ?\nكتبنا √48 = 2√12. هل هذه الصيغة النهائية؟",
+    "choices": [
+      "نعم، هي أبسط صيغة",
+      "لا، لأن العدد 2 خطأ",
+      "نعم، دائما نتوقف هنا",
+      "لا! 12 = 4 × 3 ما زال فيها مربع كامل"
+    ],
+    "answer": 3,
+    "explain": "يجب الإكمال: 2√12 = 2 × √4 × √3 = 2 × 2 × √3 = 4√3."
+  },
+  {
+    "emoji": "🔑",
+    "q": "Quel est le plus grand carré parfait qui divise 72 ?\nما أكبر مربع كامل يقسم 72؟",
+    "choices": [
+      "36",
+      "8",
+      "4",
+      "9"
+    ],
+    "answer": 0,
+    "explain": "72 = 36 × 2، و 36 أكبر مربع كامل يقسمها. 9 و 4 يقسمانها لكنهما أصغر!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "Écris √72 sous la forme a√b\nاكتب √72 على شكل a√b",
+    "choices": [
+      "6√2",
+      "36√2",
+      "8√3",
+      "6√12"
+    ],
+    "answer": 0,
+    "explain": "72 = 36 × 2، و √36 = 6."
+  },
+  {
+    "emoji": "💡",
+    "q": "Dans la forme finale a√b, que doit vérifier b ?\nفي الصيغة النهائية a√b، ماذا يجب أن يتحقق في b؟",
+    "choices": [
+      "يجب أن يكون مربعا كاملا",
+      "لا يحتوي أي مربع كامل",
+      "يجب أن يكون عددا زوجيا",
+      "يجب أن يكون أكبر من a"
+    ],
+    "answer": 1,
+    "explain": "شرط النهاية: ما يبقى تحت الجذر لا مربع كامل فيه."
+  },
+  {
+    "emoji": "🔑",
+    "q": "Complète : √(a²ⁿ) = …\nأكمل: √(a²ⁿ) = …",
+    "choices": [
+      "a²",
+      "a",
+      "√a",
+      "aⁿ"
+    ],
+    "answer": 3,
+    "explain": "القوة الزوجية تخرج من الجذر مقسومة على 2."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Calcule √(7⁶)\nاحسب: √(7⁶)",
+    "choices": [
+      "343",
+      "49",
+      "7³√7",
+      "7⁶"
+    ],
+    "answer": 0,
+    "explain": "6 زوجية: 6 ÷ 2 = 3، إذن النتيجة 7³ = 343."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Calcule √(5⁴)\nاحسب: √(5⁴)",
+    "choices": [
+      "5",
+      "625",
+      "5√5",
+      "25"
+    ],
+    "answer": 3,
+    "explain": "4 زوجية: 4 ÷ 2 = 2، إذن النتيجة 5² = 25."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Calcule √(2⁵)\nاحسب: √(2⁵)",
+    "choices": [
+      "32",
+      "16√2",
+      "2√2",
+      "4√2"
+    ],
+    "answer": 3,
+    "explain": "5 فردية: 2⁵ = 2⁴ × 2، إذن 2²√2 = 4√2."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Calcule √(3⁷)\nاحسب: √(3⁷)",
+    "choices": [
+      "81√3",
+      "2187",
+      "9√3",
+      "27√3"
+    ],
+    "answer": 3,
+    "explain": "7 فردية: 3⁷ = 3⁶ × 3، إذن 3³√3 = 27√3."
+  },
+  {
+    "emoji": "🔑",
+    "q": "Complète : √(a²ⁿ⁺¹) = …\nأكمل: √(a²ⁿ⁺¹) = …",
+    "choices": [
+      "√a فقط",
+      "aⁿ فقط",
+      "aⁿ × √a",
+      "aⁿ⁺¹"
+    ],
+    "answer": 2,
+    "explain": "القوة الفردية تخرج مقسومة على 2 ومعها جذر!"
+  },
+  {
+    "emoji": "⚠️",
+    "q": "√(a⁹) donne…\n√(a⁹) يعطي…",
+    "choices": [
+      "a⁹",
+      "a³ بدون جذر",
+      "a⁴√a (جذر في النتيجة لأن 9 فردية)",
+      "9√a"
+    ],
+    "answer": 2,
+    "explain": "9 فردية: 9 = 2 × 4 + 1، إذن a⁴√a. الفردية تعطي دائما جذرا!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "Calcule : 2√27 − 5√48 + 3√300\nاحسب: 2√27 − 5√48 + 3√300",
+    "choices": [
+      "14√3",
+      "6√3",
+      "16√9",
+      "16√3"
+    ],
+    "answer": 3,
+    "explain": "كل حد فيه √3: 6√3 − 20√3 + 30√3 = (6 − 20 + 30)√3 = 16√3."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Calcule : √18 + √8\nاحسب: √18 + √8",
+    "choices": [
+      "5√2",
+      "√26",
+      "13√2",
+      "√10"
+    ],
+    "answer": 0,
+    "explain": "√18 = 3√2 و √8 = 2√2، إذن الجمع: 3√2 + 2√2 = 5√2."
+  }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
