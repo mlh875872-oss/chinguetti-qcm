@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: inéquations · المتباينات — رياضيات السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: inéquations · المتباينات</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+  {
+    "emoji": "📖",
+    "q": "Une inéquation, c'est…\nالمتباينة (inéquation) هي…",
+    "choices": [
+      "مساواة فيها حرف",
+      "inégalité فيها حرف قيمته مجهولة",
+      "كسر عشري",
+      "عدد سالب"
+    ],
+    "answer": 1,
+    "explain": "بدل علامة يساوي، علامة ترتيب."
+  },
+  {
+    "emoji": "📖",
+    "q": "Les 4 signes d'une inéquation :\nالعلامات الأربع:",
+    "choices": [
+      "زائد وناقص",
+      "أصغر من، أكبر من، أصغر أو يساوي، أكبر أو يساوي",
+      "ضرب وقسمة",
+      "يساوي ولا يساوي فقط"
+    ],
+    "answer": 1,
+    "explain": "< و > و ≤ و ≥ — احفظها جيدًا!"
+  },
+  {
+    "emoji": "📖",
+    "q": "La solution d'une inéquation, c'est…\nحل المتباينة هو…",
+    "choices": [
+      "قيمة واحدة دائمًا",
+      "حلان فقط",
+      "مجموعة كاملة من القيم",
+      "لا حل أبدًا"
+    ],
+    "answer": 2,
+    "explain": "ليس كما في المعادلة: هنا مجموعة كاملة!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "2x ≥ 5 donne…\nحل 2x ≥ 5 هو…",
+    "choices": [
+      "x = 5/2 فقط",
+      "x ≥ 5",
+      "x ≤ 5/2",
+      "x ≥ 5/2"
+    ],
+    "answer": 3,
+    "explain": "نقسم على اثنين، وهو موجب: الاتجاه لا يتغير."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Dans 2x ≥ 5, est-ce que 3 est solution ?\nهل ثلاثة حل لـ 2x ≥ 5؟",
+    "choices": [
+      "لا نستطيع المعرفة",
+      "لا",
+      "فقط إذا x = 3",
+      "نعم: 3 ≥ 5/2"
+    ],
+    "answer": 3,
+    "explain": "ثلاثة أكبر من خمسة على اثنين. نعم!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "Dans 2x ≥ 5, est-ce que 2 est solution ?\nهل اثنان حل لـ 2x ≥ 5؟",
+    "choices": [
+      "لا: 2 < 5/2",
+      "نعم",
+      "نعم دائمًا",
+      "أحيانًا"
+    ],
+    "answer": 0,
+    "explain": "اثنان أصغر من اثنين ونصف. ليست حلًا!"
+  },
+  {
+    "emoji": "📖",
+    "q": "La représentation graphique, c'est…\nالتمثيل البياني (représentation graphique) هو…",
+    "choices": [
+      "شجرة احتمالات",
+      "نلوّن جزء الحلول على خط الأعداد",
+      "رسم دائرة",
+      "جدول أعداد"
+    ],
+    "answer": 1,
+    "explain": "نضع نقطة ونلوّن جهة الحلول."
+  },
+  {
+    "emoji": "🔑",
+    "q": "Un point plein sur la droite signifie…\nالنقطة المملوءة تعني…",
+    "choices": [
+      "النهاية",
+      "العدد نفسه مسموح",
+      "العدد ممنوع",
+      "الصفر"
+    ],
+    "answer": 1,
+    "explain": "مع ≤ أو ≥: العدد نفسه ضمن الحلول."
+  },
+  {
+    "emoji": "🔑",
+    "q": "Un point vide signifie…\nالنقطة الفارغة تعني…",
+    "choices": [
+      "العدد مسموح",
+      "كل الأعداد",
+      "لا حل",
+      "العدد نفسه غير مسموح"
+    ],
+    "answer": 3,
+    "explain": "مع < أو > فقط: العدد نفسه خارج الحلول."
+  },
+  {
+    "emoji": "🔑",
+    "q": "On ajoute le même nombre aux deux membres : le sens…\nإذا زدت أو نقصت نفس العدد من الطرفين، الاتجاه…",
+    "choices": [
+      "يختفي",
+      "يصير مساواة",
+      "ينعكس",
+      "لا يتغير"
+    ],
+    "answer": 3,
+    "explain": "القاعدة الأولى: الاتجاه لا يتغير."
+  },
+  {
+    "emoji": "🔑",
+    "q": "On multiplie par un nombre positif : le sens…\nإذا ضربت أو قسمت على عدد موجب، الاتجاه…",
+    "choices": [
+      "يتوقف",
+      "ينعكس",
+      "يصير صفرًا",
+      "لا يتغير"
+    ],
+    "answer": 3,
+    "explain": "القاعدة الثانية: مع الموجب لا شيء يتغير."
+  },
+  {
+    "emoji": "🔑",
+    "q": "On multiplie par un nombre négatif : le sens…\nإذا ضربت أو قسمت على عدد سالب، الاتجاه…",
+    "choices": [
+      "يصير مساواة",
+      "يبقى كما هو",
+      "لا يتغير",
+      "ينعكس! أصغر تصير أكبر"
+    ],
+    "answer": 3,
+    "explain": "القاعدة الخطيرة: مع السالب، قلّب العلامة دائمًا!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "2 < 4. On multiplie par −1 :\nاثنان أصغر من أربعة. اضرب في ناقص واحد:",
+    "choices": [
+      "−2 = −4",
+      "2 > 4",
+      "−2 < −4",
+      "−2 > −4"
+    ],
+    "answer": 3,
+    "explain": "انعكست العلامة! ناقص اثنين أكبر من ناقص أربعة."
+  },
+  {
+    "emoji": "📖",
+    "q": "Avant de diviser, il faut regarder…\nقبل القسمة، انظر إلى…",
+    "choices": [
+      "الطرف الأيسر",
+      "العدد الأكبر",
+      "signe الـ coefficient · أي إشارة المعامل",
+      "الحرف فقط"
+    ],
+    "answer": 2,
+    "explain": "إن كان سالبًا، قلّب العلامة!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "−3x/2 + 1 ≥ −2 : première étape ?\nالخطوة الأولى لحل −3x/2 + 1 ≥ −2؟",
+    "choices": [
+      "نضرب في اثنين",
+      "ننقص واحدًا: −3x/2 ≥ −3",
+      "نقسم على ثلاثة",
+      "نزيد واحدًا"
+    ],
+    "answer": 1,
+    "explain": "نجمع الأعداد في طرف أولًا."
+  },
+  {
+    "emoji": "🧮",
+    "q": "−3x/2 ≥ −3 : on multiplie par −2, alors…\nنضرب في ناقص اثنين، إذن…",
+    "choices": [
+      "−3x ≥ 6",
+      "3x ≥ 6",
+      "3x = 6",
+      "نقلب العلامة: 3x ≤ 6"
+    ],
+    "answer": 3,
+    "explain": "ناقص اثنين سالب: الاتجاه ينعكس!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "3x ≤ 6 donne…\nحل 3x ≤ 6 هو…",
+    "choices": [
+      "x ≤ 3",
+      "x ≥ 2",
+      "x = 2",
+      "x ≤ 2"
+    ],
+    "answer": 3,
+    "explain": "نقسم على ثلاثة، وهو موجب: لا انعكاس."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Exercice : A = 30x + 2000 et B = 35x + 1400. A meilleur veut dire…\nأ أفضل يعني…",
+    "choices": [
+      "30x + 2000 < 35x + 1400",
+      "2000 > 1400",
+      "30x + 2000 > 35x + 1400",
+      "30x = 35x"
+    ],
+    "answer": 0,
+    "explain": "أفضل يعني أرخص: ثمن أ أصغر من ثمن ب."
+  },
+  {
+    "emoji": "🎯",
+    "q": "30x + 2000 < 35x + 1400 donne…\nحل المتباينة هو…",
+    "choices": [
+      "x = 120",
+      "600 < x",
+      "120 < x",
+      "x < 120"
+    ],
+    "answer": 2,
+    "explain": "ننقص: 600 < 5x، نقسم على خمسة موجب: 120 < x."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Conclusion de l'exercice :\nخلاصة التمرين:",
+    "choices": [
+      "أكثر من 120 دقيقة: شركة A أرخص",
+      "أقل من 120: A أرخص",
+      "دائمًا B أرخص",
+      "متساويتان دائمًا"
+    ],
+    "answer": 0,
+    "explain": "عند 120 متساويتان (5600)، وبعدها A أرخص (8000 < 8400)."
+  }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
