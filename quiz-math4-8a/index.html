@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: vecteur directeur · équation cartésienne — رياضيات السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: vecteur directeur · équation cartésienne</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+  {
+    "emoji": "📖",
+    "q": "المستقيم droite هو…\nالمستقيم droite هو…",
+    "choices": [
+      "مجموعة لا نهائية من النقاط alignés على نفس الاتجاه",
+      "نقطة واحدة",
+      "قطعة بين نقطتين",
+      "منحنى مغلق"
+    ],
+    "answer": 0,
+    "explain": "المستقيم لا نهائي من الطرفين!"
+  },
+  {
+    "emoji": "📖",
+    "q": "vecteur directeur للمستقيم هو…\nالمتجه الموجه للمستقيم هو…",
+    "choices": [
+      "أي vecteur حتى المعدوم",
+      "نقطة على المستقيم",
+      "vecteur non nul يعطي اتجاه المستقيم",
+      "طول المستقيم"
+    ],
+    "answer": 2,
+    "explain": "شرط أساسي: non nul!"
+  },
+  {
+    "emoji": "📖",
+    "q": "كم vecteur directeur للمستقيم الواحد؟\nكم متجهًا موجهًا للمستقيم الواحد؟",
+    "choices": [
+      "اثنان بالضبط",
+      "infinité: كلها colinéaires مع بعضها",
+      "أربعة",
+      "واحد فقط"
+    ],
+    "answer": 1,
+    "explain": "كل vecteur colinéaire مع u هو vecteur directeur!"
+  },
+  {
+    "emoji": "📖",
+    "q": "لتعيين مستقيم وحيد يكفي…\nلتعيين مستقيم واحد يكفي…",
+    "choices": [
+      "نقطة + vecteur directeur",
+      "محوران فقط",
+      "نقطة فقط",
+      "vecteur فقط"
+    ],
+    "answer": 0,
+    "explain": "القاعدة الذهبية: point + vecteur!"
+  },
+  {
+    "emoji": "⚠️",
+    "q": "vecteur nul (0 ; 0) كـ vecteur directeur…\nالمتجه المعدوم (0 ; 0) كمتجه موجه…",
+    "choices": [
+      "مقبول إذا كان المستقيم أفقيًا",
+      "ممنوع: لا يعطي أي اتجاه",
+      "مقبول في repère orthonormé",
+      "مقبول دائمًا"
+    ],
+    "answer": 1,
+    "explain": "انتبه: non nul شرط!"
+  },
+  {
+    "emoji": "📖",
+    "q": "équation cartésienne للمستقيم هي…\nالمعادلة الديكارتية للمستقيم هي…",
+    "choices": [
+      "y = x دائمًا",
+      "a x + b y = 0 فقط",
+      "x + y + 1 = 0 فقط",
+      "a x + b y + c = 0 مع (a ; b) ≠ (0 ; 0)"
+    ],
+    "answer": 3,
+    "explain": "ثلاثة معاملات: a و b و c."
+  },
+  {
+    "emoji": "🔑",
+    "q": "إذا كان المستقيم d: a x + b y + c = 0 فإن vecteur directeur له هو…\nمستقيم معادلته a x + b y + c = 0: متجهه الموجه هو…",
+    "choices": [
+      "u(−b ; a)",
+      "u(−a ; −b)",
+      "u(b ; a)",
+      "u(a ; b)"
+    ],
+    "answer": 0,
+    "explain": "احفظها: نعكس ونبدل مع ناقص على الأولى: (−b ; a)!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "d: 3x + y − 2 = 0. ما vecteur directeur له؟\nd: 3x + y − 2 = 0: متجه موجه له هو…",
+    "choices": [
+      "u(1 ; 3)",
+      "u(−1 ; 3)",
+      "u(−3 ; −1)",
+      "u(3 ; 1)"
+    ],
+    "answer": 1,
+    "explain": "a = 3 و b = 1 إذن (−b ; a) = (−1 ; 3)."
+  },
+  {
+    "emoji": "🧮",
+    "q": "d: 2x − 5y + 7 = 0. ما vecteur directeur له؟\nd: 2x − 5y + 7 = 0: متجه موجه له هو…",
+    "choices": [
+      "u(2 ; −5)",
+      "u(−5 ; 2)",
+      "u(5 ; 2)",
+      "u(2 ; 5)"
+    ],
+    "answer": 2,
+    "explain": "a = 2 و b = −5 إذن (−b ; a) = (5 ; 2)."
+  },
+  {
+    "emoji": "🎯",
+    "q": "للتحقق أن النقطة M على المستقيم d نتحقق أن…\nللتحقق أن M تنتمي إلى المستقيم d نتحقق أن…",
+    "choices": [
+      "المسافة AM = 1",
+      "AM = u في الطول",
+      "A = M",
+      "vecteur AM colinéaire مع vecteur directeur u"
+    ],
+    "answer": 3,
+    "explain": "المعيار: a b′ − a′ b = 0."
+  },
+  {
+    "emoji": "🎯",
+    "q": "A(1 ; −1) و M(x ; y): مركّبتا vecteur AM هما…\nA(1 ; −1) و M(x ; y): مركّبتا AM هما…",
+    "choices": [
+      "(x − 1 ; y + 1)",
+      "(x − 1 ; y − 1)",
+      "(x + 1 ; y − 1)",
+      "(1 − x ; −1 − y)"
+    ],
+    "answer": 0,
+    "explain": "النهاية ناقص البداية: (x−1 ; y−(−1)) = (x−1 ; y+1)!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "A(1 ; −1) و u(−1 ; 3): نطبق critère de colinéarité فنجد…\nA(1 ; −1) و u(−1 ; 3): معيار الاستقامية يعطي…",
+    "choices": [
+      "3(x − 1) − (−1)(y + 1) = 0 أي 3x + y − 2 = 0",
+      "x + 3y + 2 = 0",
+      "x − 3y − 4 = 0",
+      "3x − y − 2 = 0"
+    ],
+    "answer": 0,
+    "explain": "ضرب متقاطع ثم طرح، ثم بسّط!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "مثال ثانٍ: A(5 ; 13) و B(10 ; 23): vecteur AB هو…\nA(5 ; 13) و B(10 ; 23): المتجه AB هو…",
+    "choices": [
+      "AB(15 ; 36)",
+      "AB(−5 ; −10)",
+      "AB(5 ; 36)",
+      "AB(5 ; 10)"
+    ],
+    "answer": 3,
+    "explain": "النهاية ناقص البداية: (10−5 ; 23−13) = (5 ; 10)."
+  },
+  {
+    "emoji": "🎯",
+    "q": "A(5 ; 13) و B(10 ; 23): équation cartésienne للمستقيم (AB) هي…\nالمعادلة الديكارتية للمستقيم (AB) هي…",
+    "choices": [
+      "−2x + y − 3 = 0",
+      "2x + y + 3 = 0",
+      "−2x − y − 3 = 0",
+      "x − 2y + 3 = 0"
+    ],
+    "answer": 0,
+    "explain": "a = −2 و b = 1، ثم c = −3 بالتعويض بنقطة A."
+  },
+  {
+    "emoji": "🧮",
+    "q": "تمرين الكتاب: A(4 ; 1) و u(3 ; 1): équation cartésienne هي…\nتمرين الكتاب: A(4 ; 1) و u(3 ; 1): المعادلة هي…",
+    "choices": [
+      "3x + y − 13 = 0",
+      "−x + 3y + 1 = 0",
+      "x − 3y − 1 = 0",
+      "x + 3y − 7 = 0"
+    ],
+    "answer": 2,
+    "explain": "a = 1 و b = −3، ثم التعويض بـ A: 4 − 3 + c = 0."
+  },
+  {
+    "emoji": "🔑",
+    "q": "كم équation cartésienne لنفس المستقيم؟\nكم معادلة ديكارتية لنفس المستقيم؟",
+    "choices": [
+      "واحدة فقط",
+      "اثنتان",
+      "infinité: نضرب المعادلة كلها في k غير معدوم",
+      "ثلاث"
+    ],
+    "answer": 2,
+    "explain": "3x+y−2=0 و 6x+2y−4=0 لنفس المستقيم!"
+  },
+  {
+    "emoji": "⚠️",
+    "q": "الفخ الشهير: u(−b ; a) يعني…\nالفخ الشهير في u(−b ; a) هو…",
+    "choices": [
+      "لا ناقص أصلًا",
+      "الناقص على كلتيهما",
+      "الناقص على b وليس على a",
+      "الناقص على a"
+    ],
+    "answer": 2,
+    "explain": "d: 3x + y − 2 = 0 يعطي u(−1 ; 3) وليس (1 ; −3)!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "d: −2x + y − 3 = 0: هل النقطة (5 ; 13) عليه؟\nهل النقطة (5 ; 13) على المستقيم −2x + y − 3 = 0؟",
+    "choices": [
+      "لا نستطيع المعرفة",
+      "نعم: −2×5 + 13 − 3 = 0",
+      "لا، النتيجة 3",
+      "لا، النتيجة −6"
+    ],
+    "answer": 1,
+    "explain": "نعوّض x = 5 و y = 13: −10 + 13 − 3 = 0 ✓"
+  },
+  {
+    "emoji": "📖",
+    "q": "المتجهان (5 ; 10) و (1 ; 2) كلاهما vecteur directeur لنفس المستقيم لأنهما…\n(5 ; 10) و (1 ; 2) كلاهما متجه موجه لنفس المستقيم لأنهما…",
+    "choices": [
+      "متعامدان",
+      "يبدآن من نفس النقطة",
+      "متساويان في الطول",
+      "colinéaires: 5×2 − 1×10 = 0"
+    ],
+    "answer": 3,
+    "explain": "5 = 5×1 و 10 = 5×2: نفس الاتجاه!"
+  },
+  {
+    "emoji": "🎯",
+    "q": "d: 4x − 2y + 6 = 0. équation cartésienne أخرى لنفس المستقيم هي…\nمعادلة أخرى لنفس المستقيم 4x − 2y + 6 = 0 هي…",
+    "choices": [
+      "2x − y + 6 = 0",
+      "8x − 4y + 6 = 0",
+      "2x − y + 3 = 0",
+      "4x + 2y + 6 = 0"
+    ],
+    "answer": 2,
+    "explain": "نقسم الكل على 2: المعاملات كلها تقسم!"
+  }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
