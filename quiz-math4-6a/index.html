@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: vecteurs · المتجهات — رياضيات السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: vecteurs · المتجهات</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+  {
+    "emoji": "📖",
+    "q": "Un vecteur, c'est…\nالـ vecteur هو…",
+    "choices": [
+      "رقم",
+      "زاوية",
+      "قطعة مستقيمة فقط",
+      "سهم يصف حركة من نقطة إلى نقطة"
+    ],
+    "answer": 3,
+    "explain": "الحركة لها مسافة واتجاه وجهة."
+  },
+  {
+    "emoji": "📖",
+    "q": "Dans vecteur AB, A s'appelle…\nفي vecteur AB نسمي A…",
+    "choices": [
+      "le sommet",
+      "origine · أي البداية",
+      "le centre",
+      "extrémité"
+    ],
+    "answer": 1,
+    "explain": "A البداية، B النهاية (extrémité)."
+  },
+  {
+    "emoji": "📖",
+    "q": "Dans vecteur AB, B s'appelle…\nفي vecteur AB نسمي B…",
+    "choices": [
+      "origine",
+      "le milieu",
+      "le zéro",
+      "extrémité · أي النهاية"
+    ],
+    "answer": 3,
+    "explain": "السهم يبدأ من A وينتهي عند B."
+  },
+  {
+    "emoji": "🔑",
+    "q": "Les 3 caractéristiques d'un vecteur :\nخصائص المتجه الثلاث:",
+    "choices": [
+      "couleur, forme, taille",
+      "direction و sens و longueur",
+      "sens فقط",
+      "direction فقط"
+    ],
+    "answer": 1,
+    "explain": "احفظها: الاتجاه، الجهة، الطول."
+  },
+  {
+    "emoji": "📖",
+    "q": "La longueur d'un vecteur s'appelle aussi…\nلطول المتجه اسم آخر:",
+    "choices": [
+      "aire",
+      "angle",
+      "volume",
+      "norme · أي المعيار"
+    ],
+    "answer": 3,
+    "explain": "norme = longueur = مسافة A إلى B."
+  },
+  {
+    "emoji": "📖",
+    "q": "Le vecteur nul, c'est…\nالـ vecteur nul هو…",
+    "choices": [
+      "متجه طويل جدًا",
+      "متجه طوله صفر: البداية هي النهاية",
+      "نصف متجه",
+      "سهمان"
+    ],
+    "answer": 1,
+    "explain": "لا حركة أصلًا، نرسمه نقطة."
+  },
+  {
+    "emoji": "🔑",
+    "q": "vecteur AA = ?\nمتجه AA يساوي؟",
+    "choices": [
+      "vecteur nul · المتجه المعدوم",
+      "vecteur AB",
+      "المتجه الواحد",
+      "لا يوجد"
+    ],
+    "answer": 0,
+    "explain": "من A إلى A: لا حركة."
+  },
+  {
+    "emoji": "🔑",
+    "q": "Le vecteur nul a…\nللمتجه المعدوم…",
+    "choices": [
+      "الاتنين",
+      "direction فقط",
+      "لا direction ولا sens",
+      "sens فقط"
+    ],
+    "answer": 2,
+    "explain": "لأنه لا حركة أصلًا."
+  },
+  {
+    "emoji": "📖",
+    "q": "Un même vecteur u dessiné ailleurs s'appelle…\nنفس المتجه مرسومًا في مكان آخر نسميه…",
+    "choices": [
+      "nul",
+      "opposé",
+      "représentant · أي ممثل",
+      "double"
+    ],
+    "answer": 2,
+    "explain": "للمتجه الواحد représentants لا نهائية!"
+  },
+  {
+    "emoji": "🔑",
+    "q": "Deux vecteurs égaux ont…\nمتجهان égaux لهما…",
+    "choices": [
+      "نفس النهاية فقط",
+      "ألوان متشابهة",
+      "نفس البداية دائمًا",
+      "نفس direction ونفس sens ونفس longueur"
+    ],
+    "answer": 3,
+    "explain": "ثلاث متشابهات، حتى لو في مكانين مختلفين."
+  },
+  {
+    "emoji": "🔑",
+    "q": "Deux vecteurs opposés ont…\nمتجهان opposés لهما…",
+    "choices": [
+      "نفس direction ونفس longueur و sens متعاكسان",
+      "كل شيء متشابه",
+      "direction مختلفة",
+      "longueur مختلفة"
+    ],
+    "answer": 0,
+    "explain": "كالذهاب والإياب على نفس الطريق."
+  },
+  {
+    "emoji": "🔑",
+    "q": "L'opposé de vecteur AB est…\nمتعاكس vecteur AB هو…",
+    "choices": [
+      "vecteur AB",
+      "vecteur AA",
+      "vecteur BA",
+      "vecteur nul"
+    ],
+    "answer": 2,
+    "explain": "نقلب الحرفين فتنقلب الجهة."
+  },
+  {
+    "emoji": "🔑",
+    "q": "On écrit aussi l'opposé de AB :\nونكتب متعاكس AB أيضًا:",
+    "choices": [
+      "vecteur A B C",
+      "+ vecteur AB",
+      "− vecteur AB",
+      "2 vecteur AB"
+    ],
+    "answer": 2,
+    "explain": "ناقص تعني: نفس الطول، عكس الجهة."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Aller puis retour sur le même chemin donne…\nالذهاب ثم الإياب على نفس الطريق يعطي…",
+    "choices": [
+      "اتجاه جديد",
+      "vecteur nul · لا حركة في المجموع",
+      "ضعف المسافة",
+      "متجهين égaux"
+    ],
+    "answer": 1,
+    "explain": "كل متجه ومتعاكسه يلغيان بعضهما."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Exercice : ABCD est un parallélogramme. vecteur AB = ?\nفي متوازي الأضلاع ABCD: vecteur AB يساوي؟",
+    "choices": [
+      "vecteur DC",
+      "vecteur AD",
+      "vecteur CD",
+      "vecteur BC"
+    ],
+    "answer": 0,
+    "explain": "نفس الاتجاه والجهة والطول: AB = DC."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Dans le parallélogramme ABCD, vecteur AD = ?\nفي ABCD: vecteur AD يساوي؟",
+    "choices": [
+      "vecteur DC",
+      "vecteur AB",
+      "vecteur BC",
+      "vecteur CB"
+    ],
+    "answer": 2,
+    "explain": "الأضلاع المتقابلة: AD = BC."
+  },
+  {
+    "emoji": "🎯",
+    "q": "O est le centre du parallélogramme. vecteur AO = ?\nO مركز المتوازي: vecteur AO يساوي؟",
+    "choices": [
+      "vecteur OD",
+      "vecteur CO",
+      "vecteur OC",
+      "vecteur BO"
+    ],
+    "answer": 2,
+    "explain": "المركز منتصف القطر: AO = OC."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Et vecteur BO = ?\nو vecteur BO يساوي؟",
+    "choices": [
+      "vecteur AO",
+      "vecteur CO",
+      "vecteur DO",
+      "vecteur OD"
+    ],
+    "answer": 3,
+    "explain": "نفس الجهة من B إلى O إلى D."
+  },
+  {
+    "emoji": "🎯",
+    "q": "L'opposé de vecteur AB dans la figure :\nمتعاكس vecteur AB في الشكل:",
+    "choices": [
+      "vecteur DC",
+      "vecteur CD",
+      "vecteur OC",
+      "vecteur BC"
+    ],
+    "answer": 1,
+    "explain": "CD: نفس الاتجاه والطول، عكس الجهة."
+  },
+  {
+    "emoji": "🎯",
+    "q": "L'opposé de vecteur AO :\nمتعاكس vecteur AO هو…",
+    "choices": [
+      "vecteur BO",
+      "vecteur AB",
+      "vecteur CO",
+      "vecteur OC"
+    ],
+    "answer": 2,
+    "explain": "كل متجه وقليب حرفيه."
+  }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
