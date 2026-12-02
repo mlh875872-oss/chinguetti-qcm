@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: الحساب الحرفي: العبارة الحرفية والاختزال — رياضيات السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: الحساب الحرفي: العبارة الحرفية والاختزال</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+  {
+    "emoji": "📖",
+    "q": "Qu'est-ce qu'une expression littérale ?\nما هي العبارة الحرفية؟",
+    "choices": [
+      "عبارة فيها جذور فقط",
+      "عبارة فيها حرف واحد أو أكثر يمثل أعدادا",
+      "عبارة فيها أعداد فقط",
+      "معادلة لها حل واحد دائما"
+    ],
+    "answer": 1,
+    "explain": "التعريف: كل عبارة فيها حرف (مثل x أو y) هي عبارة حرفية."
+  },
+  {
+    "emoji": "🔢",
+    "q": "Dans P = 3x + 4y, que veut dire « 3x » ?\nفي العبارة P = 3x + 4y، ماذا يعني 3x؟",
+    "choices": [
+      "3 × x (الضرب مخفي بين العدد والحرف)",
+      "3 − x",
+      "x × x × x",
+      "3 + x"
+    ],
+    "answer": 0,
+    "explain": "بين العدد والحرف يختفي رمز الضرب: 3x = 3 × x."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Calcule P = 3x + 4y pour x = 5 et y = 12\nاحسب قيمة P = 3x + 4y عندما x = 5 وy = 12",
+    "choices": [
+      "48",
+      "63",
+      "62",
+      "24"
+    ],
+    "answer": 1,
+    "explain": "نعوض: 3×5 + 4×12 = 15 + 48 = 63."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Calcule P = 3x + 4y pour x = 8 et y = 15\nاحسب قيمة P = 3x + 4y عندما x = 8 وy = 15",
+    "choices": [
+      "64",
+      "84",
+      "92",
+      "74"
+    ],
+    "answer": 1,
+    "explain": "3×8 + 4×15 = 24 + 60 = 84."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Calcule P = 3x + 4y pour x = −5 et y = −7\nاحسب قيمة P = 3x + 4y عندما x = −5 وy = −7",
+    "choices": [
+      "43",
+      "−13",
+      "−43",
+      "13"
+    ],
+    "answer": 2,
+    "explain": "3×(−5) = −15 و4×(−7) = −28، و−15 − 28 = −43."
+  },
+  {
+    "emoji": "⚠️",
+    "q": "Positif × négatif donne…\nموجب × سالب يعطي…",
+    "choices": [
+      "حسب العدد الأكبر",
+      "عددا موجبا",
+      "عددا سالبا",
+      "صفرا دائما"
+    ],
+    "answer": 2,
+    "explain": "قاعدة الإشارات: موجب في سالب = سالب."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Calcule A = 2x + 5 pour x = 3\nاحسب قيمة A = 2x + 5 عندما x = 3",
+    "choices": [
+      "10",
+      "8",
+      "6",
+      "11"
+    ],
+    "answer": 3,
+    "explain": "2×3 + 5 = 6 + 5 = 11."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Calcule B = 4m − 7 pour m = 5\nاحسب قيمة B = 4m − 7 عندما m = 5",
+    "choices": [
+      "2",
+      "13",
+      "27",
+      "3"
+    ],
+    "answer": 1,
+    "explain": "4×5 − 7 = 20 − 7 = 13."
+  },
+  {
+    "emoji": "📖",
+    "q": "Réduire une expression, c'est…\nاختزال العبارة يعني…",
+    "choices": [
+      "كتابتها بأكبر عدد من الحدود",
+      "حذف جميع الحروف",
+      "جعل كل الحدود موجبة",
+      "كتابتها بأقل عدد ممكن من الحدود دون أن تتغير قيمتها"
+    ],
+    "answer": 3,
+    "explain": "مثل ترتيب غرفة: نجمع الأشياء المتشابهة معا."
+  },
+  {
+    "emoji": "🔑",
+    "q": "Deux termes sont de la même famille si…\nحدان يكونان من نفس العائلة إذا…",
+    "choices": [
+      "كان لهما نفس العدد",
+      "كان لهما نفس الإشارة",
+      "كان لهما نفس الحرف ونفس القوة",
+      "كانا متجاورين فقط"
+    ],
+    "answer": 2,
+    "explain": "x وx² ليستا من نفس العائلة: القوة مختلفة!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "Réduis : 8x − 4x\nاختزل: 8x − 4x",
+    "choices": [
+      "4",
+      "4x²",
+      "12x",
+      "4x"
+    ],
+    "answer": 3,
+    "explain": "8 تفاحات − 4 تفاحات = 4 تفاحات: (8−4)x = 4x."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Réduis : 9x² − 11x²\nاختزل: 9x² − 11x²",
+    "choices": [
+      "−2x",
+      "20x²",
+      "−2x²",
+      "2x²"
+    ],
+    "answer": 2,
+    "explain": "9 − 11 = −2. النتيجة السالبة عادية جدا!"
+  },
+  {
+    "emoji": "🧮",
+    "q": "Réduis : 5a + 3a\nاختزل: 5a + 3a",
+    "choices": [
+      "8a²",
+      "2a",
+      "8a",
+      "15a"
+    ],
+    "answer": 2,
+    "explain": "(5+3)a = 8a."
+  },
+  {
+    "emoji": "⚠️",
+    "q": "Peut-on regrouper 3x et 5x² ?\nهل نقدر أن نجمع 3x مع 5x²؟",
+    "choices": [
+      "نعم، يصبح 8x",
+      "لا! القوة مختلفة، ليسا من نفس العائلة",
+      "نعم، دائما نجمع",
+      "نعم، يصبح 8x²"
+    ],
+    "answer": 1,
+    "explain": "لا نخلط العائلات أبدا: x مع x، وx² مع x²."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Réduis : 2x + 3 + 5x − 1\nاختزل: 2x + 3 + 5x − 1",
+    "choices": [
+      "7x − 2",
+      "7x + 2",
+      "7x + 4",
+      "3x + 2"
+    ],
+    "answer": 1,
+    "explain": "عائلة x: 2+5 = 7. الأعداد: 3−1 = 2."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Réduis : 5m² + 6 − 7m + 12m² + 8m − 15\nاختزل: 5m² + 6 − 7m + 12m² + 8m − 15",
+    "choices": [
+      "17m² − m − 9",
+      "7m² + m − 9",
+      "17m² + m + 9",
+      "17m² + m − 9"
+    ],
+    "answer": 3,
+    "explain": "مثال الدرس: 5+12 = 17، و−7+8 = +1، و6−15 = −9."
+  },
+  {
+    "emoji": "🧮",
+    "q": "Réduis : 4y + 9 − 4y\nاختزل: 4y + 9 − 4y",
+    "choices": [
+      "8y + 9",
+      "4y + 9",
+      "9",
+      "0"
+    ],
+    "answer": 2,
+    "explain": "4y − 4y = 0، يبقى العدد 9 وحده."
+  },
+  {
+    "emoji": "📖",
+    "q": "Ordonner une expression, c'est l'écrire…\nترتيب العبارة يعني كتابتها…",
+    "choices": [
+      "من القوة الصغيرة إلى الكبيرة دائما",
+      "حسب ترتيب الحروف الأبجدية فقط",
+      "من القوة الكبيرة إلى القوة الصغيرة",
+      "بحذف الأعداد"
+    ],
+    "answer": 2,
+    "explain": "مثال: 2x³ + 3x² + 5x + 2."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Un triangle a pour côtés x, x+1 et x+2. Son périmètre est…\nمثلث أضلاعه x وx+1 وx+2. محيطه هو…",
+    "choices": [
+      "3x + 2",
+      "x³ + 3",
+      "3x + 5",
+      "3x + 3"
+    ],
+    "answer": 3,
+    "explain": "x + (x+1) + (x+2): ثلاثة من x، و1+2 = 3."
+  },
+  {
+    "emoji": "🎯",
+    "q": "Pour x = 6, ce périmètre vaut…\nعندما x = 6، هذا المحيط يساوي…",
+    "choices": [
+      "21",
+      "18",
+      "15",
+      "24"
+    ],
+    "answer": 0,
+    "explain": "3×6 + 3 = 18 + 3 = 21. تحقق: 6+7+8 = 21."
+  }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
