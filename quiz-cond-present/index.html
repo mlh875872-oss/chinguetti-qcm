@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz : Le conditionnel présent — cours de français</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">← Tous les quiz</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — Le conditionnel présent : quand l'utiliser ?</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "Question",
+    "good": "✔ Bonne réponse !",
+    "bad": "✘ Mauvaise réponse",
+    "next": "Question suivante",
+    "result": "Voir le résultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Parfait ! Tu sais quand utiliser le conditionnel présent 🎉",
+    "m2": "Très bien ! Revois les valeurs qui t'ont manqué.",
+    "m3": "Pas mal. Regarde de nouveau la vidéo et réessaie.",
+    "m4": "Revois la leçon, puis retente ta chance."
+  },
+  "questions": [
+    {
+      "q": "« Je voudrais un verre d'eau, s'il vous plaît. » Quelle valeur du conditionnel ?",
+      "choices": [
+        "L'hypothèse",
+        "La politesse",
+        "Le souhait",
+        "Le conseil"
+      ],
+      "answer": 1,
+      "explain": "Pour demander gentiment, on utilise le conditionnel : « je voudrais » est plus doux que « je veux »."
+    },
+    {
+      "q": "Comment forme-t-on le conditionnel présent ?",
+      "choices": [
+        "L'auxiliaire + le participe passé",
+        "Le radical du présent + -ons",
+        "L'infinitif + -ai, -as, -a, -ons, -ez, -ont",
+        "L'infinitif + les terminaisons de l'imparfait"
+      ],
+      "answer": 3,
+      "explain": "Infinitif + ais, ais, ait, ions, iez, aient : je parlerais, tu parlerais, il parlerait..."
+    },
+    {
+      "q": "Conjugue « parler » au conditionnel présent avec « je » :",
+      "choices": [
+        "je parlais",
+        "je parlerai",
+        "je parle",
+        "je parlerais"
+      ],
+      "answer": 3,
+      "explain": "Infinitif « parler » + terminaison « ais » : je parlerais. Attention : « je parlerai » (sans s) est le futur."
+    },
+    {
+      "q": "Quelle est la forme de « avoir » au conditionnel présent avec « je » ?",
+      "choices": [
+        "j'ai",
+        "j'aurais",
+        "j'avais",
+        "j'aurai"
+      ],
+      "answer": 1,
+      "explain": "Avoir : j'aurais, tu aurais, il aurait, nous aurions, vous auriez, ils auraient."
+    },
+    {
+      "q": "« Aller » au conditionnel présent : « tu ___ »",
+      "choices": [
+        "allais",
+        "iras",
+        "irais",
+        "allerais"
+      ],
+      "answer": 2,
+      "explain": "Aller change de forme : j'irais, tu irais, il irait... À apprendre par cœur."
+    },
+    {
+      "q": "Quelle phrase dit une chose SÛRE et réelle ?",
+      "choices": [
+        "J'aimerais partir en voyage.",
+        "Tu devrais partir en voyage.",
+        "Demain, je pars en voyage.",
+        "Je partirais en voyage si j'avais l'argent."
+      ],
+      "answer": 2,
+      "explain": "Une chose sûre et réelle : présent ou futur. Le conditionnel sert pour ce qu'on imagine, souhaite, conseille ou ne sait pas."
+    },
+    {
+      "q": "Complète : « Si j'avais des ailes, je ___ jusqu'à la lune. »",
+      "choices": [
+        "volerais",
+        "vole",
+        "volais",
+        "volerai"
+      ],
+      "answer": 0,
+      "explain": "Hypothèse : si + imparfait (j'avais), puis conditionnel (je volerais)."
+    },
+    {
+      "q": "Dans une hypothèse, après « si » on met :",
+      "choices": [
+        "Le conditionnel passé",
+        "Le conditionnel",
+        "Le futur",
+        "L'imparfait"
+      ],
+      "answer": 3,
+      "explain": "Le schéma est : si + imparfait, conditionnel. Jamais de conditionnel juste après « si »."
+    },
+    {
+      "q": "Vrai ou faux : « Si j'aurais plus de temps, je lirais davantage » est correct.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1,
+      "explain": "Faux : on dit « Si j'avais plus de temps, je lirais davantage »."
+    },
+    {
+      "q": "« Tu devrais te coucher plus tôt. » Quelle valeur ?",
+      "choices": [
+        "Un conseil",
+        "Un fait certain",
+        "Un ordre",
+        "Un regret"
+      ],
+      "answer": 0,
+      "explain": "« Tu devrais » est un conseil gentil. « Tu dois » serait un ordre."
+    },
+    {
+      "q": "Quelle phrase est la plus polie ?",
+      "choices": [
+        "Je veux l'heure.",
+        "Dis-moi l'heure.",
+        "Auriez-vous l'heure ?",
+        "Donne-moi l'heure."
+      ],
+      "answer": 2,
+      "explain": "Le conditionnel (« auriez-vous ») adoucit la demande."
+    },
+    {
+      "q": "« J'aimerais devenir médecin. » Quelle valeur ?",
+      "choices": [
+        "Le fait incertain",
+        "Le souhait",
+        "Le conseil",
+        "La politesse"
+      ],
+      "answer": 1,
+      "explain": "On dit ce dont on rêve : c'est le souhait."
+    },
+    {
+      "q": "« Selon la radio, il y aurait de la pluie demain. » Pourquoi le conditionnel ?",
+      "choices": [
+        "C'est un souhait",
+        "L'information n'est pas sûre",
+        "C'est une demande polie",
+        "C'est un conseil"
+      ],
+      "answer": 1,
+      "explain": "Le journaliste n'est pas sûr : il dit « on raconte que »."
+    },
+    {
+      "q": "Complète : « Il a dit qu'il ___ demain. » (venir)",
+      "choices": [
+        "est venu",
+        "vient",
+        "viendra",
+        "viendrait"
+      ],
+      "answer": 3,
+      "explain": "Après un verbe au passé (« a dit »), le futur devient conditionnel : « il viendra » → « il viendrait »."
+    },
+    {
+      "q": "Complète : « À ta place, je ___ mes devoirs maintenant. » (faire)",
+      "choices": [
+        "faisais",
+        "fais",
+        "ferai",
+        "ferais"
+      ],
+      "answer": 3,
+      "explain": "Conseil : « je ferais ». Faire change de forme : je ferais, tu ferais..."
+    },
+    {
+      "q": "Complète : « Je ___ un jus, s'il vous plaît. » (vouloir)",
+      "choices": [
+        "voudrai",
+        "voulais",
+        "veux",
+        "voudrais"
+      ],
+      "answer": 3,
+      "explain": "Politesse : « je voudrais »."
+    },
+    {
+      "q": "« Je partirais en voyage » veut dire :",
+      "choices": [
+        "Je suis sûr de partir",
+        "Je rêve de partir, ce n'est pas sûr",
+        "Je suis déjà parti",
+        "Je donne un ordre"
+      ],
+      "answer": 1,
+      "explain": "Le conditionnel montre que ce n'est pas réel ni sûr : on imagine."
+    },
+    {
+      "q": "Pour un fait sûr et réel, on utilise :",
+      "choices": [
+        "Le conditionnel",
+        "Le conditionnel passé",
+        "Le présent ou le futur",
+        "L'imparfait"
+      ],
+      "answer": 2,
+      "explain": "Sûr et réel : présent ou futur. Imaginé, poli, conseillé, incertain : conditionnel."
+    },
+    {
+      "q": "Quel verbe est au conditionnel présent ?",
+      "choices": [
+        "nous avons mangé",
+        "nous mangions",
+        "nous mangerons",
+        "nous mangerions"
+      ],
+      "answer": 3,
+      "explain": "Infinitif « manger » + ions : nous mangerions. « Mangions » est l'imparfait, « mangerons » le futur."
+    },
+    {
+      "q": "« Si nous avions un jardin, nous planterions des arbres. » Quelle valeur ?",
+      "choices": [
+        "Le futur dans le passé",
+        "L'hypothèse",
+        "Le conseil",
+        "La politesse"
+      ],
+      "answer": 1,
+      "explain": "On imagine quelque chose qui n'est pas vrai maintenant : hypothèse avec « si »."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz.js?v=9"></script>
+</body>
+</html>
