@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Could you show me the way to the stadium, please? — الإنجليزية السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الإنجليزية: الاتجاهات</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "🏟️",
+      "q": "Fatma is going to the ___.\nفاطمة ذاهبة إلى ___.",
+      "choices": [
+        "stadium",
+        "market",
+        "school",
+        "hospital"
+      ],
+      "answer": 0,
+      "explain": "فاطمة ذاهبة إلى الملعب stadium."
+    },
+    {
+      "emoji": "🙋",
+      "q": "Which sentence asks for directions politely?\nأي جملة تسأل عن الطريق بأدب؟",
+      "choices": [
+        "I'd like you to show me the way to the stadium, please.",
+        "Show stadium.",
+        "Where stadium you?",
+        "Stadium go me."
+      ],
+      "answer": 0,
+      "explain": "نقول: I'd like you to show me the way ... please."
+    },
+    {
+      "emoji": "⬆️",
+      "q": "“Go straight” means:\nمعنى go straight:",
+      "choices": [
+        "سر إلى الأمام",
+        "انعطف يمينا",
+        "قف",
+        "ارجع"
+      ],
+      "answer": 0,
+      "explain": "Go straight تعني سر إلى الأمام."
+    },
+    {
+      "emoji": "➡️",
+      "q": "“Turn right” means:\nمعنى turn right:",
+      "choices": [
+        "انعطف يمينا",
+        "انعطف يسارا",
+        "سر إلى الأمام",
+        "توقف"
+      ],
+      "answer": 0,
+      "explain": "Right تعني يمين."
+    },
+    {
+      "emoji": "⬅️",
+      "q": "“Turn left” means:\nمعنى turn left:",
+      "choices": [
+        "انعطف يسارا",
+        "انعطف يمينا",
+        "سر إلى الأمام",
+        "اجلس"
+      ],
+      "answer": 0,
+      "explain": "Left تعني يسار."
+    },
+    {
+      "emoji": "🛣️",
+      "q": "“Street” means:\nمعنى street:",
+      "choices": [
+        "شارع",
+        "مبنى",
+        "موقع",
+        "مساعدة"
+      ],
+      "answer": 0,
+      "explain": "Street تعني شارع."
+    },
+    {
+      "emoji": "🏢",
+      "q": "“Building” means:\nمعنى building:",
+      "choices": [
+        "مبنى",
+        "شارع",
+        "يمين",
+        "يسار"
+      ],
+      "answer": 0,
+      "explain": "Building تعني مبنى."
+    },
+    {
+      "emoji": "📍",
+      "q": "“Location” means:\nمعنى location:",
+      "choices": [
+        "موقع",
+        "مساعدة",
+        "يمشي",
+        "مبنى"
+      ],
+      "answer": 0,
+      "explain": "Location تعني موقع."
+    },
+    {
+      "emoji": "🚶",
+      "q": "“Walk” means:\nمعنى walk:",
+      "choices": [
+        "يمشي",
+        "يجلس",
+        "ينام",
+        "يأكل"
+      ],
+      "answer": 0,
+      "explain": "Walk تعني يمشي."
+    },
+    {
+      "emoji": "👀",
+      "q": "“You can't miss it” means:\nمعنى you can't miss it:",
+      "choices": [
+        "لا يمكنك أن تخطئه",
+        "لا تحبه",
+        "لا تراه",
+        "لا تعرفه"
+      ],
+      "answer": 0,
+      "explain": "أي ستجده بسهولة."
+    },
+    {
+      "emoji": "🤝",
+      "q": "The passer-by says: “I'm glad to ___.”\nيقول المارّ: I'm glad to ___.",
+      "choices": [
+        "help",
+        "sleep",
+        "run",
+        "sit"
+      ],
+      "answer": 0,
+      "explain": "I'm glad to help تعني يسعدني أن أساعدك."
+    },
+    {
+      "emoji": "🏟️",
+      "q": "The stadium is ___ your left.\nالملعب ___ يسارك.",
+      "choices": [
+        "on",
+        "in",
+        "at",
+        "by"
+      ],
+      "answer": 0,
+      "explain": "نقول on your left."
+    },
+    {
+      "emoji": "🔀",
+      "q": "Choose the positive instruction.\nاختر أمرا مثبتا.",
+      "choices": [
+        "Go straight.",
+        "Don't go.",
+        "Doesn't go.",
+        "Not go."
+      ],
+      "answer": 0,
+      "explain": "الأمر المثبت: الفعل في صيغته البسيطة."
+    },
+    {
+      "emoji": "🚫",
+      "q": "Choose the negative instruction.\nاختر أمرا منفيا.",
+      "choices": [
+        "Don't sit on the table!",
+        "Sit on the table!",
+        "Sitting table.",
+        "You sit table."
+      ],
+      "answer": 0,
+      "explain": "النفي: Don't + الفعل."
+    },
+    {
+      "emoji": "🔄",
+      "q": "Complete: ___ sit on the table!\nأكمل: ___ sit on the table!",
+      "choices": [
+        "Don't",
+        "Doesn't",
+        "Not",
+        "No"
+      ],
+      "answer": 0,
+      "explain": "Don't + simple verb."
+    },
+    {
+      "emoji": "🏠",
+      "q": "“Next to” means:\nمعنى next to:",
+      "choices": [
+        "بجانب",
+        "خلف",
+        "فوق",
+        "بعيد"
+      ],
+      "answer": 0,
+      "explain": "Next to تعني بجانب."
+    },
+    {
+      "emoji": "↔️",
+      "q": "“Opposite” means:\nمعنى opposite:",
+      "choices": [
+        "مقابل",
+        "بجانب",
+        "خلف",
+        "بين"
+      ],
+      "answer": 0,
+      "explain": "Opposite تعني مقابل."
+    },
+    {
+      "emoji": "🎯",
+      "q": "The ball is between the two boxes. “Between” means:\nمعنى between:",
+      "choices": [
+        "بين",
+        "خلف",
+        "على",
+        "في"
+      ],
+      "answer": 0,
+      "explain": "Between تعني بين."
+    },
+    {
+      "emoji": "🧭",
+      "q": "Sebkha is ___ Nouakchott.\nالسبخة ___ نواكشوط.",
+      "choices": [
+        "west of",
+        "opposite to",
+        "between",
+        "under"
+      ],
+      "answer": 0,
+      "explain": "West of تعني غرب."
+    },
+    {
+      "emoji": "🌅",
+      "q": "“East of” means:\nمعنى east of:",
+      "choices": [
+        "شرق",
+        "غرب",
+        "شمال",
+        "جنوب"
+      ],
+      "answer": 0,
+      "explain": "East تعني شرق."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
