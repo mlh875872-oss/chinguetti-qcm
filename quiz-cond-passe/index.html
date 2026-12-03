@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz : Le conditionnel passé — cours de français</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">← Tous les quiz</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — Le conditionnel passé : quand l'utiliser ?</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "Question",
+    "good": "✔ Bonne réponse !",
+    "bad": "✘ Mauvaise réponse",
+    "next": "Question suivante",
+    "result": "Voir le résultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Parfait ! Tu sais quand utiliser le conditionnel passé 🎉",
+    "m2": "Très bien ! Revois les valeurs qui t'ont manqué.",
+    "m3": "Pas mal. Regarde de nouveau la vidéo et réessaie.",
+    "m4": "Revois la leçon, puis retente ta chance."
+  },
+  "questions": [
+    {
+      "q": "Comment forme-t-on le conditionnel passé ?",
+      "choices": [
+        "L'auxiliaire au futur + le participe passé",
+        "L'auxiliaire avoir ou être au conditionnel présent + le participe passé",
+        "L'infinitif + les terminaisons de l'imparfait",
+        "L'auxiliaire à l'imparfait + le participe passé"
+      ],
+      "answer": 1,
+      "explain": "Exemples : j'aurais mangé, il serait parti."
+    },
+    {
+      "q": "« Manger » au conditionnel passé avec « je » :",
+      "choices": [
+        "j'avais mangé",
+        "j'aurais mangé",
+        "j'ai mangé",
+        "je mangerais"
+      ],
+      "answer": 1,
+      "explain": "Avoir au conditionnel (j'aurais) + participe passé (mangé)."
+    },
+    {
+      "q": "« Partir » au conditionnel passé avec « il » :",
+      "choices": [
+        "il serait parti",
+        "il aurait parti",
+        "il partirait",
+        "il était parti"
+      ],
+      "answer": 0,
+      "explain": "Partir est un verbe de mouvement : auxiliaire être. Il serait parti."
+    },
+    {
+      "q": "Quel auxiliaire utilise-t-on avec « aller » ?",
+      "choices": [
+        "Avoir",
+        "Être"
+      ],
+      "answer": 1,
+      "explain": "Aller, venir, partir, arriver... se conjuguent avec être."
+    },
+    {
+      "q": "Accord : « Elle serait ___ hier. » (partir)",
+      "choices": [
+        "parties",
+        "partis",
+        "parti",
+        "partie"
+      ],
+      "answer": 3,
+      "explain": "Avec être, le participe s'accorde avec le sujet : elle serait partie."
+    },
+    {
+      "q": "Accord : « Elles seraient ___ avant nous. » (arriver)",
+      "choices": [
+        "arrivés",
+        "arrivé",
+        "arrivée",
+        "arrivées"
+      ],
+      "answer": 3,
+      "explain": "Sujet féminin pluriel : elles seraient arrivées."
+    },
+    {
+      "q": "« J'aurais aimé venir à ta fête. » Quelle valeur ?",
+      "choices": [
+        "La politesse",
+        "Le conseil",
+        "Le regret",
+        "Le reproche"
+      ],
+      "answer": 2,
+      "explain": "On est triste de ne pas avoir fait quelque chose : c'est le regret."
+    },
+    {
+      "q": "« Tu aurais pu me prévenir ! » Quelle valeur ?",
+      "choices": [
+        "Le reproche",
+        "Le souhait",
+        "La politesse",
+        "Le regret"
+      ],
+      "answer": 0,
+      "explain": "On dit à quelqu'un qu'il n'a pas bien agi : c'est le reproche."
+    },
+    {
+      "q": "« Si j'avais étudié, j'aurais réussi. » Quelle valeur ?",
+      "choices": [
+        "Politesse",
+        "Hypothèse irréalisable dans le passé",
+        "Conseil",
+        "Hypothèse dans le présent"
+      ],
+      "answer": 1,
+      "explain": "Je n'ai pas étudié et je n'ai pas réussi : c'est trop tard."
+    },
+    {
+      "q": "Dans cette hypothèse du passé, après « si » on met :",
+      "choices": [
+        "Le conditionnel passé",
+        "L'imparfait",
+        "Le plus-que-parfait",
+        "Le futur"
+      ],
+      "answer": 2,
+      "explain": "Schéma : si + plus-que-parfait (j'avais étudié), conditionnel passé (j'aurais réussi)."
+    },
+    {
+      "q": "Complète : « Si tu étais venu, tu ___ le spectacle. » (voir)",
+      "choices": [
+        "aurais vu",
+        "verras",
+        "as vu",
+        "verrais"
+      ],
+      "answer": 0,
+      "explain": "Si + plus-que-parfait, conditionnel passé : tu aurais vu."
+    },
+    {
+      "q": "Vrai ou faux : « Si j'aurais su, je serais venu » est correct.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1,
+      "explain": "Faux : on dit « Si j'avais su, je serais venu ». Jamais de conditionnel juste après « si »."
+    },
+    {
+      "q": "« Je suis allé à ta fête » et « Je serais allé à ta fête ». Quelle différence ?",
+      "choices": [
+        "Les deux sont des regrets",
+        "Il n'y en a pas",
+        "Dans la deuxième, je n'y suis pas allé",
+        "Dans la première, je n'y suis pas allé"
+      ],
+      "answer": 2,
+      "explain": "Fait réel : passé composé. Fait qui ne s'est pas passé : conditionnel passé."
+    },
+    {
+      "q": "« Selon la radio, l'avion aurait atterri en retard. » Pourquoi le conditionnel passé ?",
+      "choices": [
+        "C'est un regret",
+        "L'information n'est pas sûre",
+        "C'est un reproche",
+        "L'information est sûre"
+      ],
+      "answer": 1,
+      "explain": "Le journaliste n'est pas sûr : il dit « on raconte que »."
+    },
+    {
+      "q": "« Il a dit qu'il aurait fini avant midi. » Quelle valeur ?",
+      "choices": [
+        "Le conseil",
+        "La politesse",
+        "Le futur dans le passé (action finie avant un moment)",
+        "Le regret"
+      ],
+      "answer": 2,
+      "explain": "Après un verbe au passé, « il aura fini » devient « il aurait fini »."
+    },
+    {
+      "q": "Complète : « Il a dit qu'il ___ fini avant midi. » (auxiliaire avoir)",
+      "choices": [
+        "aurait",
+        "a",
+        "aura",
+        "avait"
+      ],
+      "answer": 0,
+      "explain": "Futur antérieur dans le présent, conditionnel passé dans le récit au passé."
+    },
+    {
+      "q": "Quelle phrase dit une chose qui s'est VRAIMENT passée ?",
+      "choices": [
+        "Tu aurais pu me prévenir.",
+        "Tu aurais dû me prévenir.",
+        "Si tu m'avais prévenu...",
+        "Tu m'as prévenu."
+      ],
+      "answer": 3,
+      "explain": "Le passé composé dit ce qui est arrivé. Le conditionnel passé dit ce qui n'est pas arrivé."
+    },
+    {
+      "q": "Compare : « Si j'avais de l'argent, j'achèterais une voiture » et « Si j'avais eu de l'argent, j'aurais acheté une voiture ».",
+      "choices": [
+        "La deuxième parle d'un passé fini : c'est trop tard",
+        "Les deux parlent du présent",
+        "La première parle du passé",
+        "Il n'y a pas de différence"
+      ],
+      "answer": 0,
+      "explain": "Conditionnel présent : je rêve maintenant. Conditionnel passé : c'est fini, je ne peux plus le faire."
+    },
+    {
+      "q": "Complète : « J'___ dû étudier davantage. »",
+      "choices": [
+        "aurais",
+        "aurai",
+        "serais",
+        "avais"
+      ],
+      "answer": 0,
+      "explain": "Regret : « j'aurais dû » (devoir au conditionnel passé)."
+    },
+    {
+      "q": "Complète : « Si nous avions couru, nous ___ à l'heure. » (arriver)",
+      "choices": [
+        "arriverons",
+        "arrivions",
+        "serions arrivés",
+        "avions arrivé"
+      ],
+      "answer": 2,
+      "explain": "Arriver se conjugue avec être : nous serions arrivés."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz.js?v=9"></script>
+</body>
+</html>
