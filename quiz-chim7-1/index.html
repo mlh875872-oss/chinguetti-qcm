@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: كيف يتكوّن الإستر (الأسترة) — الكيمياء السنة السابعة (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الكيمياء: كيف يتكوّن الإستر</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "⚛️",
+      "q": "Quel est le symbole de l'hydrogène ?\nما رمز الهيدروجين؟",
+      "choices": [
+        "O",
+        "H",
+        "C",
+        "N"
+      ],
+      "answer": 1,
+      "explain": "رمز الهيدروجين هو H، ولونه أبيض في الفيديو."
+    },
+    {
+      "emoji": "🟠",
+      "q": "Quelle est la couleur de l'atome d'oxygène dans le cours ?\nما لون ذرة الأكسجين في الدرس؟",
+      "choices": [
+        "blanc",
+        "gris",
+        "rouge",
+        "bleu"
+      ],
+      "answer": 2,
+      "explain": "الأكسجين O أحمر، والكربون C رمادي، والهيدروجين H أبيض."
+    },
+    {
+      "emoji": "⚫",
+      "q": "Quel est le symbole du carbone ?\nما رمز الكربون؟",
+      "choices": [
+        "Ca",
+        "C",
+        "Co",
+        "K"
+      ],
+      "answer": 1,
+      "explain": "رمز الكربون حرف واحد: C."
+    },
+    {
+      "emoji": "🔗",
+      "q": "Comment s'appellent les « fils » qui tiennent les atomes ensemble ?\nماذا نسمي الخيوط التي تمسك الذرات؟",
+      "choices": [
+        "les formules",
+        "les liaisons",
+        "les molécules",
+        "les acides"
+      ],
+      "answer": 1,
+      "explain": "الخيوط هي «les liaisons» أي الروابط."
+    },
+    {
+      "emoji": "1️⃣",
+      "q": "Combien de liaisons fait un atome d'hydrogène ?\nكم رابطة تكوّن ذرة الهيدروجين؟",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 0,
+      "explain": "ذرة H لها رابطة واحدة."
+    },
+    {
+      "emoji": "2️⃣",
+      "q": "Combien de liaisons fait un atome d'oxygène ?\nكم رابطة تكوّن ذرة الأكسجين؟",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explain": "ذرة O لها رابطتان."
+    },
+    {
+      "emoji": "4️⃣",
+      "q": "Combien de liaisons fait un atome de carbone ?\nكم رابطة تكوّن ذرة الكربون؟",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 3,
+      "explain": "ذرة C لها أربع روابط."
+    },
+    {
+      "emoji": "💧",
+      "q": "Combien d'atomes y a-t-il dans la molécule d'eau H₂O ?\nكم ذرة في جزيء الماء H₂O؟",
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "explain": "ذرتا هيدروجين وذرة أكسجين: المجموع 3 ذرات."
+    },
+    {
+      "emoji": "🧪",
+      "q": "Dans H₂O, que signifie le chiffre 2 ?\nفي H₂O ماذا يعني الرقم 2؟",
+      "choices": [
+        "2 atomes d'oxygène",
+        "2 atomes d'hydrogène",
+        "2 molécules",
+        "2 liaisons"
+      ],
+      "answer": 1,
+      "explain": "الرقم الصغير يقع بعد الرمز الذي يخصه: ذرتان من H."
+    },
+    {
+      "emoji": "📝",
+      "q": "Que dit une formule ?\nماذا تقول الصيغة؟",
+      "choices": [
+        "la couleur de la substance",
+        "quels atomes et combien",
+        "la température",
+        "le prix"
+      ],
+      "answer": 1,
+      "explain": "الصيغة تقول أي الذرات وكم عددها."
+    },
+    {
+      "emoji": "🍋",
+      "q": "Quelle est la formule de l'acide éthanoïque ?\nما صيغة حمض الإيثانويك؟",
+      "choices": [
+        "C₂H₅OH",
+        "CH₃COOH",
+        "H₂O",
+        "CH₃COOC₂H₅"
+      ],
+      "answer": 1,
+      "explain": "حمض الإيثانويك (حمض الخل) صيغته CH₃COOH."
+    },
+    {
+      "emoji": "🍷",
+      "q": "Quelle est la formule de l'éthanol ?\nما صيغة الإيثانول؟",
+      "choices": [
+        "CH₃COOH",
+        "H₂O",
+        "C₂H₅OH",
+        "CH₃COOC₂H₅"
+      ],
+      "answer": 2,
+      "explain": "الإيثانول (كحول) صيغته C₂H₅OH."
+    },
+    {
+      "emoji": "⚛️",
+      "q": "Combien d'atomes de carbone y a-t-il dans CH₃COOH ?\nكم ذرة كربون في CH₃COOH؟",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explain": "في CH₃COOH ذرتا كربون وأربع ذرات هيدروجين وذرتا أكسجين."
+    },
+    {
+      "emoji": "🔟",
+      "q": "Combien d'atomes d'hydrogène y a-t-il dans C₂H₅OH ?\nكم ذرة هيدروجين في C₂H₅OH؟",
+      "choices": [
+        "5",
+        "6",
+        "1",
+        "2"
+      ],
+      "answer": 1,
+      "explain": "5 + 1 = 6 ذرات هيدروجين."
+    },
+    {
+      "emoji": "✂️",
+      "q": "Dans l'acide, quel morceau quitte la molécule pendant la réaction ?\nأي جزء يغادر الحمض أثناء التفاعل؟",
+      "choices": [
+        "H",
+        "OH",
+        "C",
+        "CH₃"
+      ],
+      "answer": 1,
+      "explain": "الخطوة 1: المجموعة OH تغادر الحمض."
+    },
+    {
+      "emoji": "🔓",
+      "q": "Dans l'alcool, quel atome quitte la molécule ?\nأي ذرة تغادر الكحول؟",
+      "choices": [
+        "O",
+        "C",
+        "H",
+        "OH"
+      ],
+      "answer": 2,
+      "explain": "الخطوة 2: ذرة H فقط تغادر الكحول."
+    },
+    {
+      "emoji": "💦",
+      "q": "Quelle substance se forme quand OH et H se rencontrent ?\nما المادة التي تتكوّن عندما يلتقي OH مع H؟",
+      "choices": [
+        "l'ester",
+        "l'eau",
+        "l'alcool",
+        "l'acide"
+      ],
+      "answer": 1,
+      "explain": "OH + H = H₂O أي الماء."
+    },
+    {
+      "emoji": "🍎",
+      "q": "Les deux gros morceaux qui restent se lient et forment :\nالقطعتان الكبيرتان تلتقيان وتكوّنان:",
+      "choices": [
+        "de l'eau",
+        "un acide",
+        "un ester",
+        "un alcool"
+      ],
+      "answer": 2,
+      "explain": "تكوّن الإستر، وهو مادة لها رائحة الفاكهة."
+    },
+    {
+      "emoji": "👃",
+      "q": "Quelle propriété d'un ester est mentionnée dans le cours ?\nما الخاصية المذكورة للإستر في الدرس؟",
+      "choices": [
+        "il sent le fruit",
+        "il est solide et noir",
+        "il n'a pas d'atomes",
+        "il est toujours acide"
+      ],
+      "answer": 0,
+      "explain": "الإسترات سوائل غالبا ذات رائحة فاكهة."
+    },
+    {
+      "emoji": "⚖️",
+      "q": "Avant et après la réaction, le total des atomes est :\nقبل التفاعل وبعده مجموع الذرات هو:",
+      "choices": [
+        "C₄ H₁₀ O₃ des deux côtés",
+        "différent",
+        "C₂ H₄ O₂",
+        "il n'y a plus de carbone"
+      ],
+      "answer": 0,
+      "explain": "لا ذرة تضيع ولا ذرة تظهر: C4 H10 O3 في الجهتين."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
