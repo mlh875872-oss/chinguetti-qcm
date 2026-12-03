@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: The Two Boys — الإنجليزية السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الإنجليزية: المقارنة بالظروف</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "🏃",
+      "q": "Abdallahi learns ___ than Hacen.\nعبد الله يتعلم ___ من حسن.",
+      "choices": [
+        "faster",
+        "fastest",
+        "more fast",
+        "fast"
+      ],
+      "answer": 0,
+      "explain": "fast تصبح faster."
+    },
+    {
+      "emoji": "✍️",
+      "q": "Hacen writes ___ than Abdallahi.\nحسن يكتب ___ من عبد الله.",
+      "choices": [
+        "slow",
+        "more slowly",
+        "slowlier",
+        "most slowly"
+      ],
+      "answer": 1,
+      "explain": "slowly تصبح more slowly."
+    },
+    {
+      "emoji": "⚽",
+      "q": "Hacen plays ___ than Abdallahi.\nحسن يلعب ___ من عبد الله.",
+      "choices": [
+        "better",
+        "gooder",
+        "more good",
+        "best"
+      ],
+      "answer": 0,
+      "explain": "well تصبح better."
+    },
+    {
+      "emoji": "🚗",
+      "q": "He drives ___ carefully than his friend.\nهو يقود بحذر ___ من صديقه.",
+      "choices": [
+        "fewer",
+        "little",
+        "less",
+        "least"
+      ],
+      "answer": 2,
+      "explain": "less carefully تعني بحذر أقل."
+    },
+    {
+      "emoji": "📚",
+      "q": "I listen ___ than I talk.\nأنا أستمع ___ مما أتكلم.",
+      "choices": [
+        "most",
+        "many",
+        "much",
+        "more"
+      ],
+      "answer": 3,
+      "explain": "more than للمقارنة بين فعلين."
+    },
+    {
+      "emoji": "👦",
+      "q": "She sings better ___ she dances.\nهي تغني أفضل ___ ترقص.",
+      "choices": [
+        "as",
+        "then",
+        "than",
+        "that"
+      ],
+      "answer": 2,
+      "explain": "نستعمل than في المقارنة."
+    },
+    {
+      "emoji": "🗣️",
+      "q": "He speaks more quickly than I ___.\nهو يتكلم أسرع مني.",
+      "choices": [
+        "does",
+        "am",
+        "did",
+        "do"
+      ],
+      "answer": 3,
+      "explain": "بعد I نستعمل do."
+    },
+    {
+      "emoji": "💰",
+      "q": "He spends much more than he ___.\nهو ينفق أكثر بكثير مما يكسب.",
+      "choices": [
+        "earning",
+        "earned",
+        "earn",
+        "earns"
+      ],
+      "answer": 3,
+      "explain": "فاعل مفرد غائب: earns."
+    },
+    {
+      "emoji": "🐢",
+      "q": "I read more slowly than he ___.\nأنا أقرأ أبطأ منه.",
+      "choices": [
+        "does",
+        "is",
+        "do",
+        "am"
+      ],
+      "answer": 0,
+      "explain": "بعد he نستعمل does."
+    },
+    {
+      "emoji": "💪",
+      "q": "She works ___ than her sister.\nهي تعمل بجد أكثر من أختها.",
+      "choices": [
+        "harder",
+        "hardly",
+        "hardest",
+        "more hard"
+      ],
+      "answer": 0,
+      "explain": "hard تصبح harder."
+    },
+    {
+      "emoji": "🏠",
+      "q": "Neighbour means a person who lives ___ to you.\nالجار شخص يسكن ___ منك.",
+      "choices": [
+        "next",
+        "under",
+        "far",
+        "over"
+      ],
+      "answer": 0,
+      "explain": "next to تعني بجانب."
+    },
+    {
+      "emoji": "🙏",
+      "q": "Polite means ___.\nمعنى polite هو ___.",
+      "choices": [
+        "noisy",
+        "respectful",
+        "slow",
+        "lazy"
+      ],
+      "answer": 1,
+      "explain": "polite = مهذب، respectful."
+    },
+    {
+      "emoji": "😴",
+      "q": "A lazy student is ___.\nالطالب الكسول هو ___.",
+      "choices": [
+        "active",
+        "polite",
+        "fast",
+        "inactive"
+      ],
+      "answer": 3,
+      "explain": "lazy = كسول، inactive."
+    },
+    {
+      "emoji": "🏫",
+      "q": "High school means ___ school.\nمعنى high school مدرسة ___.",
+      "choices": [
+        "secondary",
+        "private",
+        "small",
+        "primary"
+      ],
+      "answer": 0,
+      "explain": "high school = مدرسة ثانوية."
+    },
+    {
+      "emoji": "🧒",
+      "q": "Childhood means the time when you are ___.\nالطفولة هي الوقت الذي تكون فيه ___.",
+      "choices": [
+        "old",
+        "a teacher",
+        "a child",
+        "sick"
+      ],
+      "answer": 2,
+      "explain": "childhood = طفولة."
+    },
+    {
+      "emoji": "➡️",
+      "q": "Therefore means ___.\nمعنى therefore هو ___.",
+      "choices": [
+        "also",
+        "before",
+        "for that reason",
+        "but"
+      ],
+      "answer": 2,
+      "explain": "therefore = لذلك."
+    },
+    {
+      "emoji": "🕋",
+      "q": "Abdallahi learns faster, ___ he gets better grades.\nعبد الله يتعلم أسرع، ___ يحصل على نقاط أفضل.",
+      "choices": [
+        "therefore",
+        "or",
+        "but",
+        "because"
+      ],
+      "answer": 0,
+      "explain": "therefore تعطي النتيجة."
+    },
+    {
+      "emoji": "🔢",
+      "q": "How old is Hacen?\nكم عمر حسن؟",
+      "choices": [
+        "20",
+        "17",
+        "18",
+        "19"
+      ],
+      "answer": 3,
+      "explain": "Hacen is 19."
+    },
+    {
+      "emoji": "📍",
+      "q": "Where do Abdallahi and Hacen live?\nأين يسكن عبد الله وحسن؟",
+      "choices": [
+        "In Rosso",
+        "In Arafat",
+        "In Kiffa",
+        "In Atar"
+      ],
+      "answer": 1,
+      "explain": "They live in Arafat."
+    },
+    {
+      "emoji": "🏅",
+      "q": "Who loves football more?\nمن يحب كرة القدم أكثر؟",
+      "choices": [
+        "Abdallahi",
+        "The teacher",
+        "Hacen",
+        "Nobody"
+      ],
+      "answer": 2,
+      "explain": "Hacen loves it more."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
