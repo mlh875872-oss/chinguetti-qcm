@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Les vacances — الفرنسية السنة السادسة ابتدائي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الفرنسية: Les vacances</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "🏫",
+      "q": "Quel jour était la fête de l'école ?\nمتى كان حفل المدرسة؟",
+      "choices": [
+        "Il y a un mois",
+        "Lundi prochain",
+        "Demain",
+        "Hier"
+      ],
+      "answer": 3,
+      "explain": "كان الحفل أمس."
+    },
+    {
+      "emoji": "📚",
+      "q": "Que reçoivent les premiers de chaque classe ?\nماذا يحصل الأوائل؟",
+      "choices": [
+        "Un ballon",
+        "De l'argent",
+        "Un vélo",
+        "De beaux livres de prix"
+      ],
+      "answer": 3,
+      "explain": "حصلوا على كتب جميلة."
+    },
+    {
+      "emoji": "😢",
+      "q": "Pourquoi les élèves sont-ils un peu tristes ?\nلماذا هم حزينون قليلا؟",
+      "choices": [
+        "Ils sont malades",
+        "Ils quittent l'école et leurs maîtres",
+        "Ils ont perdu un match",
+        "Ils ont trop de devoirs"
+      ],
+      "answer": 1,
+      "explain": "مغادرة المدرسة تحزنهم."
+    },
+    {
+      "emoji": "🎣",
+      "q": "Que fait l'oncle d'un des camarades ?\nماذا يعمل عم أحد الرفاق؟",
+      "choices": [
+        "Il est maître",
+        "Il est pompier",
+        "Il est chauffeur",
+        "Il est pêcheur"
+      ],
+      "answer": 3,
+      "explain": "العم صياد عند البحر."
+    },
+    {
+      "emoji": "🚚",
+      "q": "Quel métier exerce le grand frère d'un autre camarade ?\nما مهنة الأخ الأكبر؟",
+      "choices": [
+        "Pompier",
+        "Médecin",
+        "Conducteur de camion",
+        "Pêcheur"
+      ],
+      "answer": 2,
+      "explain": "سائق شاحنة."
+    },
+    {
+      "emoji": "⚽",
+      "q": "Que font ceux qui restent sur place ?\nماذا يفعل من بقي؟",
+      "choices": [
+        "Ils font des devoirs",
+        "Ils dorment toute la journée",
+        "Ils jouent au football et font des courses",
+        "Ils partent à la mer"
+      ],
+      "answer": 2,
+      "explain": "يلعبون ويتسابقون."
+    },
+    {
+      "emoji": "📣",
+      "q": "Quel est le cri du dernier jour d'école ?\nما صيحة آخر يوم؟",
+      "choices": [
+        "Vivent les vacances ! Vive l'école !",
+        "Vive le travail !",
+        "Vive la pluie !",
+        "Au secours !"
+      ],
+      "answer": 0,
+      "explain": "لتحيا العطلة ولتحيا المدرسة."
+    },
+    {
+      "emoji": "🚒",
+      "q": "Quelle est la première qualité des pompiers ?\nما أول صفات رجال الإطفاء؟",
+      "choices": [
+        "La rapidité",
+        "La paresse",
+        "La lenteur",
+        "La timidité"
+      ],
+      "answer": 0,
+      "explain": "أول صفاتهم السرعة."
+    },
+    {
+      "emoji": "🔊",
+      "q": "Comment le camion des pompiers annonce-t-il son arrivée ?\nكيف تعلن الشاحنة وصولها؟",
+      "choices": [
+        "Par une radio",
+        "Par une sirène",
+        "Par un téléphone",
+        "Par une cloche"
+      ],
+      "answer": 1,
+      "explain": "بصفارة إنذار."
+    },
+    {
+      "emoji": "❓",
+      "q": "Que fait le sujet du verbe ?\nماذا يفعل الفاعل؟",
+      "choices": [
+        "Il fait l'action ou est dans l'état exprimé",
+        "Il complète le verbe",
+        "Il termine la phrase",
+        "Il remplace l'adjectif"
+      ],
+      "answer": 0,
+      "explain": "الفاعل يقوم بالفعل أو يكون في حالته."
+    },
+    {
+      "emoji": "🔍",
+      "q": "Quelle expression aide à trouver le sujet ?\nأي عبارة تساعد؟",
+      "choices": [
+        "Il y a",
+        "C'est ... qui",
+        "Parce que",
+        "C'est ... que"
+      ],
+      "answer": 1,
+      "explain": "c'est ... qui تكشف الفاعل."
+    },
+    {
+      "emoji": "🧑",
+      "q": "Quel est le sujet : « Mohamed pleure » ?\nما الفاعل؟",
+      "choices": [
+        "Mohamed",
+        "pleure",
+        "Il",
+        "—"
+      ],
+      "answer": 0,
+      "explain": "محمد هو من يبكي."
+    },
+    {
+      "emoji": "🔄",
+      "q": "Où est le sujet dans : « Venez-vous avec moi ? » ?\nأين الفاعل؟",
+      "choices": [
+        "Avant le verbe",
+        "À la fin de la phrase",
+        "Il n'y en a pas",
+        "Après le verbe"
+      ],
+      "answer": 3,
+      "explain": "في الجملة الاستفهامية يأتي بعد الفعل."
+    },
+    {
+      "emoji": "🏷️",
+      "q": "Quelle est la nature de « Wedoud » dans « Wedoud revient demain » ?\nما نوعه؟",
+      "choices": [
+        "Un adjectif",
+        "Un verbe",
+        "Un nom propre",
+        "Un pronom"
+      ],
+      "answer": 2,
+      "explain": "ودود اسم علم."
+    },
+    {
+      "emoji": "🧩",
+      "q": "Quel verbe est un verbe d'état ?\nأي فعل هو فعل حالة؟",
+      "choices": [
+        "sembler",
+        "chanter",
+        "manger",
+        "courir"
+      ],
+      "answer": 0,
+      "explain": "sembler, être, devenir أفعال حالة."
+    },
+    {
+      "emoji": "✏️",
+      "q": "Quel est l'attribut du sujet : « Le maître semble gentil » ?\nما الخبر؟",
+      "choices": [
+        "gentil",
+        "semble",
+        "le",
+        "maître"
+      ],
+      "answer": 0,
+      "explain": "gentil يصف المعلم."
+    },
+    {
+      "emoji": "🔗",
+      "q": "Complète : Les filles sont ___ (fatigué).\nأكمل.",
+      "choices": [
+        "fatiguée",
+        "fatiguées",
+        "fatigué",
+        "fatigués"
+      ],
+      "answer": 1,
+      "explain": "الخبر يتفق مع الفاعل في الجنس والعدد."
+    },
+    {
+      "emoji": "🐶",
+      "q": "Quel temps décrit une situation ?\nأي زمن يصف؟",
+      "choices": [
+        "Le passé composé",
+        "L'imparfait",
+        "L'impératif",
+        "Le futur"
+      ],
+      "answer": 1,
+      "explain": "الماضي الناقص يصف."
+    },
+    {
+      "emoji": "🚪",
+      "q": "Complète : Le chien buvait quand le chat ___.\nأكمل.",
+      "choices": [
+        "arrivera",
+        "est arrivé",
+        "arrive",
+        "arrivait"
+      ],
+      "answer": 1,
+      "explain": "الحدث يأتي بالماضي المركب."
+    },
+    {
+      "emoji": "📝",
+      "q": "Complète : Amadou, Fatma et Sidi ___ dans la cour.\nأكمل.",
+      "choices": [
+        "jouons",
+        "joue",
+        "jouez",
+        "jouent"
+      ],
+      "answer": 3,
+      "explain": "فاعل جمع فيأخذ الفعل صيغة الجمع."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
