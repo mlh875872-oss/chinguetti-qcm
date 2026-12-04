@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Les voyages — الفرنسية السنة السادسة ابتدائي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الفرنسية: Les voyages</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "🚲",
+      "q": "Qui apprend à monter à bicyclette ?\nمن يتعلم ركوب الدراجة؟",
+      "choices": [
+        "Tristan Bernard",
+        "Georges Courteline",
+        "Mongo Béti",
+        "Kritikos"
+      ],
+      "answer": 1,
+      "explain": "الكاتب كورتولين هو الذي يتعلم ركوب الدراجة."
+    },
+    {
+      "emoji": "🚲",
+      "q": "Qui tient et pousse la bicyclette au début ?\nمن يمسك الدراجة ويدفعها في البداية؟",
+      "choices": [
+        "Tristan Bernard",
+        "Un policier",
+        "Le père",
+        "Le maître"
+      ],
+      "answer": 0,
+      "explain": "تريستان برنار هو من يدفع الدراجة من الخلف."
+    },
+    {
+      "emoji": "🚲",
+      "q": "Pourquoi la voix de Tristan Bernard devient-elle faible ?\nلماذا يضعف صوت تريستان برنار؟",
+      "choices": [
+        "Il est malade",
+        "Il reste loin derrière",
+        "Il dort",
+        "Il est fâché"
+      ],
+      "answer": 1,
+      "explain": "لأن كورتولين يبتعد بسرعة وصديقه بقي بعيدا خلفه."
+    },
+    {
+      "emoji": "🚲",
+      "q": "Que signifie « le mutisme » ?\nما معنى le mutisme؟",
+      "choices": [
+        "Le bruit",
+        "Le silence",
+        "La peur",
+        "La fête"
+      ],
+      "answer": 1,
+      "explain": "le mutisme تعني الصمت."
+    },
+    {
+      "emoji": "🚲",
+      "q": "Que signifie « culbuter » ?\nما معنى culbuter؟",
+      "choices": [
+        "Tomber",
+        "Courir",
+        "Rire",
+        "Pédaler"
+      ],
+      "answer": 0,
+      "explain": "culbuter تعني يسقط."
+    },
+    {
+      "emoji": "🚲",
+      "q": "Que signifie « pouffer de rire » ?\nما معنى pouffer de rire؟",
+      "choices": [
+        "Pleurer",
+        "Crier",
+        "Éclater de rire",
+        "Se taire"
+      ],
+      "answer": 2,
+      "explain": "pouffer de rire أي ينفجر ضاحكا."
+    },
+    {
+      "emoji": "🚲",
+      "q": "Où est Tristan Bernard à la fin ?\nأين تريستان برنار في النهاية؟",
+      "choices": [
+        "Sur la bicyclette",
+        "Assis sur un talus",
+        "À la maison",
+        "Dans le car"
+      ],
+      "answer": 1,
+      "explain": "كان جالسا على ربوة بعيدا ويشير إليه."
+    },
+    {
+      "emoji": "🚲",
+      "q": "La chute de l'auteur est-elle grave ?\nهل سقطة الكاتب خطيرة؟",
+      "choices": [
+        "Oui, très grave",
+        "Non, il saigne un peu du nez",
+        "Il est mort",
+        "Il est à l'hôpital"
+      ],
+      "answer": 1,
+      "explain": "السقطة مضحكة وليست خطيرة، نزف أنفه قليلا."
+    },
+    {
+      "emoji": "📢",
+      "q": "Quel verbe sert à conseiller ?\nأي عبارة تستعمل للنصح؟",
+      "choices": [
+        "Nous te suggérons de venir",
+        "Il pleut",
+        "Le chat dort",
+        "Hier soir"
+      ],
+      "answer": 0,
+      "explain": "Nous te suggérons de... عبارة اقتراح ونصيحة."
+    },
+    {
+      "emoji": "📢",
+      "q": "Dans « Ne perds pas ton temps ! », quel est le mode ?\nما صيغة الفعل في Ne perds pas ton temps؟",
+      "choices": [
+        "Impératif",
+        "Futur",
+        "Imparfait",
+        "Infinitif"
+      ],
+      "answer": 0,
+      "explain": "هذا فعل أمر منفي (impératif)."
+    },
+    {
+      "emoji": "🧩",
+      "q": "Quelle est la nature de « chat » dans « Le chat court » ?\nما طبيعة كلمة chat؟",
+      "choices": [
+        "Verbe",
+        "Nom",
+        "Adjectif",
+        "Adverbe"
+      ],
+      "answer": 1,
+      "explain": "chat اسم (nom)."
+    },
+    {
+      "emoji": "🧩",
+      "q": "Dans « Le chien poursuit un chat », « chat » est :\nفي هذه الجملة chat هي:",
+      "choices": [
+        "Sujet",
+        "Complément",
+        "Verbe",
+        "Article"
+      ],
+      "answer": 1,
+      "explain": "chat هنا مفعول به (complément)."
+    },
+    {
+      "emoji": "🧩",
+      "q": "Qu'est-ce qui ne change pas ?\nما الذي لا يتغير؟",
+      "choices": [
+        "La fonction",
+        "La nature",
+        "La place",
+        "Le sens"
+      ],
+      "answer": 1,
+      "explain": "الطبيعة لا تتغير، أما الوظيفة فتتغير بحسب المكان."
+    },
+    {
+      "emoji": "🔁",
+      "q": "Quel est le synonyme de « hurler » ?\nما مرادف hurler؟",
+      "choices": [
+        "Crier fort",
+        "Dormir",
+        "Marcher",
+        "Manger"
+      ],
+      "answer": 0,
+      "explain": "hurler تعني الصراخ بقوة، وهي أقوى من crier."
+    },
+    {
+      "emoji": "🔁",
+      "q": "Quel est le contraire de « monter » ?\nما ضد monter؟",
+      "choices": [
+        "Grimper",
+        "Descendre",
+        "Courir",
+        "Sauter"
+      ],
+      "answer": 1,
+      "explain": "ضد monter هو descendre."
+    },
+    {
+      "emoji": "🔁",
+      "q": "Quel est le contraire d'« embaucher » ?\nما ضد embaucher؟",
+      "choices": [
+        "Engager",
+        "Licencier",
+        "Chercher",
+        "Payer"
+      ],
+      "answer": 1,
+      "explain": "embaucher مرادفها engager وضدها licencier."
+    },
+    {
+      "emoji": "✍️",
+      "q": "Impératif de « se lever » avec tu :\nالأمر من se lever مع tu:",
+      "choices": [
+        "Lève-toi !",
+        "Levez-vous !",
+        "Levons-nous !",
+        "Tu lèves"
+      ],
+      "answer": 0,
+      "explain": "Lève-toi هي صيغة المفرد."
+    },
+    {
+      "emoji": "✍️",
+      "q": "Combien de personnes a l'impératif présent ?\nكم شخصا في الأمر؟",
+      "choices": [
+        "Trois",
+        "Six",
+        "Deux",
+        "Quatre"
+      ],
+      "answer": 0,
+      "explain": "له ثلاثة أشخاص: tu وnous وvous."
+    },
+    {
+      "emoji": "🔤",
+      "q": "Quel accent y a-t-il dans « mère » ?\nأي علامة في mère؟",
+      "choices": [
+        "Aigu",
+        "Grave",
+        "Circonflexe",
+        "Aucun"
+      ],
+      "answer": 1,
+      "explain": "mère فيها accent grave."
+    },
+    {
+      "emoji": "🔤",
+      "q": "Quelle lettre ne porte jamais d'accent ?\nأي حرف لا يحمل علامة؟",
+      "choices": [
+        "e",
+        "a",
+        "y",
+        "o"
+      ],
+      "answer": 2,
+      "explain": "حرف y لا يحمل أي علامة."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
