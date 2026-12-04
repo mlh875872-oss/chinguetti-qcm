@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Santé et maladies — الفرنسية السنة السادسة ابتدائي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الفرنسية: Santé et maladies</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "🏥",
+      "q": "Pourquoi Malick va-t-il à l'hôpital ?\nلماذا يذهب مالك إلى المستشفى؟",
+      "choices": [
+        "Il mange",
+        "Il dort",
+        "Il joue",
+        "Il est malade"
+      ],
+      "answer": 3,
+      "explain": "مالك مريض منذ عدة أيام فأخذه أبوه إلى المستشفى."
+    },
+    {
+      "emoji": "👦",
+      "q": "Comment est Malick ?\nكيف هو مالك؟",
+      "choices": [
+        "Gros et bavard",
+        "Petit et blond",
+        "Vieux",
+        "Maigre et timide"
+      ],
+      "answer": 3,
+      "explain": "مالك نحيف وخجول."
+    },
+    {
+      "emoji": "🌡️",
+      "q": "Depuis quand Malick est-il malade ?\nمنذ متى مالك مريض؟",
+      "choices": [
+        "Trois jours",
+        "Un an",
+        "Une heure",
+        "Dix jours"
+      ],
+      "answer": 0,
+      "explain": "قال مالك: depuis trois jours أي منذ ثلاثة أيام."
+    },
+    {
+      "emoji": "🦟",
+      "q": "De quelle maladie souffre Malick ?\nمن أي مرض يشتكي مالك؟",
+      "choices": [
+        "Le rhume",
+        "La grippe",
+        "Le paludisme",
+        "La rougeole"
+      ],
+      "answer": 2,
+      "explain": "الطبيب قال: tu souffres de paludisme أي الملاريا."
+    },
+    {
+      "emoji": "🛏️",
+      "q": "Que faut-il pour éviter le paludisme ?\nماذا يجب لتجنب الملاريا؟",
+      "choices": [
+        "Jouer dehors la nuit",
+        "Manger du sucre",
+        "Dormir sous une moustiquaire",
+        "Boire froid"
+      ],
+      "answer": 2,
+      "explain": "النوم تحت الناموسية يحمي من لسع البعوض."
+    },
+    {
+      "emoji": "💧",
+      "q": "Que faut-il éliminer autour de la maison ?\nماذا يجب القضاء عليه حول البيت؟",
+      "choices": [
+        "Les livres",
+        "Les arbres",
+        "Les chats",
+        "Les flaques d'eau"
+      ],
+      "answer": 3,
+      "explain": "برك الماء تتكاثر فيها البعوض."
+    },
+    {
+      "emoji": "📄",
+      "q": "Que prescrit le docteur ?\nماذا يكتب الطبيب؟",
+      "choices": [
+        "Un menu",
+        "Un poème",
+        "Une lettre",
+        "Une ordonnance"
+      ],
+      "answer": 3,
+      "explain": "الطبيب يكتب ordonnance أي وصفة طبية."
+    },
+    {
+      "emoji": "📅",
+      "q": "Quand Malick doit-il revenir ?\nمتى يعود مالك؟",
+      "choices": [
+        "Jamais",
+        "Dans un an",
+        "Demain",
+        "Dans une semaine"
+      ],
+      "answer": 3,
+      "explain": "قال الطبيب: revenez me voir dans une semaine."
+    },
+    {
+      "emoji": "🧑‍⚕️",
+      "q": "Comment est le docteur ?\nكيف هو الطبيب؟",
+      "choices": [
+        "Très jeune",
+        "Élancé, visage rond",
+        "Petit et barbu",
+        "Gros et chauve"
+      ],
+      "answer": 1,
+      "explain": "الطبيب élancé أي نحيف طويل ووجهه مستدير."
+    },
+    {
+      "emoji": "🧔",
+      "q": "Le docteur porte-t-il une barbe ?\nهل يضع الطبيب لحية؟",
+      "choices": [
+        "Non, ni barbe ni moustache",
+        "On ne sait pas",
+        "Oui, une moustache",
+        "Oui, une longue barbe"
+      ],
+      "answer": 0,
+      "explain": "الطبيب ne porte ni barbe, ni moustache."
+    },
+    {
+      "emoji": "🧍",
+      "q": "Pour décrire une personne, on parle de…\nلوصف شخص نتحدث عن…",
+      "choices": [
+        "Son adresse",
+        "Son salaire",
+        "Son âge seulement",
+        "Son allure, ses traits, son caractère"
+      ],
+      "answer": 3,
+      "explain": "الوصف يشمل الهيئة والملامح والطباع."
+    },
+    {
+      "emoji": "🐴",
+      "q": "Le cheval de Papa est…\nحصان أبي هو…",
+      "choices": [
+        "Un dialogue",
+        "Une description",
+        "Un récit",
+        "Une lettre"
+      ],
+      "answer": 1,
+      "explain": "النص يصف الحصان فهو description."
+    },
+    {
+      "emoji": "🏘️",
+      "q": "Où se trouve la grande mosquée du village ?\nأين المسجد الكبير في القرية؟",
+      "choices": [
+        "À la ville",
+        "Loin du village",
+        "Au marché",
+        "Au centre"
+      ],
+      "answer": 3,
+      "explain": "المسجد situé au centre أي في الوسط."
+    },
+    {
+      "emoji": "🧴",
+      "q": "À quelle distance doit-on se tenir au marché ?\nعلى أي مسافة نقف في السوق؟",
+      "choices": [
+        "Un mètre",
+        "Pas de distance",
+        "Un centimètre",
+        "Dix mètres"
+      ],
+      "answer": 0,
+      "explain": "اللافتة تذكر بمسافة متر."
+    },
+    {
+      "emoji": "🎨",
+      "q": "L'adjectif qualificatif exprime…\nالصفة تعبر عن…",
+      "choices": [
+        "Un temps",
+        "Une qualité du nom",
+        "Une action",
+        "Un lieu"
+      ],
+      "answer": 1,
+      "explain": "الصفة تبين صفة للاسم وتوضحه."
+    },
+    {
+      "emoji": "🌙",
+      "q": "Dans « la lune est brillante », brillante est…\nفي جملة la lune est brillante كلمة brillante…",
+      "choices": [
+        "Épithète",
+        "Verbe",
+        "Sujet",
+        "Attribut"
+      ],
+      "answer": 3,
+      "explain": "مرتبطة بفعل être فهي attribut."
+    },
+    {
+      "emoji": "🍃",
+      "q": "« La nuit tombe » : tombe est au sens…\nفي la nuit tombe كلمة tombe بالمعنى…",
+      "choices": [
+        "Inventé",
+        "Propre",
+        "Contraire",
+        "Figuré"
+      ],
+      "answer": 3,
+      "explain": "الليل لا يسقط فعلا فهو معنى مجازي figuré."
+    },
+    {
+      "emoji": "🎤",
+      "q": "Imparfait de chanter : « nous… »\nالماضي الناقص من chanter مع nous",
+      "choices": [
+        "chantais",
+        "chantions",
+        "chantiez",
+        "chantaient"
+      ],
+      "answer": 1,
+      "explain": "مع nous النهاية ions: nous chantions."
+    },
+    {
+      "emoji": "📖",
+      "q": "L'imparfait sert à…\nالماضي الناقص يستعمل لـ…",
+      "choices": [
+        "Parler du futur",
+        "Décrire et dire une habitude",
+        "Donner un ordre",
+        "Poser une question"
+      ],
+      "answer": 1,
+      "explain": "نستعمله للوصف ولعادات الماضي."
+    },
+    {
+      "emoji": "👧",
+      "q": "Féminin de « un garçon poli » :\nمؤنث un garçon poli",
+      "choices": [
+        "Une fille polis",
+        "Une fille polie",
+        "Un fille polie",
+        "Une fille poli"
+      ],
+      "answer": 1,
+      "explain": "المحدد والصفة يتفقان في الجنس: une fille polie."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
