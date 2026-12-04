@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Présenter poliment une demande — الفرنسية السنة السادسة ابتدائي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الفرنسية: Présenter poliment une demande</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "🦩",
+      "q": "Qui parle à qui au début du texte ?\nمن يكلم من؟",
+      "choices": [
+        "L'autruche parle au hérisson",
+        "Le chat parle au chien",
+        "Le lion parle à la hyène",
+        "Le hérisson parle au lion"
+      ],
+      "answer": 0,
+      "explain": "النعامة تكلم القنفذ."
+    },
+    {
+      "emoji": "🏃",
+      "q": "Que propose le hérisson à l'autruche ?\nماذا اقترح القنفذ؟",
+      "choices": [
+        "Un voyage",
+        "Une course",
+        "Un jeu de cartes",
+        "Un repas"
+      ],
+      "answer": 1,
+      "explain": "اقترح سباقا."
+    },
+    {
+      "emoji": "🌳",
+      "q": "Combien d'arbres y a-t-il au bord de la piste ?\nكم شجرة هناك؟",
+      "choices": [
+        "Trois",
+        "Cinq",
+        "Deux",
+        "Quatre"
+      ],
+      "answer": 0,
+      "explain": "ثلاث شجرات."
+    },
+    {
+      "emoji": "🦔",
+      "q": "Comment le hérisson gagne-t-il ?\nكيف فاز القنفذ؟",
+      "choices": [
+        "Il court très vite",
+        "Sa famille l'attend sous chaque arbre",
+        "Il vole",
+        "Il triche avec un vélo"
+      ],
+      "answer": 1,
+      "explain": "أسرته تنتظر عند كل شجرة."
+    },
+    {
+      "emoji": "✍️",
+      "q": "Le nom du verbe « indiquer » est…\nاسم الفعل indiquer هو…",
+      "choices": [
+        "indiquant",
+        "indiquement",
+        "indiqué",
+        "indication"
+      ],
+      "answer": 3,
+      "explain": "indication."
+    },
+    {
+      "emoji": "🏫",
+      "q": "Que demande Sidi Mohamed dans la lettre ?\nماذا يطلب سيدي محمد؟",
+      "choices": [
+        "Un livre",
+        "L'inscription de son enfant",
+        "Un congé",
+        "Un emploi"
+      ],
+      "answer": 1,
+      "explain": "طلب التسجيل."
+    },
+    {
+      "emoji": "✉️",
+      "q": "Quelle partie dit de quoi parle la lettre ?\nأي جزء يبين موضوع الرسالة؟",
+      "choices": [
+        "La signature",
+        "L'adresse",
+        "L'objet",
+        "La date"
+      ],
+      "answer": 2,
+      "explain": "الموضوع."
+    },
+    {
+      "emoji": "🙏",
+      "q": "Quelle phrase est une formule de politesse ?\nأي جملة عبارة احترام؟",
+      "choices": [
+        "Dépêche-toi",
+        "Tais-toi",
+        "Je vous prie d'agréer mes salutations",
+        "Donne-moi ça"
+      ],
+      "answer": 2,
+      "explain": "عبارة احترام."
+    },
+    {
+      "emoji": "🗓️",
+      "q": "« Hier, Ali est parti. » Hier est un C.C. de…\nhier ظرف…",
+      "choices": [
+        "lieu",
+        "manière",
+        "temps",
+        "cause"
+      ],
+      "answer": 2,
+      "explain": "ظرف زمان."
+    },
+    {
+      "emoji": "📍",
+      "q": "« Ali est parti à la plage. » À la plage est un C.C. de…\nنوعه؟",
+      "choices": [
+        "temps",
+        "but",
+        "manière",
+        "lieu"
+      ],
+      "answer": 3,
+      "explain": "ظرف مكان."
+    },
+    {
+      "emoji": "🐢",
+      "q": "« Elle parle lentement. » Lentement est un C.C. de…\nنوعه؟",
+      "choices": [
+        "cause",
+        "temps",
+        "lieu",
+        "manière"
+      ],
+      "answer": 3,
+      "explain": "ظرف كيفية."
+    },
+    {
+      "emoji": "🚗",
+      "q": "« Je suis en retard parce que ma voiture est en panne. » C'est…\nنوعه؟",
+      "choices": [
+        "un lieu",
+        "un but",
+        "une conséquence",
+        "une cause"
+      ],
+      "answer": 3,
+      "explain": "سبب."
+    },
+    {
+      "emoji": "🍎",
+      "q": "« Je vais au marché pour acheter des fruits. » C'est…\nنوعه؟",
+      "choices": [
+        "un but",
+        "un temps",
+        "une conséquence",
+        "une cause"
+      ],
+      "answer": 0,
+      "explain": "هدف."
+    },
+    {
+      "emoji": "🔮",
+      "q": "Conditionnel présent de « finir » (je) :\nالشرطي الحاضر لـ finir",
+      "choices": [
+        "je finis",
+        "je finirais",
+        "je finissais",
+        "je finirai"
+      ],
+      "answer": 1,
+      "explain": "جذر المستقبل + نهايات الماضي الناقص."
+    },
+    {
+      "emoji": "🚀",
+      "q": "Complète : Si j'étais riche, je ___ un voyage.\nأكمل.",
+      "choices": [
+        "faisais",
+        "ferais",
+        "fais",
+        "ferai"
+      ],
+      "answer": 1,
+      "explain": "بعد si+imparfait نستعمل الشرطي."
+    },
+    {
+      "emoji": "🤝",
+      "q": "Quelle phrase est la plus polie ?\nأي جملة أكثر أدبا؟",
+      "choices": [
+        "Pourriez-vous m'aider ?",
+        "Aide-moi !",
+        "Tu peux m'aider ?",
+        "Aidez-moi vite !"
+      ],
+      "answer": 0,
+      "explain": "الشرطي يعبر عن الأدب."
+    },
+    {
+      "emoji": "📬",
+      "q": "« Ta lettre, je l'ai ___ . » (recevoir)\nأكمل.",
+      "choices": [
+        "reçue",
+        "reçus",
+        "reçu",
+        "reçues"
+      ],
+      "answer": 0,
+      "explain": "COD مؤنث مفرد قبل الفعل."
+    },
+    {
+      "emoji": "🧁",
+      "q": "« Les lettres, je les ai ___ . » (taper)\nأكمل.",
+      "choices": [
+        "tapé",
+        "tapés",
+        "tapée",
+        "tapées"
+      ],
+      "answer": 3,
+      "explain": "COD مؤنث جمع قبل الفعل."
+    },
+    {
+      "emoji": "👨‍🏫",
+      "q": "Avec avoir, le participe passé s'accorde avec…\nمع avoir يتفق اسم المفعول مع…",
+      "choices": [
+        "le C.O.D. placé avant le verbe",
+        "rien jamais",
+        "le verbe",
+        "le sujet toujours"
+      ],
+      "answer": 0,
+      "explain": "مع COD قبل الفعل."
+    },
+    {
+      "emoji": "🛠️",
+      "q": "Quelle formule est de politesse ?\nأيها للأدب؟",
+      "choices": [
+        "Voudriez-vous nous suivre ?",
+        "Allez !",
+        "Suivez-nous !",
+        "Viens !"
+      ],
+      "answer": 0,
+      "explain": "الشرطي."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
