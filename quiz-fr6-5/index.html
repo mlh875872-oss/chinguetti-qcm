@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Hygiène et santé — الفرنسية السنة السادسة ابتدائي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الفرنسية: Hygiène et santé</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "⏰",
+      "q": "À quelle heure maman réveille-t-elle Fatou ?\nفي أي ساعة توقظ الأم فاطو؟",
+      "choices": [
+        "Six heures",
+        "Sept heures",
+        "Huit heures",
+        "Neuf heures"
+      ],
+      "answer": 1,
+      "explain": "قالت الأم: Il est sept heures، أي الساعة السابعة."
+    },
+    {
+      "emoji": "📝",
+      "q": "Quel est le sujet de la rédaction de Fatou ?\nما موضوع تحرير فاطو؟",
+      "choices": [
+        "Une journée en l'an 2023",
+        "Un voyage",
+        "Un match",
+        "Un conte"
+      ],
+      "answer": 0,
+      "explain": "تحكي فاطو يوما من أيامها في سنة 2023."
+    },
+    {
+      "emoji": "🧥",
+      "q": "Que conseille la porte automatique ?\nماذا ينصح الباب الآلي؟",
+      "choices": [
+        "Prendre un manteau",
+        "Prendre un parapluie",
+        "Rester à la maison",
+        "Courir"
+      ],
+      "answer": 0,
+      "explain": "ينصح بأخذ المعطف لحماية النفس من البرد."
+    },
+    {
+      "emoji": "🚌",
+      "q": "Pourquoi fixer la ceinture de sécurité ?\nلماذا نربط حزام الأمان؟",
+      "choices": [
+        "Pour éviter d'être blessé",
+        "Pour dormir",
+        "Pour jouer",
+        "Pour rire"
+      ],
+      "answer": 0,
+      "explain": "لتجنب الإصابة عند الفرملة المفاجئة."
+    },
+    {
+      "emoji": "🎯",
+      "q": "Que dit le mot « pour » dans « pour te protéger » ?\nماذا تدل كلمة pour؟",
+      "choices": [
+        "Le lieu",
+        "Le but",
+        "Le temps",
+        "La cause passée"
+      ],
+      "answer": 1,
+      "explain": "pour تدل على الهدف من الفعل."
+    },
+    {
+      "emoji": "🍽️",
+      "q": "Combien de repas par jour ?\nكم وجبة في اليوم؟",
+      "choices": [
+        "Deux",
+        "Trois",
+        "Quatre",
+        "Six"
+      ],
+      "answer": 2,
+      "explain": "أربع وجبات: الفطور والغداء والعصرونية والعشاء."
+    },
+    {
+      "emoji": "🥛",
+      "q": "Que choisir comme boisson ?\nماذا نختار كمشروب؟",
+      "choices": [
+        "Les boissons sucrées",
+        "L'eau",
+        "Le café",
+        "Rien"
+      ],
+      "answer": 1,
+      "explain": "نختار الماء بدل المشروبات المحلاة."
+    },
+    {
+      "emoji": "💧",
+      "q": "Combien d'eau au moins par jour ?\nكم من الماء على الأقل يوميا؟",
+      "choices": [
+        "Un demi-litre",
+        "Un litre et demi",
+        "Dix litres",
+        "Un verre"
+      ],
+      "answer": 1,
+      "explain": "لترا ونصفا على الأقل في اليوم."
+    },
+    {
+      "emoji": "🍟",
+      "q": "Que faut-il éviter ?\nماذا يجب أن نتجنب؟",
+      "choices": [
+        "Les légumes",
+        "Les plats trop gras ou trop salés",
+        "Les fruits",
+        "L'eau"
+      ],
+      "answer": 1,
+      "explain": "نتجنب الأطعمة الدسمة والمالحة جدا."
+    },
+    {
+      "emoji": "🧼",
+      "q": "Quand se lave-t-on les mains ?\nمتى نغسل اليدين؟",
+      "choices": [
+        "Avant de manger",
+        "Jamais",
+        "Après dormir seulement",
+        "Pendant la classe"
+      ],
+      "answer": 0,
+      "explain": "نغسل اليدين قبل الأكل."
+    },
+    {
+      "emoji": "📘",
+      "q": "Quel est le noyau du groupe nominal « le petit poussin » ?\nما نواة المركب الاسمي؟",
+      "choices": [
+        "le",
+        "petit",
+        "poussin",
+        "court"
+      ],
+      "answer": 2,
+      "explain": "النواة هي الاسم poussin."
+    },
+    {
+      "emoji": "📘",
+      "q": "« Omar » est un nom :\nكلمة Omar اسم:",
+      "choices": [
+        "Commun",
+        "Propre",
+        "Composé",
+        "Verbe"
+      ],
+      "answer": 1,
+      "explain": "اسم علم يبدأ بحرف كبير."
+    },
+    {
+      "emoji": "📘",
+      "q": "« Un arc-en-ciel » est un nom :\nكلمة un arc-en-ciel اسم:",
+      "choices": [
+        "Propre",
+        "Composé",
+        "Pronom",
+        "Adjectif"
+      ],
+      "answer": 1,
+      "explain": "اسم مركب يربط بين كلماته بشرطة."
+    },
+    {
+      "emoji": "🔤",
+      "q": "Quel est un déterminant ?\nأي كلمة محدد؟",
+      "choices": [
+        "mineur",
+        "ce",
+        "courageux",
+        "vite"
+      ],
+      "answer": 1,
+      "explain": "ce اسم إشارة وهو من المحددات."
+    },
+    {
+      "emoji": "🔤",
+      "q": "Dans « cinq mineurs », « cinq » indique :\nكلمة cinq تدل على:",
+      "choices": [
+        "La possession",
+        "Une quantité chiffrée",
+        "Un lieu",
+        "Un temps"
+      ],
+      "answer": 1,
+      "explain": "عدد محدد."
+    },
+    {
+      "emoji": "⏩",
+      "q": "Quelle phrase est au futur ?\nأي جملة في المستقبل؟",
+      "choices": [
+        "Nous partirons demain",
+        "Nous sommes partis",
+        "Nous partions",
+        "Nous partons toujours"
+      ],
+      "answer": 0,
+      "explain": "partirons فعل في المستقبل."
+    },
+    {
+      "emoji": "⏩",
+      "q": "Terminaison du futur pour « nous » :\nنهاية المستقبل مع nous:",
+      "choices": [
+        "-ons",
+        "-ez",
+        "-ont",
+        "-as"
+      ],
+      "answer": 0,
+      "explain": "nous partirons تنتهي بـ ons."
+    },
+    {
+      "emoji": "⏩",
+      "q": "Futur de « chanter » avec « tu » :\nمستقبل chanter مع tu:",
+      "choices": [
+        "tu chantes",
+        "tu chanteras",
+        "tu chantais",
+        "tu as chanté"
+      ],
+      "answer": 1,
+      "explain": "tu chanteras."
+    },
+    {
+      "emoji": "🦷",
+      "q": "Pour éviter une carie, on :\nلتجنب التسوس:",
+      "choices": [
+        "Mange plus de sucre",
+        "Se brosse les dents",
+        "Ne fait rien",
+        "Boit des boissons sucrées"
+      ],
+      "answer": 1,
+      "explain": "نفرش الأسنان بعد كل وجبة."
+    },
+    {
+      "emoji": "🦟",
+      "q": "Pour éviter le paludisme, on dort :\nلتجنب الملاريا ننام:",
+      "choices": [
+        "Dehors",
+        "Sous une moustiquaire",
+        "Sans lumière",
+        "Au soleil"
+      ],
+      "answer": 1,
+      "explain": "ننام تحت ناموسية."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
