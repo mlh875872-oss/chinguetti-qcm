@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: A Holiday in a Village — الإنجليزية السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الإنجليزية: التعبير عن الإعجاب</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "😍",
+      "q": "To express admiration, we say:\nللتعبير عن الإعجاب نقول:",
+      "choices": [
+        "Maybe later.",
+        "What a nice act!",
+        "It's time to go.",
+        "You are mistaken."
+      ],
+      "answer": 1,
+      "explain": "What a ...! للإعجاب."
+    },
+    {
+      "emoji": "🏡",
+      "q": "\"This is a calm village\" becomes:\nجملة This is a calm village تصبح:",
+      "choices": [
+        "Such a calm village!",
+        "A village calm!",
+        "What calm village!",
+        "Calm such village!"
+      ],
+      "answer": 0,
+      "explain": "Such a + صفة + اسم!"
+    },
+    {
+      "emoji": "🚲",
+      "q": "Diallo has never:\nديالو لم يفعل من قبل:",
+      "choices": [
+        "met Haiba",
+        "ridden a bike",
+        "swum in the river",
+        "visited Nouakchott"
+      ],
+      "answer": 1,
+      "explain": "قال: I have never ridden a bike."
+    },
+    {
+      "emoji": "🏊",
+      "q": "Diallo is good at:\nديالو جيد في:",
+      "choices": [
+        "running",
+        "swimming",
+        "football",
+        "riding bikes"
+      ],
+      "answer": 1,
+      "explain": "قال إنه جيد في السباحة."
+    },
+    {
+      "emoji": "👴",
+      "q": "Haiba was sent to spend a holiday with:\nأرسل هيبة ليقضي العطلة مع:",
+      "choices": [
+        "his friends in Nouakchott",
+        "his teacher",
+        "his grandparents",
+        "his uncle"
+      ],
+      "answer": 2,
+      "explain": "مع جديه في القرية."
+    },
+    {
+      "emoji": "🌆",
+      "q": "Haiba came from:\nجاء هيبة من:",
+      "choices": [
+        "Kiffa",
+        "Nouakchott",
+        "the village",
+        "Nouadhibou"
+      ],
+      "answer": 1,
+      "explain": "جاء من نواكشوط."
+    },
+    {
+      "emoji": "✨",
+      "q": "\"What an attractive place!\" expresses:\nجملة What an attractive place! تعبر عن:",
+      "choices": [
+        "fear",
+        "disagreement",
+        "permission",
+        "admiration"
+      ],
+      "answer": 3,
+      "explain": "الإعجاب بالمكان."
+    },
+    {
+      "emoji": "📝",
+      "q": "\"Fantastic\" means:\nمعنى كلمة Fantastic:",
+      "choices": [
+        "سيئ",
+        "عادي",
+        "رائع",
+        "غريب"
+      ],
+      "answer": 2,
+      "explain": "Fantastic = رائع."
+    },
+    {
+      "emoji": "🚫",
+      "q": "\"Never\" means:\nمعنى كلمة Never:",
+      "choices": [
+        "قريبا",
+        "أبدا",
+        "أحيانا",
+        "دائما"
+      ],
+      "answer": 1,
+      "explain": "Never = أبدا."
+    },
+    {
+      "emoji": "🔢",
+      "q": "\"It is the easiest test we have ever done\" becomes:\nتصبح:",
+      "choices": [
+        "What an easy test!",
+        "What easiest test!",
+        "How easy test what!",
+        "Such easiest test!"
+      ],
+      "answer": 0,
+      "explain": "What an easy test!"
+    },
+    {
+      "emoji": "✈️",
+      "q": "\"The plane is a quick means of transportation\" becomes:\nتصبح:",
+      "choices": [
+        "What a quick means of transportation!",
+        "How a quick plane!",
+        "What quick plane it!",
+        "Such plane quick!"
+      ],
+      "answer": 0,
+      "explain": "What a quick means of transportation!"
+    },
+    {
+      "emoji": "🌍",
+      "q": "\"English is a widely spoken language\" becomes:\nتصبح:",
+      "choices": [
+        "What language widely!",
+        "What a widely spoken language!",
+        "How widely English!",
+        "Such widely language!"
+      ],
+      "answer": 1,
+      "explain": "What a widely spoken language!"
+    },
+    {
+      "emoji": "⚽",
+      "q": "\"Messi is a famous player\" becomes:\nتصبح:",
+      "choices": [
+        "How famous what!",
+        "What player famous!",
+        "Such a famous what!",
+        "What a famous player!"
+      ],
+      "answer": 3,
+      "explain": "What a famous player!"
+    },
+    {
+      "emoji": "👶",
+      "q": "Which sentence is correct?\nأي جملة صحيحة؟",
+      "choices": [
+        "A lovely what baby!",
+        "What a lovely baby!",
+        "Lovely what a baby!",
+        "What lovely a baby!"
+      ],
+      "answer": 1,
+      "explain": "What a + صفة + اسم!"
+    },
+    {
+      "emoji": "🏙️",
+      "q": "\"I like this city!\" expresses:\nجملة I like this city! تعبر عن:",
+      "choices": [
+        "admiration",
+        "advice",
+        "refusal",
+        "doubt"
+      ],
+      "answer": 0,
+      "explain": "يمكن التعبير عن الإعجاب بـ I like ...!"
+    },
+    {
+      "emoji": "🤝",
+      "q": "\"You're such a reliable friend!\" expresses:\nجملة You're such a reliable friend! تعبر عن:",
+      "choices": [
+        "admiration for a friend",
+        "a question",
+        "anger at a friend",
+        "a disagreement"
+      ],
+      "answer": 0,
+      "explain": "الإعجاب بصديق يعتمد عليه."
+    },
+    {
+      "emoji": "🚴",
+      "q": "\"To know how to do\" means:\nمعنى To know how to do:",
+      "choices": [
+        "ينسى كيف يفعل",
+        "يعرف كيف يفعل",
+        "يريد أن يتعلم",
+        "لا يستطيع أن يفعل"
+      ],
+      "answer": 1,
+      "explain": "يعرف كيف يفعل = to be able to do."
+    },
+    {
+      "emoji": "📱",
+      "q": "\"I've never used such a mysterious mobile phone.\" shows:\nهذه الجملة تعبر عن:",
+      "choices": [
+        "admiration and surprise",
+        "refusal",
+        "an obligation",
+        "a past habit"
+      ],
+      "answer": 0,
+      "explain": "such a ... للإعجاب والدهشة."
+    },
+    {
+      "emoji": "💬",
+      "q": "Diallo asks Haiba to teach him:\nديالو يطلب من هيبة أن يعلمه:",
+      "choices": [
+        "to fish",
+        "to swim",
+        "to ride a bike",
+        "to run"
+      ],
+      "answer": 2,
+      "explain": "طلب تعلم ركوب الدراجة."
+    },
+    {
+      "emoji": "🕰️",
+      "q": "At the end, Haiba says:\nفي النهاية يقول هيبة:",
+      "choices": [
+        "Maybe later. It's time to go home.",
+        "What a nice river!",
+        "Teach me to swim!",
+        "Let's swim now!"
+      ],
+      "answer": 0,
+      "explain": "ربما لاحقا، حان وقت العودة للبيت."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
