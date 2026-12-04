@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: المختزِل والمؤكسِد والثنائية والمعادلة النصفية — الكيمياء السنة السابعة (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الكيمياء: المؤكسد والمختزل</p>
+</div>
+<script>
+window.QUI{
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "🎁",
+      "q": "Qu'est-ce qu'un réducteur ?\nما المختزِل؟",
+      "choices": [
+        "Celui qui est neutre",
+        "Celui qui est bleu",
+        "Celui qui prend des électrons",
+        "Celui qui donne des électrons"
+      ],
+      "answer": 3,
+      "explain": "المختزِل يعطي إلكترونات."
+    },
+    {
+      "emoji": "🙌",
+      "q": "Qu'est-ce qu'un oxydant ?\nما المؤكسِد؟",
+      "choices": [
+        "Celui qui donne des électrons",
+        "Celui qui fond",
+        "Celui qui prend des électrons",
+        "Celui qui brille"
+      ],
+      "answer": 2,
+      "explain": "المؤكسِد يأخذ إلكترونات."
+    },
+    {
+      "emoji": "🔩",
+      "q": "Dans Fe + Cu²⁺, le fer est :\nفي Fe مع Cu²⁺، الحديد هو:",
+      "choices": [
+        "Le catalyseur",
+        "L'oxydant",
+        "Le réducteur",
+        "Le solvant"
+      ],
+      "answer": 2,
+      "explain": "الحديد يعطي: مختزِل."
+    },
+    {
+      "emoji": "🟫",
+      "q": "Dans Fe + Cu²⁺, l'ion Cu²⁺ est :\nفي Fe مع Cu²⁺، أيون Cu²⁺ هو:",
+      "choices": [
+        "L'oxydant",
+        "Le réducteur",
+        "Le solide",
+        "Le gaz"
+      ],
+      "answer": 0,
+      "explain": "Cu²⁺ يأخذ: مؤكسِد."
+    },
+    {
+      "emoji": "➕",
+      "q": "Un oxydant est-il oxydé ou réduit ?\nهل المؤكسِد يتأكسد أم يُختزَل؟",
+      "choices": [
+        "Il reste neutre",
+        "Il est oxydé",
+        "Il est réduit",
+        "Il disparaît"
+      ],
+      "answer": 2,
+      "explain": "المؤكسِد يُختزَل."
+    },
+    {
+      "emoji": "➖",
+      "q": "Un réducteur est :\nالمختزِل:",
+      "choices": [
+        "Réduit",
+        "Oxydé",
+        "Un gaz",
+        "Neutre"
+      ],
+      "answer": 1,
+      "explain": "المختزِل يتأكسد."
+    },
+    {
+      "emoji": "💡",
+      "q": "Le mot « réducteur » décrit :\nكلمة «مختزِل» تصف:",
+      "choices": [
+        "Sa couleur",
+        "Sa masse",
+        "Sa taille",
+        "Son effet sur l'autre particule"
+      ],
+      "answer": 3,
+      "explain": "الكلمة تصف تأثيره على الجسيم الآخر."
+    },
+    {
+      "emoji": "👯",
+      "q": "Dans le couple Cu²⁺ / Cu, quel est l'oxydant ?\nفي الثنائية Cu²⁺ / Cu ما المؤكسِد؟",
+      "choices": [
+        "Les deux",
+        "Cu",
+        "Cu²⁺",
+        "Aucun"
+      ],
+      "answer": 2,
+      "explain": "المؤكسِد هو الصيغة المؤكسَدة Cu²⁺."
+    },
+    {
+      "emoji": "👯",
+      "q": "Dans le couple Fe²⁺ / Fe, quel est le réducteur ?\nفي الثنائية Fe²⁺ / Fe ما المختزِل؟",
+      "choices": [
+        "Fe",
+        "Les deux",
+        "Aucun",
+        "Fe²⁺"
+      ],
+      "answer": 0,
+      "explain": "المختزِل هو Fe."
+    },
+    {
+      "emoji": "1️⃣",
+      "q": "Dans un couple, qu'écrit-on en premier ?\nماذا نكتب أولًا في الثنائية؟",
+      "choices": [
+        "Le réducteur",
+        "Le solvant",
+        "L'oxydant",
+        "Le nombre d'é"
+      ],
+      "answer": 2,
+      "explain": "نكتب المؤكسِد أولًا."
+    },
+    {
+      "emoji": "📝",
+      "q": "Quelle est la forme générale d'une demi-équation ?\nما الصيغة العامة للمعادلة النصفية؟",
+      "choices": [
+        "é → é",
+        "Oxydant + é → réducteur",
+        "Oxydant → oxydant",
+        "Réducteur + é → oxydant"
+      ],
+      "answer": 1,
+      "explain": "مؤكسِد + إلكترونات → مختزِل."
+    },
+    {
+      "emoji": "🟫",
+      "q": "Demi-équation du couple Cu²⁺ / Cu :\nالمعادلة النصفية للثنائية Cu²⁺ / Cu:",
+      "choices": [
+        "Cu²⁺ + 2 e⁻ → Cu",
+        "Cu²⁺ → Cu + 2 e⁻",
+        "Cu²⁺ + e⁻ → Cu",
+        "Cu + 2 e⁻ → Cu²⁺"
+      ],
+      "answer": 0,
+      "explain": "Cu²⁺ يأخذ إلكترونين."
+    },
+    {
+      "emoji": "🔩",
+      "q": "Demi-équation du couple Fe²⁺ / Fe :\nالمعادلة النصفية للثنائية Fe²⁺ / Fe:",
+      "choices": [
+        "Fe + 2 e⁻ → Fe²⁺",
+        "Fe²⁺ + e⁻ → Fe",
+        "Fe²⁺ → Fe + e⁻",
+        "Fe²⁺ + 2 e⁻ → Fe"
+      ],
+      "answer": 3,
+      "explain": "Fe²⁺ يأخذ إلكترونين."
+    },
+    {
+      "emoji": "⚪",
+      "q": "Demi-équation du couple Ag⁺ / Ag :\nالمعادلة النصفية للثنائية Ag⁺ / Ag:",
+      "choices": [
+        "Ag⁺ → Ag + e⁻",
+        "Ag⁺ + 2 e⁻ → Ag",
+        "Ag + e⁻ → Ag⁺",
+        "Ag⁺ + e⁻ → Ag"
+      ],
+      "answer": 3,
+      "explain": "Ag⁺ يأخذ إلكترونًا واحدًا."
+    },
+    {
+      "emoji": "⬅️",
+      "q": "Lue de droite à gauche, une demi-équation décrit :\nتقرأ من اليمين إلى اليسار، تصف:",
+      "choices": [
+        "Une réduction",
+        "Une dissolution",
+        "Une oxydation",
+        "Une pesée"
+      ],
+      "answer": 2,
+      "explain": "من اليمين إلى اليسار أكسدة."
+    },
+    {
+      "emoji": "➡️",
+      "q": "Lue de gauche à droite, une demi-équation décrit :\nتقرأ من اليسار إلى اليمين، تصف:",
+      "choices": [
+        "Une réduction",
+        "Une fusion",
+        "Une évaporation",
+        "Une oxydation"
+      ],
+      "answer": 0,
+      "explain": "من اليسار إلى اليمين اختزال."
+    },
+    {
+      "emoji": "1️⃣",
+      "q": "Combien d'é l'ion Ag⁺ prend-il ?\nكم إلكترونًا يأخذ أيون Ag⁺؟",
+      "choices": [
+        "3",
+        "1",
+        "2",
+        "0"
+      ],
+      "answer": 1,
+      "explain": "شحنته +1 فيأخذ إلكترونًا واحدًا."
+    },
+    {
+      "emoji": "🟣",
+      "q": "Quelle est la couleur de l'ion permanganate ?\nما لون أيون البرمنغنات؟",
+      "choices": [
+        "Vert",
+        "Jaune",
+        "Violet",
+        "Incolore"
+      ],
+      "answer": 2,
+      "explain": "لونه بنفسجي."
+    },
+    {
+      "emoji": "🌈",
+      "q": "Pourquoi la solution de permanganate devient-elle incolore ?\nلماذا يصبح محلول البرمنغنات عديم اللون؟",
+      "choices": [
+        "On ajoute de l'eau seulement",
+        "Le permanganate prend des é et se transforme en Mn²⁺ incolore",
+        "Il perd des é",
+        "Il devient du fer"
+      ],
+      "answer": 1,
+      "explain": "أخذ إلكترونات فتحول إلى Mn²⁺ عديم اللون."
+    },
+    {
+      "emoji": "🔄",
+      "q": "Les électrons donnés par le réducteur sont :\nالإلكترونات التي يعطيها المختزِل:",
+      "choices": [
+        "Perdus dans l'air",
+        "Gardés par le réducteur",
+        "Pris par l'oxydant",
+        "Détruits"
+      ],
+      "answer": 2,
+      "explain": "ما يعطيه المختزِل يأخذه المؤكسِد."
+    }
+  ]
+}  }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
