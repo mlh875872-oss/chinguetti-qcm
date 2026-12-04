@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: كلورور الأسيل — الكيمياء السنة السابعة (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الكيمياء: مشتقات الأحماض (كلورور الأسيل)</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "🧪",
+      "q": "Quel groupe de l'acide carboxylique est remplacé par Cl ?\nأي مجموعة في الحمض تُستبدل بذرة كلور؟",
+      "choices": [
+        "Le groupe –CH3",
+        "L'atome de carbone",
+        "Le groupe –OH",
+        "Le groupe C=O"
+      ],
+      "answer": 2,
+      "explain": "تُستبدل مجموعة OH بذرة Cl."
+    },
+    {
+      "emoji": "🔬",
+      "q": "Quelle est la formule du groupe d'un chlorure d'acyle ?\nما مجموعة كلورور الأسيل؟",
+      "choices": [
+        "–OCl",
+        "–COCl",
+        "–CHO",
+        "–COOH"
+      ],
+      "answer": 1,
+      "explain": "المجموعة هي COCl."
+    },
+    {
+      "emoji": "📖",
+      "q": "Un chlorure d'acyle est :\nكلورور الأسيل هو:",
+      "choices": [
+        "Un acide dont –OH est remplacé par Cl",
+        "Un sel de sodium",
+        "Un alcène chloré",
+        "Un alcool avec du chlore"
+      ],
+      "answer": 0,
+      "explain": "حمض بُدّلت فيه OH بـ Cl."
+    },
+    {
+      "emoji": "🧴",
+      "q": "Quel réactif transforme l'acide en chlorure d'acyle ?\nأي كاشف يحوّل الحمض إلى كلورور الأسيل؟",
+      "choices": [
+        "Le sodium",
+        "L'eau",
+        "Le chlorure de thionyle SOCl2",
+        "Le dichromate"
+      ],
+      "answer": 2,
+      "explain": "كلورور التيونيل SOCl2."
+    },
+    {
+      "emoji": "⚗️",
+      "q": "Quel autre réactif donne aussi un chlorure d'acyle ?\nأي كاشف آخر يعطي كلورور الأسيل؟",
+      "choices": [
+        "Le permanganate",
+        "La DNPH",
+        "Le pentachlorure de phosphore PCl5",
+        "L'acide sulfurique"
+      ],
+      "answer": 2,
+      "explain": "PCl5 أيضًا."
+    },
+    {
+      "emoji": "💨",
+      "q": "Avec SOCl2, quels gaz se dégagent ?\nمع SOCl2 أي غازات تنطلق؟",
+      "choices": [
+        "SO2 et HCl",
+        "CO2 et H2O",
+        "N2 et NH3",
+        "H2 et O2"
+      ],
+      "answer": 0,
+      "explain": "تنطلق SO2 وHCl."
+    },
+    {
+      "emoji": "🧪",
+      "q": "Avec PCl5, quel produit sort avec HCl ?\nمع PCl5 ما الناتج الآخر مع HCl؟",
+      "choices": [
+        "SO2",
+        "H2O",
+        "CO2",
+        "POCl3"
+      ],
+      "answer": 3,
+      "explain": "يتكوّن POCl3."
+    },
+    {
+      "emoji": "🧱",
+      "q": "Qu'arrive-t-il au reste de la molécule pendant la réaction ?\nماذا يحدث لباقي الجزيء؟",
+      "choices": [
+        "Il est brûlé",
+        "Il ne change pas",
+        "Il devient un gaz",
+        "Il perd tous ses H"
+      ],
+      "answer": 1,
+      "explain": "الباقي لا يتغيّر."
+    },
+    {
+      "emoji": "✏️",
+      "q": "Comment nomme-t-on CH3-COCl ?\nما اسم CH3-COCl؟",
+      "choices": [
+        "Éthanal",
+        "Acide éthanoïque",
+        "Chlorure d'éthanoyle",
+        "Chlorure d'éthyle"
+      ],
+      "answer": 2,
+      "explain": "كلورور الإيثانويل."
+    },
+    {
+      "emoji": "✏️",
+      "q": "Quel est l'acide dont dérive le chlorure de propanoyle ?\nمن أي حمض يشتق كلورور البروبانويل؟",
+      "choices": [
+        "L'acide éthanoïque",
+        "L'acide méthanoïque",
+        "L'acide butanoïque",
+        "L'acide propanoïque"
+      ],
+      "answer": 3,
+      "explain": "من حمض البروبانويك."
+    },
+    {
+      "emoji": "🔤",
+      "q": "Dans le nom, la terminaison « oïque » devient :\nفي الاسم النهاية oïque تصبح:",
+      "choices": [
+        "« ol »",
+        "« one »",
+        "« oyle »",
+        "« al »"
+      ],
+      "answer": 2,
+      "explain": "تصبح oyle."
+    },
+    {
+      "emoji": "🔤",
+      "q": "Dans le nom, le mot « acide » devient :\nكلمة acide تصبح:",
+      "choices": [
+        "« alcool »",
+        "« anhydride »",
+        "« chlorure »",
+        "« ester »"
+      ],
+      "answer": 2,
+      "explain": "تصبح chlorure."
+    },
+    {
+      "emoji": "🧪",
+      "q": "CH3-CH2-CH2-COCl s'appelle :\nCH3-CH2-CH2-COCl اسمه:",
+      "choices": [
+        "Chlorure de butanoyle",
+        "Chlorure de propanoyle",
+        "Chlorure de pentanoyle",
+        "Chlorure d'éthanoyle"
+      ],
+      "answer": 0,
+      "explain": "أربع ذرات كربون: butanoyle."
+    },
+    {
+      "emoji": "👃",
+      "q": "Quelle est l'odeur d'un chlorure d'acyle ?\nما رائحة كلورور الأسيل؟",
+      "choices": [
+        "Irritante, piquante",
+        "Odeur de rose",
+        "Sans odeur",
+        "Fruitée"
+      ],
+      "answer": 0,
+      "explain": "رائحة حادة."
+    },
+    {
+      "emoji": "😢",
+      "q": "Un chlorure d'acyle peut servir comme :\nيمكن استعمال كلورور الأسيل ك:",
+      "choices": [
+        "Médicament sans danger",
+        "Gaz lacrymogène",
+        "Boisson",
+        "Engrais"
+      ],
+      "answer": 1,
+      "explain": "غاز مسيل للدموع."
+    },
+    {
+      "emoji": "💧",
+      "q": "Un chlorure d'acyle est sensible :\nكلورور الأسيل حسّاس:",
+      "choices": [
+        "Au sucre",
+        "À la lumière de la lune",
+        "À l'eau",
+        "Au froid seulement"
+      ],
+      "answer": 2,
+      "explain": "يتفاعل مع الماء."
+    },
+    {
+      "emoji": "🔁",
+      "q": "Chlorure d'acyle + eau donne :\nكلورور الأسيل زائد ماء يعطي:",
+      "choices": [
+        "Alcool + CO2",
+        "Aldéhyde + HCl",
+        "Ester + eau",
+        "Acide carboxylique + HCl"
+      ],
+      "answer": 3,
+      "explain": "نرجع إلى الحمض ونحصل على HCl."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Dans R-COCl, R est :\nفي R-COCl الرمز R هو:",
+      "choices": [
+        "Un électron",
+        "Un groupe alkyle ou H",
+        "Un métal",
+        "Un atome de chlore"
+      ],
+      "answer": 1,
+      "explain": "مجموعة ألكيل أو H."
+    },
+    {
+      "emoji": "🔬",
+      "q": "Lors de la réaction avec SOCl2, que devient –OH ?\nفي التفاعل مع SOCl2 ماذا تصبح OH؟",
+      "choices": [
+        "–CH3",
+        "–H",
+        "–Cl",
+        "–OCH3"
+      ],
+      "answer": 2,
+      "explain": "تصبح Cl."
+    },
+    {
+      "emoji": "✅",
+      "q": "Quelle est l'équation correcte ?\nأي معادلة صحيحة؟",
+      "choices": [
+        "R-COOH + SOCl2 → R-CHO + H2O",
+        "R-COOH → R-COCl",
+        "R-COOH + SOCl2 → R-COCl + SO2 + HCl",
+        "R-COCl + SO2 → R-COOH + SOCl2"
+      ],
+      "answer": 2,
+      "explain": "هذه المعادلة الصحيحة."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
