@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Sport Activities — الإنجليزية السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الإنجليزية: ظروف التكرار</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "⏰",
+      "q": "Which word is an adverb of frequency?\nأي كلمة هي ظرف تكرار؟",
+      "choices": [
+        "always",
+        "quickly",
+        "yesterday",
+        "here"
+      ],
+      "answer": 0,
+      "explain": "Always = دائما، ظرف تكرار."
+    },
+    {
+      "emoji": "🔁",
+      "q": "\"Usually\" means:\nمعنى كلمة Usually:",
+      "choices": [
+        "أحيانا",
+        "نادرا",
+        "عادة",
+        "أبدا"
+      ],
+      "answer": 2,
+      "explain": "Usually = عادة."
+    },
+    {
+      "emoji": "🚫",
+      "q": "\"Never\" means:\nمعنى كلمة Never:",
+      "choices": [
+        "أحيانا",
+        "دائما",
+        "غالبا",
+        "أبدا"
+      ],
+      "answer": 3,
+      "explain": "Never = أبدا."
+    },
+    {
+      "emoji": "🌗",
+      "q": "\"Rarely\" means:\nمعنى كلمة Rarely:",
+      "choices": [
+        "عادة",
+        "كثيرا",
+        "نادرا",
+        "دائما"
+      ],
+      "answer": 2,
+      "explain": "Rarely = نادرا."
+    },
+    {
+      "emoji": "❓",
+      "q": "To ask about frequency, we say:\nللسؤال عن التكرار نقول:",
+      "choices": [
+        "How often do you...?",
+        "How old are you?",
+        "Where do you live?",
+        "What time is it?"
+      ],
+      "answer": 0,
+      "explain": "How often = كم مرة."
+    },
+    {
+      "emoji": "📍",
+      "q": "The adverb of frequency comes ____ ordinary verbs:\nظرف التكرار يأتي ____ الأفعال العادية:",
+      "choices": [
+        "before",
+        "without",
+        "after",
+        "between"
+      ],
+      "answer": 0,
+      "explain": "قبل الفعل العادي: They always play."
+    },
+    {
+      "emoji": "🕌",
+      "q": "\"Muslims always pray on time.\" The adverb comes:\nأين يأتي ظرف التكرار في هذه الجملة؟",
+      "choices": [
+        "at the start",
+        "before the verb pray",
+        "at the end",
+        "after the verb pray"
+      ],
+      "answer": 1,
+      "explain": "قبل الفعل العادي pray."
+    },
+    {
+      "emoji": "✅",
+      "q": "With the verb \"to be\", the adverb comes:\nمع فعل الكينونة، ظرف التكرار يأتي:",
+      "choices": [
+        "at the end always",
+        "before it: They always are ready",
+        "after it: They are always ready",
+        "nowhere"
+      ],
+      "answer": 2,
+      "explain": "بعد فعل الكينونة: are always."
+    },
+    {
+      "emoji": "🇨🇳",
+      "q": "\"I have never been to China.\" The adverb comes:\nأين يأتي never هنا؟",
+      "choices": [
+        "before the auxiliary",
+        "at the end",
+        "before the subject",
+        "between auxiliary and main verb"
+      ],
+      "answer": 3,
+      "explain": "بين have و been."
+    },
+    {
+      "emoji": "🏋️",
+      "q": "\"Fitness\" means:\nمعنى كلمة Fitness:",
+      "choices": [
+        "مرض",
+        "طعام",
+        "نوم",
+        "لياقة"
+      ],
+      "answer": 3,
+      "explain": "Fitness = لياقة."
+    },
+    {
+      "emoji": "💪",
+      "q": "\"Vigorous\" exercise is:\nالتمارين Vigorous تكون:",
+      "choices": [
+        "خفيفة جدا",
+        "نوما",
+        "عنيفة وقوية",
+        "بدون حركة"
+      ],
+      "answer": 2,
+      "explain": "Vigorous = قوي وشديد."
+    },
+    {
+      "emoji": "🐢",
+      "q": "\"Light activity\" means:\nمعنى Light activity:",
+      "choices": [
+        "نشاط جماعي",
+        "نشاط خفيف",
+        "نشاط عنيف",
+        "نشاط خطير"
+      ],
+      "answer": 1,
+      "explain": "Light = خفيف."
+    },
+    {
+      "emoji": "👴",
+      "q": "\"Elder\" means:\nمعنى كلمة Elder:",
+      "choices": [
+        "طبيب",
+        "طفل",
+        "مدرب",
+        "مسن"
+      ],
+      "answer": 3,
+      "explain": "Elder = مسن."
+    },
+    {
+      "emoji": "⚽",
+      "q": "According to the text, young people tend to do:\nحسب النص، الشباب يميلون إلى:",
+      "choices": [
+        "sitting all day",
+        "light activities",
+        "no sport",
+        "vigorous intensity exercise"
+      ],
+      "answer": 3,
+      "explain": "التمارين القوية الشديدة."
+    },
+    {
+      "emoji": "🚶",
+      "q": "Most older people frequently do:\nمعظم كبار السن يمارسون غالبا:",
+      "choices": [
+        "fast swimming",
+        "light activities like walking",
+        "tennis",
+        "boxing"
+      ],
+      "answer": 1,
+      "explain": "أنشطة خفيفة كالمشي."
+    },
+    {
+      "emoji": "❤️",
+      "q": "People who remain active have a lower risk of:\nالنشطاء أقل عرضة لـ:",
+      "choices": [
+        "making friends",
+        "travelling",
+        "heart disease and diabetes",
+        "learning English"
+      ],
+      "answer": 2,
+      "explain": "أمراض القلب والسكري."
+    },
+    {
+      "emoji": "🧹",
+      "q": "\"All the workers there are Muslims. They ____ go to the mosque.\"\nأكمل:",
+      "choices": [
+        "usually",
+        "never",
+        "rarely",
+        "seldom"
+      ],
+      "answer": 0,
+      "explain": "عادة = usually."
+    },
+    {
+      "emoji": "📚",
+      "q": "\"A good student doesn't like to postpone his tasks. He ____ forgets to do them.\"\nأكمل:",
+      "choices": [
+        "usually",
+        "often",
+        "never",
+        "always"
+      ],
+      "answer": 2,
+      "explain": "لا ينساها أبدا = never."
+    },
+    {
+      "emoji": "🧂",
+      "q": "\"Dad ____ eats salty food, especially at night.\"\nأكمل:",
+      "choices": [
+        "often",
+        "rarely",
+        "always",
+        "usually"
+      ],
+      "answer": 1,
+      "explain": "نادرا ما يأكل المالح = rarely."
+    },
+    {
+      "emoji": "🛍️",
+      "q": "\"Grandma ____ goes to the market on foot.\"\nأكمل:",
+      "choices": [
+        "seldom",
+        "often",
+        "always",
+        "usually"
+      ],
+      "answer": 0,
+      "explain": "قلما = seldom."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
