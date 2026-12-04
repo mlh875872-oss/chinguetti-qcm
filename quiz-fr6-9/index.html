@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Les métiers de mes rêves — الفرنسية السنة السادسة ابتدائي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الفرنسية: Les métiers de mes rêves</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "👨‍🎨",
+      "q": "Que voulait faire Sidi quand il était enfant ?\nماذا أراد سيدي في طفولته؟",
+      "choices": [
+        "Professeur de mathématiques",
+        "Pilote",
+        "Chanteur",
+        "Boulanger"
+      ],
+      "answer": 0,
+      "explain": "أراد أن يكون أستاذ رياضيات ثم طبيبا."
+    },
+    {
+      "emoji": "🍕",
+      "q": "Que rêvait d'être son ami Ali ?\nماذا حلم أن يكون صديقه علي؟",
+      "choices": [
+        "Policier",
+        "Artiste",
+        "Cuisinier",
+        "Dentiste"
+      ],
+      "answer": 2,
+      "explain": "حلم علي أن يكون طباخا."
+    },
+    {
+      "emoji": "⚖️",
+      "q": "Pourquoi Sidi voulait-il être policier et avocat ?\nلماذا؟",
+      "choices": [
+        "Pour cuisiner",
+        "Pour voyager",
+        "Pour gagner de l'argent",
+        "Pour combattre pour la justice"
+      ],
+      "answer": 3,
+      "explain": "أراد أن يناضل من أجل العدالة."
+    },
+    {
+      "emoji": "🚒",
+      "q": "Que fait Sidi à l'adolescence ?\nماذا فعل في المراهقة؟",
+      "choices": [
+        "Avocat",
+        "Professeur",
+        "Dentiste",
+        "Sapeur-pompier volontaire"
+      ],
+      "answer": 3,
+      "explain": "صار رجل إطفاء متطوعا."
+    },
+    {
+      "emoji": "🎨",
+      "q": "Quel est le métier de Sidi aujourd'hui ?\nما مهنة سيدي اليوم؟",
+      "choices": [
+        "Cuisinier",
+        "Docteur",
+        "Artiste",
+        "Policier"
+      ],
+      "answer": 2,
+      "explain": "أصبح فنانا يرسم لوحات."
+    },
+    {
+      "emoji": "🦷",
+      "q": "Que fait Ali aujourd'hui ?\nماذا يعمل علي اليوم؟",
+      "choices": [
+        "Cuisinier",
+        "Pompier",
+        "Dentiste",
+        "Peintre"
+      ],
+      "answer": 2,
+      "explain": "صار طبيب أسنان."
+    },
+    {
+      "emoji": "📰",
+      "q": "Qui écrit l'article sur la fête de Tabaski ?\nمن كتب المقال؟",
+      "choices": [
+        "Azouz",
+        "Sidi",
+        "Minetou, journaliste",
+        "Madame Toutou"
+      ],
+      "answer": 2,
+      "explain": "منيتو صحفية في مجلة عالم الشباب."
+    },
+    {
+      "emoji": "🐑",
+      "q": "Qu'a constaté Minetou au marché au bétail ?\nماذا لاحظت منيتو؟",
+      "choices": [
+        "Les moutons étaient malades",
+        "Les moutons étaient chers",
+        "Il n'y avait personne",
+        "Les moutons étaient gratuits"
+      ],
+      "answer": 1,
+      "explain": "الأكباش كانت غالية."
+    },
+    {
+      "emoji": "👗",
+      "q": "Quelle bonne surprise a-t-elle eue à la boutique ?\nما المفاجأة السارة؟",
+      "choices": [
+        "Des vêtements gratuits",
+        "Des prix raisonnables",
+        "Une boutique fermée",
+        "Des moutons"
+      ],
+      "answer": 1,
+      "explain": "أعجبتها الأسعار المعقولة."
+    },
+    {
+      "emoji": "💨",
+      "q": "Qu'est-ce qu'un adverbe ?\nما الظرف؟",
+      "choices": [
+        "Un verbe",
+        "Un article",
+        "Un mot invariable",
+        "Un nom"
+      ],
+      "answer": 2,
+      "explain": "الظرف كلمة لا تتغير."
+    },
+    {
+      "emoji": "🐢",
+      "q": "Quel mot est un adverbe de manière ?\nأي كلمة ظرف كيفية؟",
+      "choices": [
+        "ici",
+        "demain",
+        "lentement",
+        "beaucoup"
+      ],
+      "answer": 2,
+      "explain": "lentement تدل على الكيفية."
+    },
+    {
+      "emoji": "📍",
+      "q": "Quel mot indique le lieu ?\nأي كلمة تدل على المكان؟",
+      "choices": [
+        "partout",
+        "peu",
+        "doucement",
+        "souvent"
+      ],
+      "answer": 0,
+      "explain": "partout = في كل مكان."
+    },
+    {
+      "emoji": "↔️",
+      "q": "Quel préfixe exprime le contraire ?\nأي سابقة تعبر عن العكس؟",
+      "choices": [
+        "re- (refaire)",
+        "ex- (exporter)",
+        "dé- (défaire)",
+        "pré- (prénom)"
+      ],
+      "answer": 2,
+      "explain": "dé تعبر عن العكس، re تعني من جديد."
+    },
+    {
+      "emoji": "🔁",
+      "q": "Que veut dire le préfixe « re » ?\nماذا تعني re؟",
+      "choices": [
+        "Avant",
+        "Hors de",
+        "Le contraire",
+        "À nouveau"
+      ],
+      "answer": 3,
+      "explain": "refaire = فعل من جديد."
+    },
+    {
+      "emoji": "👨‍🍳",
+      "q": "Quel suffixe forme un nom de métier ?\nأي لاحقة تكون اسم مهنة؟",
+      "choices": [
+        "-able (mangeable)",
+        "-eur (chanteur)",
+        "-ement (lentement)",
+        "-té (beauté)"
+      ],
+      "answer": 1,
+      "explain": "chanter → chanteur."
+    },
+    {
+      "emoji": "🏃",
+      "q": "Complète : Je ___ parti hier.\nأكمل.",
+      "choices": [
+        "a",
+        "ai",
+        "as",
+        "suis"
+      ],
+      "answer": 3,
+      "explain": "parti فعل حركة فيأخذ être."
+    },
+    {
+      "emoji": "🎤",
+      "q": "Complète : J'___ chanté.\nأكمل.",
+      "choices": [
+        "suis",
+        "est",
+        "es",
+        "ai"
+      ],
+      "answer": 3,
+      "explain": "chanter يأخذ avoir."
+    },
+    {
+      "emoji": "👧",
+      "q": "Complète : Fatiguées, les filles ___.\nالمطابقة؟",
+      "choices": [
+        "fatigué",
+        "fatigués",
+        "fatiguée",
+        "fatiguées s'endormirent"
+      ],
+      "answer": 3,
+      "explain": "البنات جمع مؤنث فنقول fatiguées."
+    },
+    {
+      "emoji": "🚌",
+      "q": "Que fait Azouz quand le bus part avec sa mère ?\nماذا يفعل أزوز؟",
+      "choices": [
+        "Il rit",
+        "Il pleure et court sur le trottoir",
+        "Il monte dans un taxi",
+        "Il rentre chez lui"
+      ],
+      "answer": 1,
+      "explain": "بكى وجرى على الرصيف."
+    },
+    {
+      "emoji": "🥰",
+      "q": "Que fait sa mère quand le bus s'arrête ?\nماذا فعلت أمه؟",
+      "choices": [
+        "Elle va au marché",
+        "Elle appelle le chauffeur",
+        "Elle s'endort",
+        "Elle revient en courant"
+      ],
+      "answer": 3,
+      "explain": "عادت راكضة وضمته."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
