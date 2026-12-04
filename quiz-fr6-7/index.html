@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Santé et maladies (suite) — الفرنسية السنة السادسة ابتدائي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الفرنسية: Santé et maladies (suite)</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "👦",
+      "q": "Quel âge a Maouloud quand il devient orphelin ?\nكم عمر مولود عندما أصبح يتيما؟",
+      "choices": [
+        "Deux ans",
+        "Huit ans",
+        "Cinq ans",
+        "Dix ans"
+      ],
+      "answer": 2,
+      "explain": "أصبح يتيما في الخامسة من عمره."
+    },
+    {
+      "emoji": "👩",
+      "q": "Qui adopte Maouloud ?\nمن تبنى مولودا؟",
+      "choices": [
+        "Son maître",
+        "La directrice",
+        "Son voisin",
+        "La cousine de sa mère"
+      ],
+      "answer": 3,
+      "explain": "أقنعت الأم ابنة عمها بتبنيه."
+    },
+    {
+      "emoji": "🏫",
+      "q": "Pourquoi des parents menacent-ils de retirer leurs enfants ?\nلماذا يهدد الآباء بسحب أبنائهم؟",
+      "choices": [
+        "Parce que l'école est loin",
+        "Parce que Maouloud est malade",
+        "Parce que le maître est absent",
+        "Parce que c'est les vacances"
+      ],
+      "answer": 1,
+      "explain": "بحجة أن مولودا مريض."
+    },
+    {
+      "emoji": "😠",
+      "q": "Que dit la directrice ?\nماذا قالت المديرة؟",
+      "choices": [
+        "Je ne sais pas",
+        "Fermez l'école !",
+        "C'est un être humain malade !",
+        "Il doit partir !"
+      ],
+      "answer": 2,
+      "explain": "دافعت المديرة عن مولود وقالت إنه إنسان مريض."
+    },
+    {
+      "emoji": "😢",
+      "q": "Pourquoi Maouloud pleure-t-il ?\nلماذا يبكي مولود؟",
+      "choices": [
+        "Il a faim",
+        "À cause du souvenir de sa mère",
+        "Il a perdu son livre",
+        "Il a froid"
+      ],
+      "answer": 1,
+      "explain": "يبكي بسبب ذكرى أمه التي ماتت."
+    },
+    {
+      "emoji": "📣",
+      "q": "Qui organise des séances d'information ?\nمن ينظم جلسات التوعية؟",
+      "choices": [
+        "Le maire",
+        "Le boulanger",
+        "La mère adoptive, la directrice, les agents de santé",
+        "Les élèves"
+      ],
+      "answer": 2,
+      "explain": "تعاون الجميع لتوعية الناس."
+    },
+    {
+      "emoji": "🎓",
+      "q": "À quel âge Maouloud est-il inscrit à l'école ?\nفي أي سن سجل مولود؟",
+      "choices": [
+        "Cinq ans",
+        "Trois ans",
+        "Douze ans",
+        "Huit ans"
+      ],
+      "answer": 3,
+      "explain": "سجل في المدرسة وعمره ثماني سنوات."
+    },
+    {
+      "emoji": "🌟",
+      "q": "Que découvre son maître ?\nماذا اكتشف معلمه؟",
+      "choices": [
+        "Un paresseux",
+        "Un génie, l'enfant est doué",
+        "Un menteur",
+        "Un voleur"
+      ],
+      "answer": 1,
+      "explain": "اكتشف أنه موهوب."
+    },
+    {
+      "emoji": "💊",
+      "q": "Pourquoi Maouloud s'épanouit-il ?\nلماذا يزدهر مولود؟",
+      "choices": [
+        "Parce qu'il dort peu",
+        "Parce qu'il joue toute la journée",
+        "Parce qu'il suit son traitement",
+        "Parce qu'il voyage"
+      ],
+      "answer": 2,
+      "explain": "لأنه يتابع علاجه بانتظام."
+    },
+    {
+      "emoji": "❓",
+      "q": "« Parce que » sert à dire…\nعبارة parce que تفيد…",
+      "choices": [
+        "Le lieu",
+        "L'ordre",
+        "Le futur",
+        "La cause"
+      ],
+      "answer": 3,
+      "explain": "تستعمل للتعبير عن السبب."
+    },
+    {
+      "emoji": "🌧️",
+      "q": "Complète : Il est en retard … la pluie.\nأكمل: هو متأخر … المطر",
+      "choices": [
+        "avant",
+        "à cause de",
+        "grâce à",
+        "pour que"
+      ],
+      "answer": 1,
+      "explain": "à cause de للسبب السلبي."
+    },
+    {
+      "emoji": "🏆",
+      "q": "Complète : Il a réussi … son travail.\nأكمل: نجح … عمله",
+      "choices": [
+        "contre",
+        "à cause de",
+        "sans",
+        "grâce à"
+      ],
+      "answer": 3,
+      "explain": "grâce à للسبب الإيجابي."
+    },
+    {
+      "emoji": "👞",
+      "q": "Dans « des chaussures en cuir », « en cuir » précise…\nفي des chaussures en cuir العبارة تحدد…",
+      "choices": [
+        "La possession",
+        "Le poids",
+        "La matière",
+        "Le prix"
+      ],
+      "answer": 2,
+      "explain": "cuir أي الجلد وهو مادة الصنع."
+    },
+    {
+      "emoji": "📕",
+      "q": "Dans « le livre de Mamadou », le complément précise…\nالمضاف إليه يحدد…",
+      "choices": [
+        "La matière",
+        "L'origine",
+        "La possession",
+        "La dimension"
+      ],
+      "answer": 2,
+      "explain": "الكتاب يخص محمدو فهي ملكية."
+    },
+    {
+      "emoji": "🔗",
+      "q": "Quelle préposition relie « un fer … repasser » ?\nأي حرف جر في un fer … repasser؟",
+      "choices": [
+        "avec",
+        "en",
+        "sans",
+        "à"
+      ],
+      "answer": 3,
+      "explain": "un fer à repasser أي مكواة."
+    },
+    {
+      "emoji": "👨",
+      "q": "« L'homme qui avait une longue barbe » : qui est…\nكلمة qui هنا هي…",
+      "choices": [
+        "Un pronom relatif",
+        "Un verbe",
+        "Un adjectif",
+        "Un nom"
+      ],
+      "answer": 0,
+      "explain": "qui ضمير وصل يحل محل الاسم."
+    },
+    {
+      "emoji": "🦁",
+      "q": "Dans « la gazelle qui s'enfuit », l'antécédent est…\nالمرجع في الجملة هو…",
+      "choices": [
+        "gazelle",
+        "qui",
+        "lionne",
+        "enfuit"
+      ],
+      "answer": 0,
+      "explain": "الاسم الذي نكمله هو gazelle."
+    },
+    {
+      "emoji": "✍️",
+      "q": "Le passé simple s'utilise surtout…\nالماضي البسيط يستعمل خاصة…",
+      "choices": [
+        "Pour les ordres",
+        "Dans un récit écrit",
+        "À l'oral tous les jours",
+        "Pour le futur"
+      ],
+      "answer": 1,
+      "explain": "يستعمل في السرد المكتوب."
+    },
+    {
+      "emoji": "🎤",
+      "q": "Passé simple de chanter : « il … »\nالماضي البسيط من chanter مع il",
+      "choices": [
+        "chante",
+        "chanta",
+        "chantera",
+        "chantait"
+      ],
+      "answer": 1,
+      "explain": "النهاية a للمجموعة الأولى: il chanta."
+    },
+    {
+      "emoji": "🐴",
+      "q": "Pluriel de « un cheval » :\nجمع un cheval",
+      "choices": [
+        "des chevalles",
+        "des chevals",
+        "des chevaus",
+        "des chevaux"
+      ],
+      "answer": 3,
+      "explain": "الأسماء المنتهية بـ al تأخذ aux في الجمع."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
