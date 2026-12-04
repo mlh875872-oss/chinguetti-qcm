@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: The Boy Whose — الإنجليزية السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الإنجليزية: who وwhose</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "🧑",
+      "q": "The boy ___ is standing near the door is my best friend.\nالولد ___ يقف قرب الباب هو أعز أصدقائي.",
+      "choices": [
+        "whom",
+        "which",
+        "whose",
+        "who"
+      ],
+      "answer": 3,
+      "explain": "who للشخص."
+    },
+    {
+      "emoji": "👕",
+      "q": "The boy ___ shirt is green is nice.\nالولد ___ قميصه أخضر لطيف.",
+      "choices": [
+        "what",
+        "whose",
+        "which",
+        "who"
+      ],
+      "answer": 1,
+      "explain": "whose للملكية."
+    },
+    {
+      "emoji": "👧",
+      "q": "The girl ___ is there is my sister.\nالبنت ___ هناك هي أختي.",
+      "choices": [
+        "when",
+        "who",
+        "whose",
+        "where"
+      ],
+      "answer": 1,
+      "explain": "who + is."
+    },
+    {
+      "emoji": "🧕",
+      "q": "The girl ___ Melahfa is red is my sister.\nالبنت ___ ملحفتها حمراء هي أختي.",
+      "choices": [
+        "that is",
+        "whose",
+        "which",
+        "who"
+      ],
+      "answer": 1,
+      "explain": "whose + اسم الشيء المملوك."
+    },
+    {
+      "emoji": "🚗",
+      "q": "The boy ___ is driving is my neighbour.\nالولد ___ يسوق هو جاري.",
+      "choices": [
+        "whoes",
+        "whom is",
+        "whose",
+        "who"
+      ],
+      "answer": 3,
+      "explain": "who + فعل."
+    },
+    {
+      "emoji": "💛",
+      "q": "The girl ___ shirt is yellow is my friend.\nالبنت ___ قميصها أصفر هي صديقتي.",
+      "choices": [
+        "which",
+        "who is",
+        "who",
+        "whose"
+      ],
+      "answer": 3,
+      "explain": "whose shirt."
+    },
+    {
+      "emoji": "⚽",
+      "q": "Yacoub: ___ is the number ten there?\nيعقوب: ___ هو اللاعب رقم عشرة هناك؟",
+      "choices": [
+        "Whose",
+        "Who",
+        "Which",
+        "Where"
+      ],
+      "answer": 1,
+      "explain": "Who للسؤال عن شخص."
+    },
+    {
+      "emoji": "☝️",
+      "q": "Mohamed: ___ one?\nمحمد: أي واحد؟",
+      "choices": [
+        "Whose",
+        "Which",
+        "Why",
+        "Who"
+      ],
+      "answer": 1,
+      "explain": "Which one? تعني أي واحد؟"
+    },
+    {
+      "emoji": "💇",
+      "q": "We have two players ___ hair is long.\nعندنا لاعبان ___ شعرهما طويل.",
+      "choices": [
+        "who",
+        "which",
+        "where",
+        "whose"
+      ],
+      "answer": 3,
+      "explain": "whose hair."
+    },
+    {
+      "emoji": "🏃",
+      "q": "I mean the one ___ is dribbling right now.\nأقصد الذي يراوغ الآن.",
+      "choices": [
+        "what",
+        "whom",
+        "whose",
+        "who"
+      ],
+      "answer": 3,
+      "explain": "the one who."
+    },
+    {
+      "emoji": "🛡️",
+      "q": "Defender means a player who ___ the goal.\nالمدافع لاعب ___ المرمى.",
+      "choices": [
+        "protects",
+        "sells",
+        "scores",
+        "builds"
+      ],
+      "answer": 0,
+      "explain": "المدافع يحمي المرمى."
+    },
+    {
+      "emoji": "🏠",
+      "q": "Neighbour means a person who lives ___ to you.\nالجار شخص يسكن ___ منك.",
+      "choices": [
+        "far",
+        "under",
+        "next",
+        "over"
+      ],
+      "answer": 2,
+      "explain": "next to تعني بجانب."
+    },
+    {
+      "emoji": "❤️",
+      "q": "Favourite means ___.\nمعنى favourite هو ___.",
+      "choices": [
+        "disliked",
+        "liked best",
+        "old",
+        "small"
+      ],
+      "answer": 1,
+      "explain": "favourite = مفضل."
+    },
+    {
+      "emoji": "📏",
+      "q": "The opposite of tall is ___.\nعكس tall هو ___.",
+      "choices": [
+        "red",
+        "short",
+        "long",
+        "big"
+      ],
+      "answer": 1,
+      "explain": "tall ≠ short."
+    },
+    {
+      "emoji": "💈",
+      "q": "Hair is on your ___.\nالشعر يكون على ___.",
+      "choices": [
+        "knee",
+        "head",
+        "hand",
+        "foot"
+      ],
+      "answer": 1,
+      "explain": "hair = شعر الرأس."
+    },
+    {
+      "emoji": "📝",
+      "q": "An adjective can describe a person, an animal or a ___.\nالصفة تصف شخصا أو حيوانا أو ___.",
+      "choices": [
+        "number",
+        "day",
+        "thing",
+        "verb"
+      ],
+      "answer": 2,
+      "explain": "الصفة تصف الأشياء أيضا."
+    },
+    {
+      "emoji": "👓",
+      "q": "The tall boy ___ glasses is a new student.\nالولد الطويل ___ نظارات تلميذ جديد.",
+      "choices": [
+        "who",
+        "with",
+        "whose",
+        "in"
+      ],
+      "answer": 1,
+      "explain": "with glasses."
+    },
+    {
+      "emoji": "🧓",
+      "q": "The man in the white boubou is my ___.\nالرجل ذو البوبو الأبيض هو ___.",
+      "choices": [
+        "mother",
+        "aunt",
+        "sister",
+        "uncle"
+      ],
+      "answer": 3,
+      "explain": "uncle = عم/خال."
+    },
+    {
+      "emoji": "🔤",
+      "q": "Put in order: is / my / cousin / the boy / with long hair\nرتب الكلمات",
+      "choices": [
+        "My cousin is the boy long hair with.",
+        "With long hair the boy my cousin is.",
+        "The boy with long hair is my cousin.",
+        "The boy is long hair with my cousin."
+      ],
+      "answer": 2,
+      "explain": "الترتيب الصحيح."
+    },
+    {
+      "emoji": "🔤",
+      "q": "Put in order: whose / is / the boy / blue / shirt / is / my younger brother\nرتب الكلمات",
+      "choices": [
+        "Shirt whose the boy is blue is my younger brother.",
+        "Whose the boy shirt is blue brother younger my is.",
+        "The boy is whose shirt blue my younger brother is.",
+        "The boy whose shirt is blue is my younger brother."
+      ],
+      "answer": 3,
+      "explain": "الترتيب الصحيح."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
