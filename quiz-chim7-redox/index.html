@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: الأكسدة والاختزال والمعادلات النصفية — الكيمياء السنة السابعة (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الكيمياء: الأكسدة والاختزال</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "⚡",
+      "q": "Comment note-t-on l'électron ?\nكيف نرمز للإلكترون؟",
+      "choices": [
+        "e⁻",
+        "e⁺",
+        "H⁺",
+        "O²⁻"
+      ],
+      "answer": 0,
+      "explain": "الإلكترون يرمز له e⁻ وشحنته سالبة."
+    },
+    {
+      "emoji": "🔋",
+      "q": "Quelle est la charge d'un électron ?\nما شحنة الإلكترون؟",
+      "choices": [
+        "négative",
+        "positive",
+        "nulle",
+        "double"
+      ],
+      "answer": 0,
+      "explain": "شحنة الإلكترون سالبة."
+    },
+    {
+      "emoji": "🧲",
+      "q": "Une espèce perd un électron : sa charge positive :\nجسيم يخسر إلكترونًا: شحنته الموجبة:",
+      "choices": [
+        "augmente de 1",
+        "diminue de 1",
+        "ne change pas",
+        "devient nulle"
+      ],
+      "answer": 0,
+      "explain": "خسارة إلكترون تزيد الشحنة الموجبة بمقدار 1."
+    },
+    {
+      "emoji": "🔶",
+      "q": "Quelle équation décrit la perte d'un électron par Fe²⁺ ?\nأي معادلة تصف خسارة Fe²⁺ لإلكترون؟",
+      "choices": [
+        "Fe²⁺ → Fe³⁺ + e⁻",
+        "Fe³⁺ → Fe²⁺ + e⁻",
+        "Fe²⁺ + e⁻ → Fe³⁺",
+        "Fe → Fe³⁺ + e⁻"
+      ],
+      "answer": 0,
+      "explain": "Fe²⁺ يعطي Fe³⁺ زائد إلكترون."
+    },
+    {
+      "emoji": "🔥",
+      "q": "Une oxydation est :\nالأكسدة هي:",
+      "choices": [
+        "une perte d'électrons",
+        "un gain d'électrons",
+        "un gain d'eau",
+        "une perte de couleur"
+      ],
+      "answer": 0,
+      "explain": "الأكسدة خسارة إلكترونات."
+    },
+    {
+      "emoji": "❄️",
+      "q": "Une réduction est :\nالاختزال هو:",
+      "choices": [
+        "un gain d'électrons",
+        "une perte d'électrons",
+        "une perte d'eau",
+        "un gain de couleur"
+      ],
+      "answer": 0,
+      "explain": "الاختزال كسب إلكترونات."
+    },
+    {
+      "emoji": "🎯",
+      "q": "Un oxydant est une espèce qui :\nالمؤكسِد جسيم:",
+      "choices": [
+        "capte des électrons",
+        "cède des électrons",
+        "perd de l'eau",
+        "n'a pas de charge"
+      ],
+      "answer": 0,
+      "explain": "المؤكسِد يأخذ الإلكترونات."
+    },
+    {
+      "emoji": "🎁",
+      "q": "Un réducteur est une espèce qui :\nالمختزِل جسيم:",
+      "choices": [
+        "cède des électrons",
+        "capte des électrons",
+        "gagne un proton",
+        "est toujours violet"
+      ],
+      "answer": 0,
+      "explain": "المختزِل يعطي الإلكترونات."
+    },
+    {
+      "emoji": "🔄",
+      "q": "Quand un oxydant capte des électrons, il :\nعندما يأخذ المؤكسِد الإلكترونات فإنه:",
+      "choices": [
+        "est réduit",
+        "est oxydé",
+        "disparaît",
+        "devient neutre toujours"
+      ],
+      "answer": 0,
+      "explain": "المؤكسِد هو الذي يُختزَل."
+    },
+    {
+      "emoji": "🤝",
+      "q": "Dans une réaction d'oxydoréduction :\nفي تفاعل الأكسدة والاختزال:",
+      "choices": [
+        "oxydation et réduction ont lieu ensemble",
+        "seule l'oxydation a lieu",
+        "seule la réduction a lieu",
+        "il n'y a pas d'électrons"
+      ],
+      "answer": 0,
+      "explain": "الأكسدة والاختزال يحدثان معًا دائمًا."
+    },
+    {
+      "emoji": "🔗",
+      "q": "Dans le couple Fe³⁺/Fe²⁺, l'oxydant est :\nفي الثنائية Fe³⁺/Fe²⁺ المؤكسِد هو:",
+      "choices": [
+        "Fe³⁺",
+        "Fe²⁺",
+        "e⁻",
+        "H⁺"
+      ],
+      "answer": 0,
+      "explain": "المؤكسِد يُكتب أولًا: Fe³⁺."
+    },
+    {
+      "emoji": "📝",
+      "q": "La demi-équation générale d'un couple est :\nالمعادلة النصفية العامة لثنائية:",
+      "choices": [
+        "Ox + n e⁻ ⇌ Red",
+        "Red + n e⁻ ⇌ Ox",
+        "Ox + Red → e⁻",
+        "Ox → Red + H₂O"
+      ],
+      "answer": 0,
+      "explain": "المؤكسِد زائد إلكترونات يعطي المختزِل."
+    },
+    {
+      "emoji": "🟣",
+      "q": "Quelle est la couleur de l'ion permanganate MnO₄⁻ ?\nما لون أيون البرمنغنات؟",
+      "choices": [
+        "violet",
+        "incolore",
+        "vert",
+        "orange"
+      ],
+      "answer": 0,
+      "explain": "أيون MnO₄⁻ بنفسجي."
+    },
+    {
+      "emoji": "⚪",
+      "q": "En solution acide, MnO₄⁻ est réduit en :\nفي وسط حمضي يُختزَل MnO₄⁻ إلى:",
+      "choices": [
+        "Mn²⁺ (presque incolore)",
+        "Cr³⁺ (vert)",
+        "MnO₂ (noir)",
+        "Fe²⁺ (orange)"
+      ],
+      "answer": 0,
+      "explain": "MnO₄⁻ يتحول إلى Mn²⁺ عديم اللون تقريبًا."
+    },
+    {
+      "emoji": "💧",
+      "q": "Pour équilibrer les atomes d'oxygène dans une demi-équation en solution, on ajoute :\nلموازنة ذرات الأكسجين في معادلة نصفية في المحلول نضيف:",
+      "choices": [
+        "des molécules H₂O",
+        "des ions H⁺",
+        "des électrons",
+        "des ions OH⁻ seuls"
+      ],
+      "answer": 0,
+      "explain": "نضيف جزيئات الماء H₂O."
+    },
+    {
+      "emoji": "🧪",
+      "q": "Pour équilibrer les atomes d'hydrogène, on ajoute :\nلموازنة ذرات الهيدروجين نضيف:",
+      "choices": [
+        "des ions H⁺",
+        "des molécules O₂",
+        "des ions Mn²⁺",
+        "des atomes de carbone"
+      ],
+      "answer": 0,
+      "explain": "نضيف أيونات H⁺."
+    },
+    {
+      "emoji": "⚖️",
+      "q": "Combien d'électrons faut-il dans MnO₄⁻ + ... e⁻ + 8 H⁺ → Mn²⁺ + 4 H₂O ?\nكم إلكترونًا نضع في المعادلة؟",
+      "choices": [
+        "5",
+        "2",
+        "8",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "الشحنة على اليسار: −1 + 8 − x = +2، إذًا x = 5."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Charge totale à gauche de : MnO₄⁻ + 8 H⁺ :\nالشحنة الكلية على اليسار: MnO₄⁻ + 8 H⁺",
+      "choices": [
+        "+7",
+        "+8",
+        "−1",
+        "+9"
+      ],
+      "answer": 0,
+      "explain": "−1 + 8 = +7."
+    },
+    {
+      "emoji": "🍶",
+      "q": "Demi-équation du propan-1-ol en propanal :\nالمعادلة النصفية لتحول البروبان-1-أول إلى بروبانال:",
+      "choices": [
+        "CH₃-CH₂-CH₂-OH → CH₃-CH₂-CHO + 2 e⁻ + 2 H⁺",
+        "CH₃-CH₂-CH₂-OH + 2 e⁻ → CH₃-CH₂-CHO + 2 H⁺",
+        "CH₃-CH₂-CH₂-OH → CH₃-CH₂-CHO + 2 H⁺",
+        "CH₃-CH₂-CH₂-OH → CH₃-CH₂-CHO + 5 e⁻"
+      ],
+      "answer": 0,
+      "explain": "الكحول يعطي إلكترونين وأيوني H⁺: الإلكترونات على اليمين."
+    },
+    {
+      "emoji": "🔍",
+      "q": "Exercice : éthanol → éthanal. Quelle est la bonne demi-équation ?\nتمرين: إيثانول إلى إيثانال، أي معادلة صحيحة؟",
+      "choices": [
+        "CH₃-CH₂-OH → CH₃-CHO + 2 e⁻ + 2 H⁺",
+        "CH₃-CH₂-OH + 2 e⁻ → CH₃-CHO + 2 H⁺",
+        "CH₃-CH₂-OH → CH₃-CHO + 2 H⁺",
+        "CH₃-CH₂-OH → CH₃-CHO + 4 e⁻ + 4 H⁺"
+      ],
+      "answer": 0,
+      "explain": "فقد الإيثانول هيدروجينين: 2 e⁻ + 2 H⁺ على اليمين، والشحنة صفر في الجهتين."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
