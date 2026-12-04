@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz : Réussir le test de conduite Setram (20 questions)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">← Tous les quiz</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">Entraînement : test de conduite Setram</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "Question",
+    "good": "✔ Bravo ! Bonne réponse",
+    "bad": "✘ Mauvaise réponse, ce n'est pas grave !",
+    "next": "Question suivante",
+    "result": "Voir le résultat",
+    "restart": "Recommencer",
+    "m1": "Excellent ! Tu es prêt pour le test 🎉",
+    "m2": "Très bien ! Revois les questions où tu t'es trompé.",
+    "m3": "Pas mal. Relis les explications puis recommence.",
+    "m4": "Revois les explications et recommence.",
+    "praises": [
+      "Bravo ! 🎉",
+      "Bonne réponse 🌟",
+      "Excellent ! 👏",
+      "Exact ! ✨",
+      "Super ! 🎈"
+    ],
+    "encourages": [
+      "Pas grave, tu vas y arriver 💪",
+      "Presque ! Lis l'explication 🤗",
+      "Bon essai ! Relis 🌈"
+    ],
+    "tfTrue": "✅ Vrai",
+    "tfFalse": "❌ Faux",
+    "tapHint": "",
+    "matchHint": ""
+  },
+  "questions": [
+    {
+      "emoji": "🎯",
+      "q": "Quel est le but principal de l'évaluateur pendant le test de conduite ?",
+      "choices": [
+        "Voir si tu connais la ville par cœur",
+        "Voir si tu conduis en sécurité, en souplesse, et si tu restes calme",
+        "Vérifier que tu conduis vite",
+        "Compter tes erreurs de parcours seulement"
+      ],
+      "answer": 1,
+      "explain": "Setram cherche une conduite sûre, souple et adaptée à l'environnement, avec de la maîtrise de soi."
+    },
+    {
+      "emoji": "🪑",
+      "q": "Avant de démarrer, que fais-tu en premier ?",
+      "choices": [
+        "Je règle le siège, les rétroviseurs et j'attache ma ceinture",
+        "Je règle la radio",
+        "Je demande à l'évaluateur de conduire d'abord",
+        "Je démarre tout de suite pour gagner du temps"
+      ],
+      "answer": 0,
+      "explain": "Siège, rétroviseurs, ceinture : toujours avant de rouler, et sans stress."
+    },
+    {
+      "emoji": "👀",
+      "q": "Avant de quitter le bord du trottoir ou un arrêt, que fais-tu ?",
+      "choices": [
+        "Je klaxonne et je pars",
+        "Je mets le clignotant, je regarde les rétroviseurs et l'angle mort, puis je démarre",
+        "Je regarde seulement devant",
+        "Je démarre puis je regarde"
+      ],
+      "answer": 1,
+      "explain": "Signaler, contrôler rétroviseurs et angle mort, puis partir. Montre que tu regardes (mouvement de tête visible)."
+    },
+    {
+      "emoji": "🌊",
+      "q": "Qu'est-ce qu'une conduite souple ?",
+      "choices": [
+        "Ne jamais freiner",
+        "Rouler toujours très lentement",
+        "Accélérer fort puis freiner fort",
+        "Accélérer, freiner et tourner progressivement, sans à-coups"
+      ],
+      "answer": 3,
+      "explain": "Dans un bus, des passagers peuvent être debout : pas d'à-coups."
+    },
+    {
+      "emoji": "🔭",
+      "q": "Que veut dire anticiper ?",
+      "choices": [
+        "Suivre de très près le véhicule devant",
+        "Réagir au dernier moment",
+        "Regarder loin devant pour prévoir feux, piétons, arrêts et freiner tôt",
+        "Rouler vite pour passer au vert"
+      ],
+      "answer": 2,
+      "explain": "Regarder loin permet de ralentir en douceur et d'éviter le freinage brusque."
+    },
+    {
+      "emoji": "↔️",
+      "q": "Quelle distance de sécurité gardes-tu avec le véhicule devant ?",
+      "choices": [
+        "Aucune règle",
+        "Seulement quand il pleut",
+        "Aussi courte que possible",
+        "Assez grande pour freiner sans à-coup (le bus est lourd et long à s'arrêter)"
+      ],
+      "answer": 3,
+      "explain": "Un bus lourd freine plus loin. Plus de distance, plus de sécurité."
+    },
+    {
+      "emoji": "🚦",
+      "q": "Le feu passe à l'orange alors que tu peux t'arrêter normalement. Que fais-tu ?",
+      "choices": [
+        "Je m'arrête en douceur",
+        "Je freine à fond",
+        "Je klaxonne",
+        "J'accélère pour passer"
+      ],
+      "answer": 0,
+      "explain": "Orange = arrêt si on peut s'arrêter en sécurité, sans freinage brutal."
+    },
+    {
+      "emoji": "🚶",
+      "q": "Un piéton s'engage sur le passage piéton. Que fais-tu ?",
+      "choices": [
+        "Je change de voie",
+        "Je klaxonne pour qu'il se dépêche",
+        "Je passe avant lui",
+        "Je ralentis et je m'arrête pour le laisser passer"
+      ],
+      "answer": 3,
+      "explain": "Le piéton est prioritaire. On s'arrête calmement."
+    },
+    {
+      "emoji": "🚲",
+      "q": "Tu dépasses un cycliste. Quelle est la bonne façon de faire ?",
+      "choices": [
+        "Je garde une large distance latérale (1 m en ville, 1,5 m hors agglomération) et je ralentis",
+        "Je klaxonne fort",
+        "Je le frôle pour aller plus vite",
+        "Je ne le dépasse jamais"
+      ],
+      "answer": 0,
+      "explain": "Distance latérale minimale d'1 m en ville et 1,5 m hors agglomération (Code de la route)."
+    },
+    {
+      "emoji": "🛑",
+      "q": "Tu approches d'un stop. Comment procèdes-tu ?",
+      "choices": [
+        "Je m'arrête complètement derrière la ligne, je regarde, puis je repars",
+        "Je ne m'arrête que si on me suit",
+        "Je m'arrête après la ligne pour mieux voir",
+        "Je ralentis et je passe si personne ne vient"
+      ],
+      "answer": 0,
+      "explain": "Au stop, arrêt complet derrière la ligne, comme à l'examen du permis."
+    },
+    {
+      "emoji": "🔁",
+      "q": "Au rond-point, qui est prioritaire ?",
+      "choices": [
+        "Celui qui klaxonne",
+        "Celui qui veut entrer",
+        "Les véhicules déjà engagés dans le rond-point (sauf signalisation contraire)",
+        "Le plus gros véhicule"
+      ],
+      "answer": 2,
+      "explain": "On cède le passage à ceux qui sont dans l'anneau, sauf indication contraire."
+    },
+    {
+      "emoji": "🔀",
+      "q": "Tu tournes à droite avec un grand véhicule. Que contrôles-tu en plus ?",
+      "choices": [
+        "Uniquement l'avant",
+        "Le rétroviseur droit et l'angle mort : cyclistes et piétons peuvent être sur le côté",
+        "Seulement le rétroviseur gauche",
+        "Rien de spécial"
+      ],
+      "answer": 1,
+      "explain": "Le balayage du véhicule et l'angle mort sont des points à vérifier avec soin."
+    },
+    {
+      "emoji": "📏",
+      "q": "Quelle est la bonne attitude pour la vitesse ?",
+      "choices": [
+        "Suivre le véhicule devant sans regarder les panneaux",
+        "Rouler le plus lentement possible",
+        "Toujours rouler à la vitesse maximale",
+        "Respecter la limite et l'adapter à la circulation, à la météo et aux passagers"
+      ],
+      "answer": 3,
+      "explain": "La limite est un maximum. On s'adapte aux conditions."
+    },
+    {
+      "emoji": "🎙️",
+      "q": "L'évaluateur te donne une consigne que tu n'as pas comprise. Que fais-tu ?",
+      "choices": [
+        "Je demande poliment de répéter, dès que la sécurité le permet",
+        "Je ne dis rien et je me tais",
+        "Je fais comme je pense",
+        "Je m'arrête brusquement au milieu de la route"
+      ],
+      "answer": 0,
+      "explain": "Demander une précision est bien vu. Un arrêt brutal en pleine rue ne l'est pas."
+    },
+    {
+      "emoji": "😮",
+      "q": "Tu fais une petite erreur (mauvaise voie, hésitation). Que fais-tu ?",
+      "choices": [
+        "Je reste calme, je corrige en sécurité et je continue",
+        "Je m'excuse longuement",
+        "J'arrête le test",
+        "Je panique ou je m'énerve"
+      ],
+      "answer": 0,
+      "explain": "Une erreur corrigée calmement vaut mieux qu'un stress visible. La maîtrise de soi est évaluée."
+    },
+    {
+      "emoji": "🗣️",
+      "q": "Pendant le test, l'évaluateur te parle ou te donne des conseils. Comment réagis-tu ?",
+      "choices": [
+        "Je l'ignore",
+        "J'écoute, je réponds poliment et je reste concentré sur la route",
+        "Je discute longuement en conduisant",
+        "Je me justifie à chaque remarque"
+      ],
+      "answer": 1,
+      "explain": "Reste poli et attentif, mais la route passe toujours avant."
+    },
+    {
+      "emoji": "👥",
+      "q": "Pourquoi le confort des passagers compte-t-il à Setram ?",
+      "choices": [
+        "Ce n'est pas important",
+        "Seulement aux heures de pointe",
+        "Le conducteur doit transporter les clients en sécurité avec une conduite souple (passagers debout, personnes âgées, poussettes)",
+        "Seulement pour les enfants"
+      ],
+      "answer": 2,
+      "explain": "Mission du poste : sécurité et conduite souple pour les clients."
+    },
+    {
+      "emoji": "🅿️",
+      "q": "Tu arrives à un arrêt de bus. Quelle est la bonne approche ?",
+      "choices": [
+        "Je passe sans m'arrêter",
+        "Je freine fort en dernier moment",
+        "Je ralentis tôt, je m'arrête à l'arrêt, parallèle et pas trop loin du quai",
+        "Je m'arrête au milieu de la route"
+      ],
+      "answer": 2,
+      "explain": "Approche douce, arrêt bien positionné près du quai pour que les clients montent en sécurité."
+    },
+    {
+      "emoji": "⏱️",
+      "q": "Tu as l'impression d'être en retard sur l'horaire. Que fais-tu ?",
+      "choices": [
+        "Je ne m'arrête plus aux arrêts",
+        "J'accélère et je prends des risques",
+        "Je grille un feu",
+        "Je garde une conduite sûre : la sécurité passe avant l'horaire"
+      ],
+      "answer": 3,
+      "explain": "La ponctualité compte, mais jamais au détriment de la sécurité."
+    },
+    {
+      "emoji": "🧠",
+      "q": "Quelle est la meilleure façon de gérer le stress le jour du test ?",
+      "choices": [
+        "Rouler très vite pour finir plus tôt",
+        "Bien dormir, manger, arriver en avance, respirer calmement et se concentrer sur un geste à la fois",
+        "Boire beaucoup de café",
+        "Ne pas dormir pour réviser"
+      ],
+      "answer": 1,
+      "explain": "Préparation, calme et concentration : fais simplement ce que tu sais faire, comme à l'entraînement."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
