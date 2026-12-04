@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: What is It For? — الإنجليزية السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الإنجليزية: التعبير عن الغرض</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "🧹",
+      "q": "\"Hoover\" means:\nمعنى كلمة Hoover:",
+      "choices": [
+        "ثلاجة",
+        "مروحة",
+        "مكنسة كهربائية",
+        "غسالة"
+      ],
+      "answer": 2,
+      "explain": "Hoover = مكنسة كهربائية."
+    },
+    {
+      "emoji": "🧽",
+      "q": "\"Sweeper\" means:\nمعنى كلمة Sweeper:",
+      "choices": [
+        "ممسحة",
+        "مكنسة يدوية",
+        "صابون",
+        "دلو"
+      ],
+      "answer": 1,
+      "explain": "Sweeper = مكنسة يدوية (مقشة آلية)."
+    },
+    {
+      "emoji": "🚮",
+      "q": "\"Remove\" means:\nمعنى كلمة Remove:",
+      "choices": [
+        "يكسر",
+        "يغسل",
+        "يزيل",
+        "يضيف"
+      ],
+      "answer": 2,
+      "explain": "Remove = يزيل."
+    },
+    {
+      "emoji": "🟫",
+      "q": "\"Carpet\" means:\nمعنى كلمة Carpet:",
+      "choices": [
+        "ستارة",
+        "غطاء",
+        "وسادة",
+        "سجاد"
+      ],
+      "answer": 3,
+      "explain": "Carpet = سجاد."
+    },
+    {
+      "emoji": "🌫️",
+      "q": "\"Dust\" means:\nمعنى كلمة Dust:",
+      "choices": [
+        "غبار",
+        "ماء",
+        "دخان",
+        "رمل"
+      ],
+      "answer": 0,
+      "explain": "Dust = غبار."
+    },
+    {
+      "emoji": "🏷️",
+      "q": "\"Brand\" means:\nمعنى كلمة Brand:",
+      "choices": [
+        "سعر",
+        "حجم",
+        "لون",
+        "ماركة"
+      ],
+      "answer": 3,
+      "explain": "Brand = ماركة."
+    },
+    {
+      "emoji": "❓",
+      "q": "\"What is it for?\" means:\nمعنى What is it for?",
+      "choices": [
+        "كم ثمن هذا؟",
+        "أين صنع هذا؟",
+        "لما يستعمل هذا؟",
+        "متى اشتريت هذا؟"
+      ],
+      "answer": 2,
+      "explain": "تسأل عن الغرض من الشيء."
+    },
+    {
+      "emoji": "✏️",
+      "q": "\"A pen is used ____ writing.\"\nأكمل:",
+      "choices": [
+        "to",
+        "at",
+        "on",
+        "for"
+      ],
+      "answer": 3,
+      "explain": "Used for + gerund: for writing."
+    },
+    {
+      "emoji": "📘",
+      "q": "\"Used for\" is always followed by:\nبعد used for يأتي:",
+      "choices": [
+        "the past tense",
+        "an adjective",
+        "a pronoun",
+        "a gerund (verb+ing) or a noun"
+      ],
+      "answer": 3,
+      "explain": "Used for + gerund أو اسم."
+    },
+    {
+      "emoji": "🔗",
+      "q": "\"So that\" is followed by:\nبعد so that يأتي:",
+      "choices": [
+        "a noun only",
+        "nothing",
+        "verb + ing",
+        "pronoun + verb"
+      ],
+      "answer": 3,
+      "explain": "So that + ضمير + فعل."
+    },
+    {
+      "emoji": "🎯",
+      "q": "\"In order to\" is followed by:\nبعد in order to يأتي:",
+      "choices": [
+        "a pronoun",
+        "a noun",
+        "a verb",
+        "an adverb"
+      ],
+      "answer": 2,
+      "explain": "In order to + فعل."
+    },
+    {
+      "emoji": "😴",
+      "q": "\"You have to sleep early ____ wake up early.\"\nأكمل:",
+      "choices": [
+        "to",
+        "with",
+        "for",
+        "so that"
+      ],
+      "answer": 0,
+      "explain": "To + فعل للغرض."
+    },
+    {
+      "emoji": "💰",
+      "q": "\"She is saving money ____ she can buy a lot of books.\"\nأكمل:",
+      "choices": [
+        "to",
+        "so that",
+        "used for",
+        "for"
+      ],
+      "answer": 1,
+      "explain": "So that + ضمير + فعل."
+    },
+    {
+      "emoji": "🇫🇷",
+      "q": "\"You need to have a visa ____ France.\"\nأكمل بأفضل تكملة:",
+      "choices": [
+        "entered",
+        "for enter",
+        "to enter",
+        "entering"
+      ],
+      "answer": 2,
+      "explain": "To enter = لتدخل."
+    },
+    {
+      "emoji": "🏆",
+      "q": "\"You need to train well ____ you can win the game.\"\nأكمل:",
+      "choices": [
+        "with",
+        "so that",
+        "used for",
+        "for"
+      ],
+      "answer": 1,
+      "explain": "So that = حتى تستطيع."
+    },
+    {
+      "emoji": "💪",
+      "q": "\"You have to keep fit ____ be healthy.\"\nأكمل:",
+      "choices": [
+        "so that",
+        "for",
+        "to",
+        "with"
+      ],
+      "answer": 2,
+      "explain": "To be = لتكون."
+    },
+    {
+      "emoji": "🦷",
+      "q": "\"What is this for? - It is used for ____ teeth.\"\nأكمل:",
+      "choices": [
+        "brushes",
+        "brushed",
+        "brush",
+        "brushing"
+      ],
+      "answer": 3,
+      "explain": "For + gerund: brushing."
+    },
+    {
+      "emoji": "🧕",
+      "q": "In the dialogue, what does Halima see in Amy's house?\nفي الحوار، ماذا رأت حليمة في بيت إيمي؟",
+      "choices": [
+        "a new TV",
+        "a bicycle",
+        "a brand new hoover",
+        "a computer"
+      ],
+      "answer": 2,
+      "explain": "مكنسة كهربائية جديدة."
+    },
+    {
+      "emoji": "🏠",
+      "q": "Why doesn't Amy use a sweeper for the carpet?\nلماذا لا تستعمل إيمي المكنسة اليدوية للسجاد؟",
+      "choices": [
+        "the sweeper is broken",
+        "she lost it",
+        "it is too old",
+        "to remove dust from the carpet you need a hoover"
+      ],
+      "answer": 3,
+      "explain": "لإزالة الغبار من السجاد تحتاج مكنسة كهربائية."
+    },
+    {
+      "emoji": "🔪",
+      "q": "\"A knife is used for cutting.\" This sentence expresses:\nهذه الجملة تعبر عن:",
+      "choices": [
+        "time",
+        "purpose",
+        "place",
+        "price"
+      ],
+      "answer": 1,
+      "explain": "الغرض من الشيء (purpose)."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
