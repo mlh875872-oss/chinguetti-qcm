@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Expliquer des faits — الفرنسية السنة السادسة ابتدائي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الفرنسية: Expliquer des faits</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "🇨🇳",
+      "q": "De quel pays parle Ibn Battuta dans le texte ?\nعن أي بلد يتحدث ابن بطوطة؟",
+      "choices": [
+        "De la Chine",
+        "De l'Inde",
+        "Du Maroc",
+        "De l'Égypte"
+      ],
+      "answer": 0,
+      "explain": "يتحدث عن الصين."
+    },
+    {
+      "emoji": "🎨",
+      "q": "Dans quel art les Chinois n'ont-ils pas de rivaux ?\nفي أي فن لا ينافسهم أحد؟",
+      "choices": [
+        "La musique",
+        "La peinture",
+        "La danse",
+        "La cuisine"
+      ],
+      "answer": 1,
+      "explain": "في الرسم."
+    },
+    {
+      "emoji": "🖼️",
+      "q": "Que trouve Ibn Battuta peint sur les murs ?\nماذا وجد مرسوما على الجدران؟",
+      "choices": [
+        "Son portrait et ceux de ses compagnons",
+        "Une carte",
+        "Des animaux",
+        "Des fleurs"
+      ],
+      "answer": 0,
+      "explain": "صورته وصور رفاقه."
+    },
+    {
+      "emoji": "📖",
+      "q": "Comment s'appelle le livre d'Ibn Battuta ?\nما اسم كتاب ابن بطوطة؟",
+      "choices": [
+        "L'œil du loup",
+        "Le Petit Prince",
+        "Voyages",
+        "Les Merveilles"
+      ],
+      "answer": 2,
+      "explain": "اسم الكتاب رحلات."
+    },
+    {
+      "emoji": "📚",
+      "q": "Selon Le Clézio, les livres sont…\nحسب لوكليزيو الكتب…",
+      "choices": [
+        "inutiles",
+        "ennuyeux",
+        "un trésor précieux",
+        "trop chers"
+      ],
+      "answer": 2,
+      "explain": "الكتب كنز."
+    },
+    {
+      "emoji": "🐑",
+      "q": "« Nous achetons un mouton pour la fête. » C'est…\nما نوع هذا التعبير؟",
+      "choices": [
+        "une hypothèse",
+        "une cause",
+        "une conséquence",
+        "un but"
+      ],
+      "answer": 3,
+      "explain": "من أجل العيد هدف."
+    },
+    {
+      "emoji": "🌾",
+      "q": "« Il n'y a plus d'herbe car la pluie manque. » C'est…\nما نوعه؟",
+      "choices": [
+        "un but",
+        "une cause",
+        "une conséquence",
+        "une question"
+      ],
+      "answer": 1,
+      "explain": "لأن المطر قليل: سبب."
+    },
+    {
+      "emoji": "💡",
+      "q": "« Coupure d'électricité, alors nous sommes dans le noir. » C'est…\nما نوعه؟",
+      "choices": [
+        "un but",
+        "un ordre",
+        "une cause",
+        "une conséquence"
+      ],
+      "answer": 3,
+      "explain": "النتيجة."
+    },
+    {
+      "emoji": "🤔",
+      "q": "Complète : Si tu manges un repas mal cuit, tu ___ malade.\nأكمل.",
+      "choices": [
+        "étais",
+        "es",
+        "serait",
+        "seras"
+      ],
+      "answer": 3,
+      "explain": "بعد si في المضارع نستعمل المستقبل."
+    },
+    {
+      "emoji": "❓",
+      "q": "Quelle question aide à trouver le C.O.D. ?\nأي سؤال يجد المفعول المباشر؟",
+      "choices": [
+        "Comment ?",
+        "Qui ? Quoi ?",
+        "Quand ?",
+        "Où ?"
+      ],
+      "answer": 1,
+      "explain": "من؟ ماذا؟ بعد الفعل."
+    },
+    {
+      "emoji": "👀",
+      "q": "Quel est le C.O.D. dans « J'ai vu Marième » ?\nما المفعول المباشر؟",
+      "choices": [
+        "Marième",
+        "vu",
+        "J'",
+        "ai"
+      ],
+      "answer": 0,
+      "explain": "رأيت من؟ مريم."
+    },
+    {
+      "emoji": "🔁",
+      "q": "Quel est le C.O.D. dans « Je le rencontre » ?\nما المفعول؟",
+      "choices": [
+        "—",
+        "le",
+        "rencontre",
+        "Je"
+      ],
+      "answer": 1,
+      "explain": "le ضمير مفعول مباشر."
+    },
+    {
+      "emoji": "🔗",
+      "q": "Le C.O.I. est introduit par…\nالمفعول غير المباشر يُقدَّم بـ…",
+      "choices": [
+        "un point",
+        "une préposition (à, de)",
+        "aucun mot",
+        "un adverbe"
+      ],
+      "answer": 1,
+      "explain": "بحرف جر."
+    },
+    {
+      "emoji": "🗣️",
+      "q": "Quel est le C.O.I. dans « Il se moque de Betoul » ?\nما المفعول غير المباشر؟",
+      "choices": [
+        "Betoul seulement",
+        "se moque",
+        "Il",
+        "de Betoul"
+      ],
+      "answer": 3,
+      "explain": "يسخر ممن؟ من بتول."
+    },
+    {
+      "emoji": "🐶",
+      "q": "« Le chien poursuit le chat. » Quelle voix ?\nأي صيغة؟",
+      "choices": [
+        "passive",
+        "active",
+        "pronominale",
+        "aucune"
+      ],
+      "answer": 1,
+      "explain": "الفاعل يقوم بالفعل."
+    },
+    {
+      "emoji": "🐱",
+      "q": "« Le chat est poursuivi par le chien. » Quelle voix ?\nأي صيغة؟",
+      "choices": [
+        "impérative",
+        "passive",
+        "active",
+        "pronominale"
+      ],
+      "answer": 1,
+      "explain": "الفاعل يقع عليه الفعل."
+    },
+    {
+      "emoji": "🪥",
+      "q": "« Il se brosse les dents. » Quelle voix ?\nأي صيغة؟",
+      "choices": [
+        "passive",
+        "future",
+        "pronominale",
+        "active"
+      ],
+      "answer": 2,
+      "explain": "ضمير انعكاسي."
+    },
+    {
+      "emoji": "🍃",
+      "q": "Mets à la voix passive : Le vent arrache les feuilles.\nحوّل إلى المبني للمجهول.",
+      "choices": [
+        "Le vent est arraché.",
+        "Les feuilles ont arraché.",
+        "Les feuilles arrachent le vent.",
+        "Les feuilles sont arrachées par le vent."
+      ],
+      "answer": 3,
+      "explain": "المفعول يصبح فاعلا."
+    },
+    {
+      "emoji": "👩",
+      "q": "Complète : Aicha est ___ à l'hôpital.\nأكمل.",
+      "choices": [
+        "aller",
+        "allée",
+        "allé",
+        "allés"
+      ],
+      "answer": 1,
+      "explain": "مع être نطابق الفاعل."
+    },
+    {
+      "emoji": "🚪",
+      "q": "Complète : Les enfants sont ___ à l'école.\nأكمل.",
+      "choices": [
+        "parti",
+        "partir",
+        "partie",
+        "partis"
+      ],
+      "answer": 3,
+      "explain": "الفاعل جمع مذكر."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
