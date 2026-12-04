@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: That's Nonsense! — الإنجليزية السنة الرابعة إعدادي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الإنجليزية: الموافقة والمخالفة</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "🤝",
+      "q": "To agree with someone, you can say:\nللموافقة على كلام شخص يمكنك أن تقول:",
+      "choices": [
+        "Absolutely!",
+        "Nonsense!",
+        "You are mistaken.",
+        "That's stupid."
+      ],
+      "answer": 0,
+      "explain": "Absolutely! من تعابير الموافقة."
+    },
+    {
+      "emoji": "🙅",
+      "q": "To disagree politely, you say:\nللمخالفة بأدب تقول:",
+      "choices": [
+        "I'm afraid I can't agree with you.",
+        "That's nonsense!",
+        "You are wrong, stupid!",
+        "Shut up!"
+      ],
+      "answer": 0,
+      "explain": "I'm afraid I can't agree with you. صيغة مهذبة للمخالفة."
+    },
+    {
+      "emoji": "📚",
+      "q": "\"Difference\" means:\nمعنى كلمة Difference:",
+      "choices": [
+        "اتفاق",
+        "مدرسة",
+        "فرق",
+        "عمل"
+      ],
+      "answer": 2,
+      "explain": "Difference = فرق."
+    },
+    {
+      "emoji": "💬",
+      "q": "Moussa says: \"Nonsense!\" This shows that he:\nقال موسى: هراء! هذا يدل على أنه:",
+      "choices": [
+        "greets Ahmed",
+        "disagrees",
+        "asks a question",
+        "agrees"
+      ],
+      "answer": 1,
+      "explain": "Nonsense! تعبير عن المخالفة."
+    },
+    {
+      "emoji": "🏙️",
+      "q": "A: Nouadhibou is a big city. B: ___. It's not that big.\nأ: نواذيبو مدينة كبيرة. ب: ___ ليست بهذه الكبر.",
+      "choices": [
+        "You're right",
+        "I don't think so",
+        "Very much so",
+        "Absolutely"
+      ],
+      "answer": 1,
+      "explain": "ب يخالف، إذن: I don't think so."
+    },
+    {
+      "emoji": "😊",
+      "q": "A: It's a very nice city. B: ___ (B agrees)\nأ: إنها مدينة جميلة جدا. ب: ___ (ب يوافق)",
+      "choices": [
+        "You're right.",
+        "Nonsense!",
+        "I don't think so.",
+        "You are mistaken."
+      ],
+      "answer": 0,
+      "explain": "الموافقة: You're right."
+    },
+    {
+      "emoji": "👫",
+      "q": "Informal expressions like \"nonsense\" are used:\nالتعابير غير الرسمية مثل nonsense تستعمل:",
+      "choices": [
+        "between friends",
+        "with strangers",
+        "with teachers in class",
+        "in formal letters"
+      ],
+      "answer": 0,
+      "explain": "تستعمل بين الأصدقاء فقط."
+    },
+    {
+      "emoji": "🎓",
+      "q": "Ahmed studies at:\nأحمد يدرس في:",
+      "choices": [
+        "the University of Cairo",
+        "the University of Nouakchott",
+        "a school in Kiffa",
+        "a college in Nouadhibou"
+      ],
+      "answer": 1,
+      "explain": "أحمد يدرس في جامعة نواكشوط."
+    },
+    {
+      "emoji": "👨‍👧",
+      "q": "Moussa believes that girls:\nموسى يعتقد أن البنات:",
+      "choices": [
+        "should travel abroad",
+        "should be teachers",
+        "should not go to school",
+        "should study and work"
+      ],
+      "answer": 2,
+      "explain": "موسى يعتقد أنه لا ينبغي للبنات الذهاب إلى المدرسة."
+    },
+    {
+      "emoji": "⚖️",
+      "q": "Ahmed says there is no difference between:\nأحمد يقول إنه لا فرق بين:",
+      "choices": [
+        "a man and a woman",
+        "today and yesterday",
+        "school and work",
+        "the city and the village"
+      ],
+      "answer": 0,
+      "explain": "لا فرق بين الرجل والمرأة."
+    },
+    {
+      "emoji": "🗣️",
+      "q": "\"When it comes to working, they are the same.\" means:\nمعنى الجملة:",
+      "choices": [
+        "هم مختلفون تماما في العمل",
+        "العمل صعب على الجميع",
+        "عندما يتعلق الأمر بالعمل فهم متساوون",
+        "لا أحد يعمل هناك"
+      ],
+      "answer": 2,
+      "explain": "When it comes to = عندما يتعلق الأمر بـ."
+    },
+    {
+      "emoji": "🔊",
+      "q": "Which is an agreeing expression?\nأي عبارة تعبر عن الموافقة؟",
+      "choices": [
+        "Nonsense.",
+        "Very much so.",
+        "That's stupid.",
+        "You are mistaken."
+      ],
+      "answer": 1,
+      "explain": "Very much so = كثيرا جدا (موافقة)."
+    },
+    {
+      "emoji": "🔇",
+      "q": "Which is a disagreeing expression?\nأي عبارة تعبر عن المخالفة؟",
+      "choices": [
+        "You are right.",
+        "Absolutely.",
+        "Definitely.",
+        "Sorry, I can't go along with you on that."
+      ],
+      "answer": 3,
+      "explain": "آسف، لا أستطيع أن أوافقك على ذلك."
+    },
+    {
+      "emoji": "📝",
+      "q": "\"Unfortunately\" means:\nمعنى كلمة Unfortunately:",
+      "choices": [
+        "للأسف",
+        "لحسن الحظ",
+        "أحيانا",
+        "بالتأكيد"
+      ],
+      "answer": 0,
+      "explain": "Unfortunately = للأسف."
+    },
+    {
+      "emoji": "✅",
+      "q": "\"Absolutely\" means:\nمعنى كلمة Absolutely:",
+      "choices": [
+        "ربما",
+        "أبدا",
+        "بالتأكيد",
+        "للأسف"
+      ],
+      "answer": 2,
+      "explain": "Absolutely = بالتأكيد."
+    },
+    {
+      "emoji": "🧒",
+      "q": "Moussa calls Ahmed:\nموسى ينادي أحمد بـ:",
+      "choices": [
+        "My teacher",
+        "My uncle",
+        "My friend",
+        "My son"
+      ],
+      "answer": 3,
+      "explain": "قال: My son = يا بني."
+    },
+    {
+      "emoji": "🚫",
+      "q": "\"That's stupid.\" is:\nعبارة That's stupid هي:",
+      "choices": [
+        "a greeting",
+        "a question",
+        "a polite way to agree",
+        "an informal, impolite way to disagree"
+      ],
+      "answer": 3,
+      "explain": "طريقة غير مهذبة للمخالفة، تستعمل بين الأصدقاء فقط."
+    },
+    {
+      "emoji": "🤔",
+      "q": "\"I don't think so\" means:\nمعنى I don't think so:",
+      "choices": [
+        "أنت على حق",
+        "بالتأكيد",
+        "أوافقك تماما",
+        "لا أظن ذلك"
+      ],
+      "answer": 3,
+      "explain": "I don't think so = لا أظن ذلك (مخالفة)."
+    },
+    {
+      "emoji": "📌",
+      "q": "\"Should\" means:\nمعنى كلمة Should:",
+      "choices": [
+        "ربما لاحقا",
+        "ينبغي",
+        "لا يجب أبدا",
+        "لأن"
+      ],
+      "answer": 1,
+      "explain": "Should = ينبغي."
+    },
+    {
+      "emoji": "📖",
+      "q": "Ahmed wants to convince his uncle to:\nأحمد يريد أن يقنع عمه بـ:",
+      "choices": [
+        "leaving Nouakchott",
+        "stopping work",
+        "sending his daughters to school",
+        "learning English"
+      ],
+      "answer": 2,
+      "explain": "يريد إقناعه بإرسال بناته إلى المدرسة."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
