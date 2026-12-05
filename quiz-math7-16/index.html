@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: الكتابة في أساس n (base n) — حسابيات السنة السابعة (باك C) (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الحسابيات 7C، الدرس 16: الكتابة في أساس n</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions":   [
+    {
+      "emoji": "📖",
+      "q": "En base 10, on utilise… chiffres.\nفي الأساس 10 نستعمل … أرقام.",
+      "choices": [
+        "10",
+        "5",
+        "2",
+        "100"
+      ],
+      "answer": 0,
+      "explain": "في الأساس 10: عشرة أرقام، من 0 إلى 9."
+    },
+    {
+      "emoji": "📖",
+      "q": "En base 10, chaque rang est…\nفي الأساس 10، كل رتبة هي…",
+      "choices": [
+        "رقم واحد",
+        "عدد زوجي",
+        "قوة لـ 10",
+        "عدد أولي"
+      ],
+      "answer": 2,
+      "explain": "الرتب: وحدات (10⁰)، عشرات (10¹)، مئات (10²)…"
+    },
+    {
+      "emoji": "🔑",
+      "q": "On peut choisir une autre base…\nيمكن اختيار أساس آخر…",
+      "choices": [
+        "n",
+        "100 فقط",
+        "2 فقط",
+        "10 فقط"
+      ],
+      "answer": 0,
+      "explain": "يمكن الكتابة في أي أساس n."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Écrire 53 en base 5 : on divise 53 par…\nلكتابة 53 في الأساس 5 نقسمها على…",
+      "choices": [
+        "10",
+        "3",
+        "25",
+        "5"
+      ],
+      "answer": 2,
+      "explain": "25 = 5² أكبر قوة لـ 5 لا تتجاوز 53."
+    },
+    {
+      "emoji": "🧮",
+      "q": "53 = 2 × 25 + ?\n53 = 2 × 25 + ؟",
+      "choices": [
+        "3",
+        "13",
+        "5",
+        "0"
+      ],
+      "answer": 0,
+      "explain": "53 = 2 × 25 + 3."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Donc 53 en base 5 s'écrit…\nإذن 53 في الأساس 5 تكتب…",
+      "choices": [
+        "(203)₅",
+        "(53)₅",
+        "(230)₅",
+        "(302)₅"
+      ],
+      "answer": 0,
+      "explain": "53 = (203)₅: 2 في رتبة 25، و0 في رتبة 5، و3 وحدات."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Vérifie : (203)₅ = 2×25 + 0×5 + 3 = ?\nتحقق: (203)₅ = ؟",
+      "choices": [
+        "53",
+        "50",
+        "23",
+        "203"
+      ],
+      "answer": 0,
+      "explain": "2×25 = 50، و50 + 0 + 3 = 53. ✓"
+    },
+    {
+      "emoji": "🔑",
+      "q": "La méthode rapide :\nالطريقة السريعة:",
+      "choices": [
+        "الضرب المتتالي في الأساس",
+        "التخمين",
+        "الجمع المتتالي",
+        "قسمات متتالية على الأساس"
+      ],
+      "answer": 3,
+      "explain": "نقسم على الأساس مرارا ونحتفظ بالبواقي."
+    },
+    {
+      "emoji": "🧮",
+      "q": "53 en base 2 : première division, 53 = 2 × 26 + ?\n53 في الأساس 2: 53 = 2 × 26 + ؟",
+      "choices": [
+        "2",
+        "26",
+        "1",
+        "0"
+      ],
+      "answer": 2,
+      "explain": "53 = 2 × 26 + 1: أول باق هو 1."
+    },
+    {
+      "emoji": "🔑",
+      "q": "On lit les restes…\nنقرأ البواقي…",
+      "choices": [
+        "بالترتيب نفسه",
+        "عشوائيا",
+        "من الأسفل إلى الأعلى",
+        "من الأعلى إلى الأسفل"
+      ],
+      "answer": 2,
+      "explain": "بعد القسمات المتتالية نقرأ البواقي من الأسفل إلى الأعلى."
+    },
+    {
+      "emoji": "🧮",
+      "q": "53 en base 2 = ?\n53 في الأساس 2 = ؟",
+      "choices": [
+        "(11011)₂",
+        "(111010)₂",
+        "(101011)₂",
+        "(110101)₂"
+      ],
+      "answer": 3,
+      "explain": "53 = (110101)₂."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Vérifie : 32 + 16 + 4 + 1 = ?\nتحقق: 32 + 16 + 4 + 1 = ؟",
+      "choices": [
+        "53",
+        "52",
+        "63",
+        "54"
+      ],
+      "answer": 0,
+      "explain": "32 + 16 = 48، +4 = 52، +1 = 53. ✓"
+    },
+    {
+      "emoji": "🧮",
+      "q": "(101)₂ en base 10 = ?\n(101)₂ في الأساس 10 = ؟",
+      "choices": [
+        "3",
+        "5",
+        "101",
+        "6"
+      ],
+      "answer": 1,
+      "explain": "(101)₂ = 4 + 0 + 1 = 5."
+    },
+    {
+      "emoji": "🧮",
+      "q": "(12)₅ en base 10 = ?\n(12)₅ في الأساس 10 = ؟",
+      "choices": [
+        "25",
+        "12",
+        "6",
+        "7"
+      ],
+      "answer": 3,
+      "explain": "(12)₅ = 1×5 + 2 = 7."
+    },
+    {
+      "emoji": "📖",
+      "q": "En base 2, quels chiffres ?\nفي الأساس 2، ما هي الأرقام المستعملة؟",
+      "choices": [
+        "من 0 إلى 2",
+        "من 0 إلى 9",
+        "0 و1 فقط",
+        "1 و2"
+      ],
+      "answer": 2,
+      "explain": "في الأساس 2: الرقمان 0 و1 فقط."
+    },
+    {
+      "emoji": "📖",
+      "q": "En base 5, quels chiffres ?\nفي الأساس 5، الأرقام المستعملة هي…",
+      "choices": [
+        "من 0 إلى 5",
+        "من 0 إلى 4",
+        "0 و5",
+        "من 1 إلى 5"
+      ],
+      "answer": 1,
+      "explain": "في الأساس 5: الأرقام 0، 1، 2، 3، 4."
+    },
+    {
+      "emoji": "⚠️",
+      "q": "Le chiffre 5 existe-t-il en base 5 ?\nهل يوجد الرقم 5 في الأساس 5؟",
+      "choices": [
+        "فقط في النهاية",
+        "لا: الأرقام أصغر من الأساس",
+        "نعم",
+        "نعم، مرة واحدة"
+      ],
+      "answer": 1,
+      "explain": "في أساس n كل رقم أصغر من n: لا رقم 5 في الأساس 5."
+    },
+    {
+      "emoji": "🧮",
+      "q": "10 en base 2 = ?\n10 في الأساس 2 = ؟",
+      "choices": [
+        "(101)₂",
+        "(1100)₂",
+        "(1001)₂",
+        "(1010)₂"
+      ],
+      "answer": 3,
+      "explain": "10 = 8 + 2 = (1010)₂."
+    },
+    {
+      "emoji": "🧮",
+      "q": "(1000)₂ en base 10 = ?\n(1000)₂ في الأساس 10 = ؟",
+      "choices": [
+        "8",
+        "1000",
+        "16",
+        "4"
+      ],
+      "answer": 0,
+      "explain": "(1000)₂ = 2³ = 8."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Dans les divisions successives, les restes sont toujours…\nفي القسمات المتتالية، البواقي دائما…",
+      "choices": [
+        "تساوي n",
+        "أصغر من الأساس n",
+        "سالبة",
+        "أكبر من n"
+      ],
+      "answer": 1,
+      "explain": "كل باق أصغر تماما من الأساس n: لهذا تصبح أرقام الكتابة."
+    }
+  ]
+
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>

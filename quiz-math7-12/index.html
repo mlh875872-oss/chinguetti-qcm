@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: مبرهنة غاوس (théorème de Gauss) — حسابيات السنة السابعة (باك C) (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الحسابيات 7C، الدرس 12: مبرهنة غاوس</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions":   [
+    {
+      "emoji": "📖",
+      "q": "Le théorème porte le nom de…\nتحمل المبرهنة اسم…",
+      "choices": [
+        "فيثاغورس",
+        "غاوس (Gauss)",
+        "بيزو (Bézout)",
+        "إقليدس"
+      ],
+      "answer": 1,
+      "explain": "مبرهنة غاوس: théorème de Gauss."
+    },
+    {
+      "emoji": "📖",
+      "q": "Les trois entiers du théorème sont…\nالأعداد الصحيحة الثلاثة في المبرهنة هي…",
+      "choices": [
+        "x وy فقط",
+        "a وb فقط",
+        "p وq وr",
+        "a وb وc"
+      ],
+      "answer": 3,
+      "explain": "نأخذ ثلاثة أعداد صحيحة: a وb وc."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Première hypothèse : c divise…\nالفرضية الأولى: c يقسم…",
+      "choices": [
+        "b فقط",
+        "a × b",
+        "a + b",
+        "a − b"
+      ],
+      "answer": 1,
+      "explain": "نفرض أن c يقسم الجداء a × b."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Deuxième hypothèse : a et c sont…\nالفرضية الثانية: a وc…",
+      "choices": [
+        "زوجيان",
+        "أوليان كل واحد",
+        "أوليان فيما بينهما",
+        "متساويان"
+      ],
+      "answer": 2,
+      "explain": "a وc أوليان فيما بينهما: لا قاسم مشتركا غير 1."
+    },
+    {
+      "emoji": "🎯",
+      "q": "La conclusion du théorème : c divise…\nنتيجة المبرهنة: c يقسم…",
+      "choices": [
+        "a",
+        "a × b",
+        "c",
+        "b"
+      ],
+      "answer": 3,
+      "explain": "إذا كان c يقسم a×b وكان أوليا مع a، فإن c يقسم b."
+    },
+    {
+      "emoji": "📖",
+      "q": "« a et c premiers entre eux » veut dire PGCD(a ; c) = ?\n«a وc أوليان فيما بينهما» تعني PGCD = ؟",
+      "choices": [
+        "a",
+        "c",
+        "0",
+        "1"
+      ],
+      "answer": 3,
+      "explain": "أوليان فيما بينهما: PGCD(a ; c) = 1."
+    },
+    {
+      "emoji": "🔑",
+      "q": "La preuve utilise le théorème de…\nالبرهان يستعمل مبرهنة…",
+      "choices": [
+        "فيثاغورس",
+        "طالس",
+        "بيزو (Bézout)",
+        "إقليدس فقط"
+      ],
+      "answer": 2,
+      "explain": "نستعمل بيزو: توجد أعداد u وv بحيث a×u + c×v = 1."
+    },
+    {
+      "emoji": "📖",
+      "q": "Bézout donne deux entiers u et v avec…\nبيزو يعطي عددين u وv بحيث…",
+      "choices": [
+        "a + c = 1",
+        "a×u + c×v = 0",
+        "a×u + c×v = 1",
+        "u × v = 1"
+      ],
+      "answer": 2,
+      "explain": "لأن a وc أوليان فيما بينهما: a×u + c×v = 1."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Ensuite on multiplie les deux côtés par…\nثم نضرب الطرفين في…",
+      "choices": [
+        "u",
+        "b",
+        "c",
+        "a"
+      ],
+      "answer": 1,
+      "explain": "نضرب في b فنحصل على: a×b×u + c×b×v = b."
+    },
+    {
+      "emoji": "🧮",
+      "q": "On obtient…\nنحصل على…",
+      "choices": [
+        "a×b×u + c×b×v = b",
+        "c×v = b",
+        "a×u + c×v = b",
+        "a×b = b"
+      ],
+      "answer": 0,
+      "explain": "المساواة بعد الضرب في b: a×b×u + c×b×v = b."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Le terme a×b×u est un multiple de c parce que…\nالحد a×b×u مضاعف لـ c لأن…",
+      "choices": [
+        "u صغير",
+        "c يقسم a×b (فرضية)",
+        "b كبير",
+        "a أولي"
+      ],
+      "answer": 1,
+      "explain": "بما أن c يقسم a×b، فإنه يقسم a×b×u أيضا."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Le terme c×b×v est un multiple de c parce que…\nالحد c×b×v مضاعف لـ c لأن…",
+      "choices": [
+        "a يقسمه",
+        "b أولي",
+        "فيه العامل c ظاهرا",
+        "v سالب"
+      ],
+      "answer": 2,
+      "explain": "c×b×v فيه c عاملا: مضاعف لـ c بوضوح."
+    },
+    {
+      "emoji": "🎯",
+      "q": "b = somme de deux multiples de c, donc…\nb = مجموع مضاعفين لـ c، إذن…",
+      "choices": [
+        "c يقسم b",
+        "b = c",
+        "c لا يقسم b",
+        "b أولي"
+      ],
+      "answer": 0,
+      "explain": "مجموع مضاعفين لـ c هو مضاعف لـ c: إذن c يقسم b."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Exemple : 7 divise 6 × 14 et 7 est premier avec 6. Alors…\nمثال: 7 يقسم 6×14 و7 أولي مع 6. إذن…",
+      "choices": [
+        "7 = 6 + 1",
+        "7 يقسم 6",
+        "7 يقسم 14",
+        "7 لا يقسم شيئا"
+      ],
+      "answer": 2,
+      "explain": "حسب غاوس: 7 يقسم 14. وبالفعل 14 = 7 × 2. ✓"
+    },
+    {
+      "emoji": "⚠️",
+      "q": "6 divise 3 × 4 = 12, mais 6 ne divise ni 3 ni 4. Pourquoi Gauss ne s'applique pas ?\n6 يقسم 3×4=12 لكنه لا يقسم 3 ولا 4. لماذا لا تنطبق مبرهنة غاوس؟",
+      "choices": [
+        "لأن 6 ليس أوليا مع 3 (PGCD = 3)",
+        "تنطبق فعلا",
+        "لأن 4 زوجي",
+        "لأن 12 صغير"
+      ],
+      "answer": 0,
+      "explain": "شرط «أوليان فيما بينهما» غير متحقق: PGCD(6 ; 3) = 3 ≠ 1."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Application : a est premier avec b et avec c, donc a est premier avec…\nتطبيق: a أولي مع b ومع c، إذن a أولي مع…",
+      "choices": [
+        "b − c",
+        "b × c",
+        "a × c",
+        "b + c"
+      ],
+      "answer": 1,
+      "explain": "إذا كان a أوليا مع كل من b وc فهو أولي مع جدائهما b×c."
+    },
+    {
+      "emoji": "📖",
+      "q": "Preuve de l'application : d divise a et b×c ; d premier avec b, donc d divise…\nفي البرهان: d يقسم a وb×c، وd أولي مع b، إذن d يقسم…",
+      "choices": [
+        "1",
+        "c",
+        "a",
+        "b"
+      ],
+      "answer": 1,
+      "explain": "حسب غاوس: d يقسم b×c وأولي مع b، فيقسم c."
+    },
+    {
+      "emoji": "🧮",
+      "q": "d divise a et c, et a est premier avec c, donc d = ?\nd يقسم a وc معا، وa أولي مع c، إذن d = ؟",
+      "choices": [
+        "a × c",
+        "a",
+        "1",
+        "c"
+      ],
+      "answer": 2,
+      "explain": "القاسم المشترك الوحيد لعددين أوليين فيما بينهما هو 1."
+    },
+    {
+      "emoji": "🧮",
+      "q": "5 est premier avec 3 et avec 4, donc 5 est premier avec…\n5 أولي مع 3 ومع 4، إذن 5 أولي مع…",
+      "choices": [
+        "20",
+        "12",
+        "7",
+        "8"
+      ],
+      "answer": 1,
+      "explain": "5 أولي مع 3×4 = 12. تحقق: قواسم 5: 1،5؛ و12 لا يقسم على 5. ✓"
+    },
+    {
+      "emoji": "🎯",
+      "q": "À quoi sert le théorème de Gauss ?\nما فائدة مبرهنة غاوس؟",
+      "choices": [
+        "نقسم على صفر",
+        "ننقل القابلية للقسمة من a×b إلى b",
+        "نحسب PGCD",
+        "نفكك الأعداد"
+      ],
+      "answer": 1,
+      "explain": "غاوس: إذا قسم c العدد a×b وكان أوليا مع a، فالقسمة تنتقل إلى b."
+    }
+  ]
+
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
