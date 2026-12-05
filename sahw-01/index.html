@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM : سجود السهو — Leçon 1 : Les fondamentaux (20 questions)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">كل الاختبارات ←</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — سجود السهو من كتاب الأخضري : الدرس 1</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "Question",
+    "good": "✔ Bonne réponse, bravo !",
+    "bad": "✘ Mauvaise réponse, ce n'est pas grave !",
+    "next": "Question suivante",
+    "result": "Voir le résultat",
+    "restart": "Recommencer le test",
+    "m1": "Excellent ! Tu as maîtrisé toute la leçon 🎉",
+    "m2": "Très bien ! Revois les questions ratées.",
+    "m3": "Pas mal, re-regarde la vidéo puis réessaie.",
+    "m4": "Revois la leçon tranquillement puis réessaie.",
+    "praises": [
+      "Bravo ! 🎉",
+      "Exact ! 🌟",
+      "Excellent ! 👏",
+      "Bonne réponse ! ✨",
+      "برافو ! 🎈"
+    ],
+    "encourages": [
+      "Ce n'est pas grave, tu réussiras la prochaine fois 💪",
+      "Presque ! Souviens-toi bien de la leçon 🤗",
+      "Bonne tentative ! Lis bien l'explication 🌈"
+    ],
+    "tfTrue": "✅ Vrai",
+    "tfFalse": "❌ Faux",
+    "matchHint": "Touche un élément d'une colonne puis ce qui lui correspond dans l'autre colonne"
+  },
+  "questions": [
+    {
+      "emoji": "📖",
+      "q": "Que veut dire le mot « sahw » (سهو) ?",
+      "choices": [
+        "La concentration",
+        "L'oubli, la distraction",
+        "La récitation à voix haute",
+        "La prosternation"
+      ],
+      "answer": 1,
+      "explain": "Sahw veut dire l'oubli, la distraction."
+    },
+    {
+      "emoji": "🕌",
+      "q": "Selon le livre de l'Akhdari, les prosternations de l'oubli dans la prière sont…",
+      "choices": [
+        "une obligation (fard)",
+        "interdites",
+        "une sunna",
+        "une innovation"
+      ],
+      "answer": 2,
+      "explain": "Le livre dit : « وسجود السهو في الصلاة سنة » — c'est une sunna."
+    },
+    {
+      "emoji": "⚖️",
+      "type": "tf",
+      "q": "Celui qui délaisse les prosternations de l'oubli commet un péché et est puni.",
+      "answer": false,
+      "explain": "Faux : c'est une sunna. Celui qui les fait est récompensé, celui qui les délaisse n'est pas puni."
+    },
+    {
+      "emoji": "2️⃣",
+      "q": "L'oubli dans la prière est de deux sortes. Lesquelles ?",
+      "choices": [
+        "Le sommeil et la faim",
+        "Le manque (نقصان) et l'ajout (زيادة)",
+        "La voix haute et la voix basse",
+        "Le début et la fin de la prière"
+      ],
+      "answer": 1,
+      "explain": "Les deux sortes : نقصان (le manque) et زيادة (l'ajout)."
+    },
+    {
+      "emoji": "🧱",
+      "q": "Le نقصان (manque), c'est…",
+      "choices": [
+        "avoir ajouté quelque chose à la prière",
+        "avoir laissé quelque chose de la prière",
+        "avoir prié trop vite",
+        "avoir prié sans ablutions"
+      ],
+      "answer": 1,
+      "explain": "Le manque : tu as laissé quelque chose de ta prière."
+    },
+    {
+      "emoji": "➕",
+      "q": "La زيادة (ajout), c'est…",
+      "choices": [
+        "avoir laissé quelque chose de la prière",
+        "avoir récité la Fatiha",
+        "avoir ajouté quelque chose qui n'est pas de la prière",
+        "avoir pleuré dans la prière"
+      ],
+      "answer": 2,
+      "explain": "L'ajout : tu as ajouté quelque chose qui n'est pas de la prière."
+    },
+    {
+      "emoji": "⏪",
+      "q": "Pour le manque (نقصان), les deux prosternations se font…",
+      "choices": [
+        "avant le salam",
+        "après le salam",
+        "au milieu de la prière",
+        "le lendemain"
+      ],
+      "answer": 0,
+      "explain": "« فللنقصان سجدتان قبل السلام » : pour le manque, deux prosternations AVANT le salam."
+    },
+    {
+      "emoji": "⏩",
+      "q": "Pour l'ajout (زيادة), les deux prosternations se font…",
+      "choices": [
+        "avant le salam",
+        "après le salam",
+        "avant la prière",
+        "pendant le tashahhud"
+      ],
+      "answer": 1,
+      "explain": "« وللزيادة سجدتان بعد السلام » : pour l'ajout, deux prosternations APRÈS le salam."
+    },
+    {
+      "emoji": "🔀",
+      "type": "tf",
+      "q": "Les prosternations du manque (قبلي) se font après le salam.",
+      "answer": false,
+      "explain": "Faux : le قبلي se fait AVANT le salam. C'est le بعدي (pour l'ajout) qui se fait après."
+    },
+    {
+      "emoji": "🪑",
+      "q": "Le soudjoud qabli (avant le salam) se fait à quel moment exactement ?",
+      "choices": [
+        "avant le premier tashahhud",
+        "après avoir complété les deux tashahhuds",
+        "juste après la Fatiha",
+        "n'importe quand dans la prière"
+      ],
+      "answer": 1,
+      "explain": "Le livre dit : « بعد تمام التشهدين » — après avoir complété les deux tashahhuds."
+    },
+    {
+      "emoji": "🔁",
+      "q": "Après les deux prosternations du qabli (avant le salam), que fait-on ?",
+      "choices": [
+        "on se lève et on recommence la prière",
+        "on sort de la mosquée",
+        "on ajoute un autre tashahhud, puis on salue",
+        "on garde le silence"
+      ],
+      "answer": 2,
+      "explain": "« يزيد بعدهما تشهداً آخر » : on ajoute un autre tashahhud, puis on salue normalement."
+    },
+    {
+      "emoji": "🧩",
+      "q": "Quel est le bon ordre pour le soudjoud ba'di (après le salam) ?",
+      "choices": [
+        "tashahhud → salam → 2 sajdas → tashahhud → nouveau salam",
+        "2 sajdas → salam → fin",
+        "salam → 2 sajdas → fin sans tashahhud",
+        "tashahhud → 2 sajdas → salam → fin"
+      ],
+      "answer": 0,
+      "explain": "« يتشهد بعدها ويسلم تسليمة أخرى » : salam, 2 sajdas, tashahhud, puis un autre salam."
+    },
+    {
+      "emoji": "✅",
+      "type": "tf",
+      "q": "Après le soudjoud ba'di, on refait le tashahhud et un autre salam.",
+      "answer": true,
+      "explain": "Vrai : « يتشهد بعدها ويسلم تسليمة أخرى »."
+    },
+    {
+      "emoji": "⚖️",
+      "q": "Celui qui a à la fois laissé quelque chose ET ajouté quelque chose prosterne…",
+      "choices": [
+        "avant le salam",
+        "après le salam",
+        "avant et après le salam",
+        "il ne prosterne pas"
+      ],
+      "answer": 0,
+      "explain": "« ومن نقص وزاد سجد قبل السلام » : avant le salam. Le manque l'emporte."
+    },
+    {
+      "emoji": "🏆",
+      "type": "tf",
+      "q": "Quand il y a un manque et un ajout ensemble, c'est l'ajout qui l'emporte.",
+      "answer": false,
+      "explain": "Faux : c'est le manque qui l'emporte — on prosterne avant le salam."
+    },
+    {
+      "emoji": "🔗",
+      "type": "match",
+      "q": "Associe chaque cas au moment de ses prosternations :",
+      "pairs": [
+        {"a": "نقصان (manque)", "b": "avant le salam"},
+        {"a": "زيادة (ajout)", "b": "après le salam"},
+        {"a": "manque + ajout", "b": "avant le salam"}
+      ],
+      "explain": "Manque → avant ; ajout → après ; les deux → avant (le manque l'emporte)."
+    },
+    {
+      "emoji": "🚶",
+      "q": "Quel exemple d'ajout (زيادة) la leçon a-t-elle donné ?",
+      "choices": [
+        "celui qui ajoute une rak'a dans sa prière",
+        "celui qui récite la Fatiha",
+        "celui qui pleure dans la prière",
+        "celui qui s'assoit pour le tashahhud"
+      ],
+      "answer": 0,
+      "explain": "L'exemple du livre : celui qui ajoute une rak'a (ou deux) prosterne après le salam — détails dans la leçon 3."
+    },
+    {
+      "emoji": "2️⃣",
+      "q": "Combien de prosternations comporte le soudjoud as-sahw ?",
+      "choices": [
+        "une",
+        "deux",
+        "trois",
+        "quatre"
+      ],
+      "answer": 1,
+      "explain": "Toujours deux prosternations (سجدتان), avant ou après le salam selon le cas."
+    },
+    {
+      "emoji": "📚",
+      "q": "Quel livre cette série explique-t-elle ?",
+      "choices": [
+        "le Coran, sourate al-Fatiha",
+        "مختصر الأخضري — باب في السهو",
+        "les hadiths de al-Bukhari",
+        "un livre de grammaire"
+      ],
+      "answer": 1,
+      "explain": "La série explique le مختصر de l'imam al-Akhdari, chapitre باب في السهو, avec ses commentaires."
+    },
+    {
+      "emoji": "🌍",
+      "type": "tf",
+      "q": "Cette série suit le madhhab de l'imam Malik.",
+      "answer": true,
+      "explain": "Vrai : le مختصر الأخضري est un livre du madhhab malikite."
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
