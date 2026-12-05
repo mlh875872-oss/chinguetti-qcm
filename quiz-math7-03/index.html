@@ -1,293 +1,293 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختبار: خواص المضاعفات (multiples) — حسابيات السنة السابعة (باك C) (20 سؤالًا)</title>
-<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
-<link rel="stylesheet" href="../assets/style.css?v=4">
-<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+<title>Quiz : Les propriétés des multiples — Arithmétique Terminale C (20 questions)</title>
+<link rel="stylesheet" href="../assets/style7.css?v=1">
+<style>.question{white-space:pre-line}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a href="../">→ كل الاختبارات</a>
+    <a href="../">← Tous les quiz</a>
     <span class="qcount" id="count"></span>
   </div>
   <div class="progress"><div id="bar"></div></div>
   <div id="quiz"></div>
-  <p class="footer">أكاديمية لكويسي — الحسابيات 7C، الدرس 3: خواص المضاعفات</p>
+  <p class="footer">Académie Legweissi — Arithmétique 7C, Leçon 3 : propriétés des multiples</p>
 </div>
 <script>
 window.QUIZ_DATA = {
-  "labels": {
-    "question": "السؤال",
-    "good": "✔ أحسنت! إجابة صحيحة",
-    "bad": "✘ إجابة خاطئة، لا بأس!",
-    "next": "السؤال التالي",
-    "result": "عرض النتيجة",
-    "restart": "إعادة الاختبار",
-    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
-    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
-    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
-    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+"labels": {
+    "question": "Question",
+    "good": "\u2714 Bonne r\u00e9ponse !",
+    "bad": "\u2718 Mauvaise r\u00e9ponse, ce n'est pas grave !",
+    "next": "Question suivante",
+    "result": "Voir le r\u00e9sultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Excellent ! Tu ma\u00eetrises toute la le\u00e7on \ud83c\udf89",
+    "m2": "Tr\u00e8s bien ! Revois les questions rat\u00e9es.",
+    "m3": "Pas mal, regarde de nouveau la le\u00e7on puis r\u00e9essaie.",
+    "m4": "Revois la le\u00e7on avec ton professeur puis r\u00e9essaie.",
     "praises": [
-      "أحسنت يا بطل! 🎉",
-      "رائع! إجابة صحيحة 🌟",
-      "ممتاز! 👏",
-      "صحيح! أنت ذكي ✨",
-      "برافو عليك! 🎈"
+      "Bravo ! \ud83c\udf89",
+      "Excellent ! \ud83c\udf1f",
+      "Bonne r\u00e9ponse ! \ud83d\udc4f",
+      "C'est juste ! \u2728",
+      "Super ! \ud83c\udf88"
     ],
     "encourages": [
-      "لا بأس! ستنجح في المرة القادمة 💪",
-      "قريب! تذكر الدرس جيدا 🤗",
-      "محاولة جيدة! راجع التفسير 🌈"
+      "Pas grave ! Tu y arriveras \ud83d\udcaa",
+      "Presque ! Revois la le\u00e7on \ud83e\udd17",
+      "Bien essay\u00e9 ! Lis l'explication \ud83c\udf08"
     ],
-    "tfTrue": "✅ صح",
-    "tfFalse": "❌ خطأ",
-    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
-    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+    "tfTrue": "\u2705 Vrai",
+    "tfFalse": "\u274c Faux",
+    "tapHint": "Touche le bon endroit \ud83d\udc46",
+    "matchHint": "Touche un \u00e9l\u00e9ment d'une colonne puis celui qui correspond dans l'autre"
   },
-  "questions":   [
+  
+"questions":   [
     {
       "emoji": "📖",
-      "q": "Sur la droite, les multiples de 4 apparaissent…\nعلى المستقيم العددي، مضاعفات 4 نجدها…",
+      "q": "Sur la droite graduée, les multiples de 4 apparaissent…",
       "choices": [
-        "بشكل عشوائي",
-        "كل 10 وحدات",
-        "كل وحدتين",
-        "كل 4 وحدات"
+        "toutes les 10 unités",
+        "au hasard",
+        "toutes les 4 unités",
+        "toutes les 2 unités"
+      ],
+      "answer": 2,
+      "explain": "Les multiples de 4 : toutes les quatre unités : 0, 4, 8, 12…"
+    },
+    {
+      "emoji": "🔑",
+      "q": "L'opposé d'un multiple de 4 est…",
+      "choices": [
+        "aussi un multiple de 4",
+        "un multiple de 2 seulement",
+        "un nombre premier",
+        "jamais un multiple"
+      ],
+      "answer": 0,
+      "explain": "Si 8 est un multiple de 4, alors −8 aussi."
+    },
+    {
+      "emoji": "🧮",
+      "q": "8 et −8 sont…",
+      "choices": [
+        "seul −8 est un multiple",
+        "tous les deux des multiples de 4",
+        "aucun des deux",
+        "seul 8 est un multiple"
+      ],
+      "answer": 1,
+      "explain": "8 = 2 × 4 et −8 = (−2) × 4 : tous les deux sont des multiples de 4."
+    },
+    {
+      "emoji": "🔑",
+      "q": "La somme de deux multiples de 4 est…",
+      "choices": [
+        "jamais un multiple",
+        "un nombre impair",
+        "seulement parfois",
+        "un multiple de 4"
       ],
       "answer": 3,
-      "explain": "مضاعفات 4: كل أربع وحدات: 0، 4، 8، 12…"
+      "explain": "La somme de deux multiples d'un nombre est un multiple de ce nombre."
+    },
+    {
+      "emoji": "🧮",
+      "q": "8 + 12 = 20 : que montre cet exemple ?",
+      "choices": [
+        "La somme de deux multiples de 4 est un multiple de 4",
+        "4 ne divise que 8",
+        "20 est impair",
+        "8 est plus petit que 12"
+      ],
+      "answer": 0,
+      "explain": "8 et 12 sont des multiples de 4, et leur somme 20 = 5 × 4 est un multiple de 4."
     },
     {
       "emoji": "🔑",
-      "q": "L'opposé d'un multiple de 4 est…\nمعاكس مضاعف للعدد 4 هو…",
+      "q": "La différence de deux multiples de 4 est…",
       "choices": [
-        "ليس مضاعفا أبدا",
-        "مضاعف لـ 2 فقط",
-        "أيضا مضاعف لـ 4",
-        "عدد أولي"
+        "jamais un multiple",
+        "toujours négative",
+        "un multiple de 4 aussi",
+        "toujours zéro"
       ],
       "answer": 2,
-      "explain": "إذا كان 8 مضاعفا لـ 4 فـ −8 أيضا."
+      "explain": "Exemple : 12 − 8 = 4, qui est un multiple de 4."
     },
     {
       "emoji": "🧮",
-      "q": "8 et −8 sont…\n8 و−8 هما…",
+      "q": "12 − 8 = 4 : cet exemple montre…",
       "choices": [
-        "فقط −8 مضاعف",
-        "كلاهما مضاعف لـ 4",
-        "فقط 8 مضاعف",
-        "لا أحدهما"
+        "que la différence de deux multiples de 4 est un multiple de 4",
+        "que 4 est premier",
+        "que 8 est plus grand que 12",
+        "que la soustraction est interdite"
       ],
-      "answer": 1,
-      "explain": "8 = 2 × 4 و−8 = (−2) × 4: كلاهما مضاعف لـ 4."
+      "answer": 0,
+      "explain": "La différence de deux multiples de 4 est un multiple de 4."
     },
     {
       "emoji": "🔑",
-      "q": "La somme de deux multiples de 4 est…\nمجموع مضاعفين للعدد 4 هو…",
+      "q": "Un multiple de 4 multiplié par n'importe quel entier donne…",
       "choices": [
-        "مضاعف لـ 4",
-        "ليس مضاعفا أبدا",
-        "عدد فردي",
-        "أحيانا فقط"
+        "un multiple de 4",
+        "une fraction",
+        "un nombre premier",
+        "un multiple de 3"
       ],
       "answer": 0,
-      "explain": "مجموع مضاعفين لعدد ما هو مضاعف له."
+      "explain": "8 × 3 = 24 = 6 × 4 : ça reste un multiple de 4."
     },
     {
       "emoji": "🧮",
-      "q": "8 + 12 = 20 : que montre cet exemple ?\n8 + 12 = 20: ماذا يبين هذا المثال؟",
+      "q": "8 × 3 = 24 : pourquoi 24 est-il un multiple de 4 ?",
       "choices": [
-        "مجموع مضاعفين لـ 4 هو مضاعف لـ 4",
-        "4 قاسم لـ 8 فقط",
-        "20 عدد فردي",
-        "8 أصغر من 12"
+        "Parce que 24 = 6 × 4",
+        "Parce que 3 × 8 = 24 seulement",
+        "Parce que 24 est plus grand que 8",
+        "Parce que 24 est pair seulement"
       ],
       "answer": 0,
-      "explain": "8 و12 مضاعفان لـ 4، ومجموعهما 20 = 5 × 4 مضاعف لـ 4."
-    },
-    {
-      "emoji": "🔑",
-      "q": "La différence de deux multiples de 4 est…\nالفرق بين مضاعفين للعدد 4 هو…",
-      "choices": [
-        "مضاعف لـ 4 أيضا",
-        "ليس مضاعفا أبدا",
-        "عدد سالب دائما",
-        "صفر دائما"
-      ],
-      "answer": 0,
-      "explain": "مثال: 12 − 8 = 4، وهو مضاعف لـ 4."
-    },
-    {
-      "emoji": "🧮",
-      "q": "12 − 8 = 4 : cet exemple montre…\n12 − 8 = 4: يبين هذا المثال…",
-      "choices": [
-        "أن 4 عدد أولي",
-        "أن الفرق بين مضاعفين لـ 4 مضاعف لـ 4",
-        "أن الطرح ممنوع",
-        "أن 8 أكبر من 12"
-      ],
-      "answer": 1,
-      "explain": "الفرق بين مضاعفين لـ 4 هو مضاعف لـ 4."
-    },
-    {
-      "emoji": "🔑",
-      "q": "Un multiple de 4 multiplié par n'importe quel entier donne…\nجداء مضاعف لـ 4 في أي عدد صحيح يعطي…",
-      "choices": [
-        "عددا أوليا",
-        "مضاعفا لـ 4",
-        "كسرا",
-        "مضاعفا لـ 3"
-      ],
-      "answer": 1,
-      "explain": "8 × 3 = 24 = 6 × 4: يبقى مضاعفا لـ 4."
-    },
-    {
-      "emoji": "🧮",
-      "q": "8 × 3 = 24 : pourquoi 24 est-il un multiple de 4 ?\n8 × 3 = 24: لماذا 24 مضاعف لـ 4؟",
-      "choices": [
-        "لأن 24 زوجي فقط",
-        "لأن 3 × 8 = 24 فقط",
-        "لأن 24 = 6 × 4",
-        "لأن 24 أكبر من 8"
-      ],
-      "answer": 2,
-      "explain": "24 = 6 × 4 بالضبط."
+      "explain": "24 = 6 × 4 exactement."
     },
     {
       "emoji": "📖",
-      "q": "Pourquoi la somme marche : 8 = 2 × 4 et 12 = 3 × 4, donc 8 + 12 = ?\nلماذا ينجح الجمع: 8 = 2 × 4 و12 = 3 × 4، إذن 8 + 12 = ؟",
+      "q": "Pourquoi la somme marche : 8 = 2 × 4 et 12 = 3 × 4, donc 8 + 12 = ?",
       "choices": [
         "2 × 3 + 4",
-        "(2 + 3) × 4",
         "8 × 12",
+        "(2 + 3) × 4",
         "(2 × 3) × 4"
       ],
-      "answer": 1,
-      "explain": "نخرج العامل 4: 8 + 12 = (2 + 3) × 4 = 5 × 4 = 20."
+      "answer": 2,
+      "explain": "On met 4 en facteur : 8 + 12 = (2 + 3) × 4 = 5 × 4 = 20."
     },
     {
       "emoji": "📖",
-      "q": "« On met le facteur 4 en évidence » veut dire…\n«نخرج العامل 4» تعني…",
+      "q": "« On met le facteur 4 en évidence » veut dire…",
       "choices": [
-        "نضيف 4 للطرفين",
-        "نكتب المجموع على شكل عدد × 4",
-        "نقسم على 2",
-        "نحذف العدد 4"
+        "on supprime le 4",
+        "on divise par 2",
+        "on ajoute 4 aux deux côtés",
+        "on écrit la somme sous la forme nombre × 4"
       ],
-      "answer": 1,
-      "explain": "إخراج العامل المشترك 4 يبين أن الناتج مضاعف لـ 4."
+      "answer": 3,
+      "explain": "Mettre le facteur commun 4 en évidence montre que le résultat est un multiple de 4."
     },
     {
       "emoji": "🧮",
-      "q": "7 × 2 + 7 × 3 = ?\n7 × 2 + 7 × 3 = ؟",
+      "q": "7 × 2 + 7 × 3 = ?",
       "choices": [
+        "7 × 2 × 3 = 42",
         "7 + 2 + 3 = 12",
         "14 + 3 = 17",
-        "7 × 2 × 3 = 42",
         "7 × (2 + 3) = 35"
       ],
       "answer": 3,
-      "explain": "نخرج العامل 7: 7 × 5 = 35."
+      "explain": "On met 7 en facteur : 7 × 5 = 35."
     },
     {
       "emoji": "🧮",
-      "q": "Deux multiples de 6 additionnés donnent un multiple de…\nمجموع مضاعفين للعدد 6 هو مضاعف لـ…",
+      "q": "Deux multiples de 6 additionnés donnent un multiple de…",
       "choices": [
-        "6",
-        "12 فقط",
-        "2 فقط",
-        "3 فقط"
-      ],
-      "answer": 0,
-      "explain": "القاعدة عامة: مجموع مضاعفين لعدد ما مضاعف له. مثال: 12 + 18 = 30 = 5 × 6."
-    },
-    {
-      "emoji": "🧮",
-      "q": "9 + 15 est-il un multiple de 3 ?\nهل 9 + 15 مضاعف لـ 3؟",
-      "choices": [
-        "نعم: 9 = 3 × 3 و 15 = 3 × 5",
-        "لا",
-        "نعم: لأن 24 زوجي",
-        "لا، لأن 9 فردي"
-      ],
-      "answer": 0,
-      "explain": "9 + 15 = 24 = 3 × 8: مضاعف لـ 3."
-    },
-    {
-      "emoji": "🧮",
-      "q": "9 + 14 est-il un multiple de 3 ?\nهل 9 + 14 مضاعف لـ 3؟",
-      "choices": [
-        "نعم: 9 مضاعف لـ 3 يكفي",
-        "نعم دائما",
-        "لا نستطيع المعرفة",
-        "لا: 14 ليس مضاعفا لـ 3 والمجموع 23 ليس مضاعفا"
+        "12 seulement",
+        "3 seulement",
+        "2 seulement",
+        "6"
       ],
       "answer": 3,
-      "explain": "23 = 3 × 7 + 2: ليس مضاعفا لـ 3."
+      "explain": "La règle est générale : la somme de deux multiples d'un nombre est un multiple de ce nombre. Exemple : 12 + 18 = 30 = 5 × 6."
+    },
+    {
+      "emoji": "🧮",
+      "q": "9 + 15 est-il un multiple de 3 ?",
+      "choices": [
+        "Oui : 9 = 3 × 3 et 15 = 3 × 5",
+        "Oui : car 24 est pair",
+        "Non, car 9 est impair",
+        "Non"
+      ],
+      "answer": 0,
+      "explain": "9 + 15 = 24 = 3 × 8 : c'est un multiple de 3."
+    },
+    {
+      "emoji": "🧮",
+      "q": "9 + 14 est-il un multiple de 3 ?",
+      "choices": [
+        "On ne peut pas savoir",
+        "Oui : 9 est un multiple de 3, ça suffit",
+        "Oui, toujours",
+        "Non : 14 n'est pas un multiple de 3 et la somme 23 non plus"
+      ],
+      "answer": 3,
+      "explain": "23 = 3 × 7 + 2 : ce n'est pas un multiple de 3."
     },
     {
       "emoji": "🔑",
-      "q": "Les diviseurs d'un entier viennent…\nقواسم العدد الصحيح تأتي…",
+      "q": "Les diviseurs d'un entier viennent…",
       "choices": [
-        "سالبة فقط",
-        "بالأزواج: الموجبة ومعاكساتها",
-        "فردية فقط",
-        "موجبة فقط"
+        "impairs seulement",
+        "par paires : les positifs et leurs opposés",
+        "positifs seulement",
+        "négatifs seulement"
       ],
       "answer": 1,
-      "explain": "القواسم: الموجبة ومعاكساتها السالبة."
+      "explain": "Les diviseurs : les positifs et leurs opposés négatifs."
     },
     {
       "emoji": "🧮",
-      "q": "Les diviseurs positifs de 6 sont…\nالقواسم الموجبة للعدد 6 هي…",
+      "q": "Les diviseurs positifs de 6 sont…",
       "choices": [
-        "1، 6 فقط",
-        "1، 2، 3، 6",
-        "2، 3 فقط",
-        "1، 2، 3، 4، 6"
+        "1, 2, 3, 6",
+        "1 et 6 seulement",
+        "2 et 3 seulement",
+        "1, 2, 3, 4, 6"
       ],
-      "answer": 1,
-      "explain": "1 و2 و3 و6 كلها تقسم 6."
+      "answer": 0,
+      "explain": "1, 2, 3 et 6 divisent tous 6."
     },
     {
       "emoji": "🧮",
-      "q": "Tous les diviseurs de 6 sont…\nكل قواسم 6 هي…",
+      "q": "Tous les diviseurs de 6 sont…",
       "choices": [
-        "−1، −2، −3 فقط",
-        "1، 2، 3، 6 فقط",
-        "1، 2، 3، 6 ومعاكساتها",
-        "6 فقط"
+        "1, 2, 3, 6 et leurs opposés",
+        "−1, −2, −3 seulement",
+        "1, 2, 3, 6 seulement",
+        "6 seulement"
+      ],
+      "answer": 0,
+      "explain": "Les diviseurs de 6 : 1, 2, 3, 6 et −1, −2, −3, −6."
+    },
+    {
+      "emoji": "🧮",
+      "q": "4 est-il un diviseur de 6 ?",
+      "choices": [
+        "Oui : 4 est plus petit que 6",
+        "Non : 6 = 4 × 1 + 2",
+        "Oui",
+        "Oui : 6 est pair"
+      ],
+      "answer": 1,
+      "explain": "6 = 4 × 1 + 2 : il reste 2, donc 4 n'est pas un diviseur de 6."
+    },
+    {
+      "emoji": "🧮",
+      "q": "100 est-il un multiple de 4 ?",
+      "choices": [
+        "Oui : 100 = 20 × 4",
+        "Non : 100 finit par deux zéros",
+        "Oui : 100 = 25 × 4",
+        "Non"
       ],
       "answer": 2,
-      "explain": "قواسم 6: 1، 2، 3، 6 و −1، −2، −3، −6."
-    },
-    {
-      "emoji": "🧮",
-      "q": "4 est-il un diviseur de 6 ?\nهل 4 قاسم للعدد 6؟",
-      "choices": [
-        "نعم: 4 أصغر من 6",
-        "لا: 6 = 4 × 1 + 2",
-        "نعم: 6 زوجي",
-        "نعم"
-      ],
-      "answer": 1,
-      "explain": "6 = 4 × 1 + 2: يبقى 2، فليس قاسما."
-    },
-    {
-      "emoji": "🧮",
-      "q": "100 est-il un multiple de 4 ?\nهل 100 مضاعف للعدد 4؟",
-      "choices": [
-        "لا",
-        "لا: 100 ينتهي بصفرين",
-        "نعم: 100 = 25 × 4",
-        "نعم: 100 = 20 × 4"
-      ],
-      "answer": 2,
-      "explain": "100 = 25 × 4 بالضبط."
+      "explain": "100 = 25 × 4 exactement."
     }
   ]
 

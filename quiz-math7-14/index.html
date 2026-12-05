@@ -1,293 +1,293 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختبار: الاستدلال بالتراجع (récurrence) — حسابيات السنة السابعة (باك C) (20 سؤالًا)</title>
-<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
-<link rel="stylesheet" href="../assets/style.css?v=4">
-<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+<title>Quiz : Le raisonnement par récurrence — Arithmétique Terminale C (20 questions)</title>
+<link rel="stylesheet" href="../assets/style7.css?v=1">
+<style>.question{white-space:pre-line}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a href="../">→ كل الاختبارات</a>
+    <a href="../">← Tous les quiz</a>
     <span class="qcount" id="count"></span>
   </div>
   <div class="progress"><div id="bar"></div></div>
   <div id="quiz"></div>
-  <p class="footer">أكاديمية لكويسي — الحسابيات 7C، الدرس 14: الاستدلال بالتراجع</p>
+  <p class="footer">Académie Legweissi — Arithmétique 7C, Leçon 14 : le raisonnement par récurrence</p>
 </div>
 <script>
 window.QUIZ_DATA = {
-  "labels": {
-    "question": "السؤال",
-    "good": "✔ أحسنت! إجابة صحيحة",
-    "bad": "✘ إجابة خاطئة، لا بأس!",
-    "next": "السؤال التالي",
-    "result": "عرض النتيجة",
-    "restart": "إعادة الاختبار",
-    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
-    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
-    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
-    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+"labels": {
+    "question": "Question",
+    "good": "\u2714 Bonne r\u00e9ponse !",
+    "bad": "\u2718 Mauvaise r\u00e9ponse, ce n'est pas grave !",
+    "next": "Question suivante",
+    "result": "Voir le r\u00e9sultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Excellent ! Tu ma\u00eetrises toute la le\u00e7on \ud83c\udf89",
+    "m2": "Tr\u00e8s bien ! Revois les questions rat\u00e9es.",
+    "m3": "Pas mal, regarde de nouveau la le\u00e7on puis r\u00e9essaie.",
+    "m4": "Revois la le\u00e7on avec ton professeur puis r\u00e9essaie.",
     "praises": [
-      "أحسنت يا بطل! 🎉",
-      "رائع! إجابة صحيحة 🌟",
-      "ممتاز! 👏",
-      "صحيح! أنت ذكي ✨",
-      "برافو عليك! 🎈"
+      "Bravo ! \ud83c\udf89",
+      "Excellent ! \ud83c\udf1f",
+      "Bonne r\u00e9ponse ! \ud83d\udc4f",
+      "C'est juste ! \u2728",
+      "Super ! \ud83c\udf88"
     ],
     "encourages": [
-      "لا بأس! ستنجح في المرة القادمة 💪",
-      "قريب! تذكر الدرس جيدا 🤗",
-      "محاولة جيدة! راجع التفسير 🌈"
+      "Pas grave ! Tu y arriveras \ud83d\udcaa",
+      "Presque ! Revois la le\u00e7on \ud83e\udd17",
+      "Bien essay\u00e9 ! Lis l'explication \ud83c\udf08"
     ],
-    "tfTrue": "✅ صح",
-    "tfFalse": "❌ خطأ",
-    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
-    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+    "tfTrue": "\u2705 Vrai",
+    "tfFalse": "\u274c Faux",
+    "tapHint": "Touche le bon endroit \ud83d\udc46",
+    "matchHint": "Touche un \u00e9l\u00e9ment d'une colonne puis celui qui correspond dans l'autre"
   },
-  "questions":   [
+  
+"questions":   [
     {
       "emoji": "📖",
-      "q": "Pourquoi utilise-t-on la récurrence ?\nلماذا نستعمل الاستدلال بالتراجع؟",
+      "q": "Pourquoi utilise-t-on la récurrence ?",
       "choices": [
-        "لأن الكتاب يطلبه فقط",
-        "لا نستطيع تجربة كل الأعداد n واحدا واحدا",
-        "لأنه أسرع من الآلة",
-        "لأنه أسهل من الحساب"
-      ],
-      "answer": 1,
-      "explain": "الأعداد لا تنتهي، فلا يمكن تجربتها كلها: نحتاج برهانا."
-    },
-    {
-      "emoji": "📖",
-      "q": "L'image du cours :\nصورة الدرس التوضيحية:",
-      "choices": [
-        "قطار",
-        "سلم طويل",
-        "صف من أحجار الدومينو",
-        "سلسلة جبال"
-      ],
-      "answer": 2,
-      "explain": "مثل صف الدومينو: إذا سقط الأول وكل حجر يسقط الذي بعده، سقطت كل الأحجار."
-    },
-    {
-      "emoji": "🔑",
-      "q": "Les deux conditions des dominos :\nشرطا الدومينو:",
-      "choices": [
-        "الأول يسقط، وكل حجر يسقط الذي بعده",
-        "الصف قصير",
-        "الأحجار كبيرة",
-        "كل الأحجار متساوية"
-      ],
-      "answer": 0,
-      "explain": "الشرطان: سقوط الأول + كل حجر يُسقط الذي يليه."
-    },
-    {
-      "emoji": "📖",
-      "q": "Ce raisonnement s'appelle…\nهذا الاستدلال يسمى…",
-      "choices": [
-        "الاستدلال بالتراجع (récurrence)",
-        "التخمين",
-        "الاستقراء الناقص",
-        "البرهان بالخلف"
-      ],
-      "answer": 0,
-      "explain": "raisonnement par récurrence = الاستدلال بالتراجع."
-    },
-    {
-      "emoji": "🔑",
-      "q": "Étape 1 : on vérifie la propriété pour…\nالخطوة الأولى: نتحقق من الخاصية لـ…",
-      "choices": [
-        "كل n",
-        "n = 0",
-        "n كبير",
-        "n = 100"
-      ],
-      "answer": 1,
-      "explain": "الخطوة الأولى: نتحقق أن الخاصية صحيحة لـ n = 0."
-    },
-    {
-      "emoji": "🔑",
-      "q": "Étape 2 (hérédité) : on suppose la propriété vraie pour…\nالخطوة الثانية: نفترض الخاصية صحيحة لـ…",
-      "choices": [
-        "عدد p ما",
-        "كل الأعداد",
-        "n = 0 فقط",
-        "n = 1 فقط"
-      ],
-      "answer": 0,
-      "explain": "نفترضها صحيحة لعدد p (هذه هي الفرضية)، ثم نبرهن لـ p + 1."
-    },
-    {
-      "emoji": "🔑",
-      "q": "Puis on doit montrer la propriété pour…\nثم يجب أن نبين الخاصية لـ…",
-      "choices": [
-        "p²",
-        "p − 1",
-        "2p",
-        "p + 1"
+        "Parce que c'est plus rapide qu'une calculatrice",
+        "Seulement parce que le livre le demande",
+        "Parce que c'est plus facile que le calcul",
+        "On ne peut pas essayer tous les nombres n un par un"
       ],
       "answer": 3,
-      "explain": "من p إلى p + 1: هكذا تنتقل الخاصية كالدومينو."
+      "explain": "Les nombres ne finissent jamais : impossible de tous les essayer, il faut une preuve."
+    },
+    {
+      "emoji": "📖",
+      "q": "L'image du cours :",
+      "choices": [
+        "une longue échelle",
+        "une rangée de dominos",
+        "une chaîne de montagnes",
+        "un train"
+      ],
+      "answer": 1,
+      "explain": "Comme une rangée de dominos : si le premier tombe et que chaque domino fait tomber le suivant, tous tombent."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Les deux conditions des dominos :",
+      "choices": [
+        "le premier tombe, et chaque domino fait tomber le suivant",
+        "la rangée est courte",
+        "tous les dominos sont égaux",
+        "les dominos sont grands"
+      ],
+      "answer": 0,
+      "explain": "Les deux conditions : la chute du premier + chaque domino fait tomber le suivant."
+    },
+    {
+      "emoji": "📖",
+      "q": "Ce raisonnement s'appelle…",
+      "choices": [
+        "l'induction incomplète",
+        "le raisonnement par récurrence",
+        "la preuve par l'absurde",
+        "la conjecture"
+      ],
+      "answer": 1,
+      "explain": "C'est le raisonnement par récurrence."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Étape 1 : on vérifie la propriété pour…",
+      "choices": [
+        "n = 100",
+        "un grand n",
+        "n = 0",
+        "tout n"
+      ],
+      "answer": 2,
+      "explain": "Première étape : on vérifie que la propriété est vraie pour n = 0."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Étape 2 (hérédité) : on suppose la propriété vraie pour…",
+      "choices": [
+        "n = 0 seulement",
+        "n = 1 seulement",
+        "tous les nombres",
+        "un nombre p quelconque"
+      ],
+      "answer": 3,
+      "explain": "On la suppose vraie pour un nombre p (c'est l'hypothèse), puis on la prouve pour p + 1."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Puis on doit montrer la propriété pour…",
+      "choices": [
+        "p²",
+        "2p",
+        "p + 1",
+        "p − 1"
+      ],
+      "answer": 2,
+      "explain": "De p à p + 1 : ainsi la propriété se transmet comme les dominos."
     },
     {
       "emoji": "🧮",
-      "q": "L'exemple du livre : u_n = ?\nمثال الكتاب: u_n = ؟",
+      "q": "L'exemple du livre : u_n = ?",
       "choices": [
         "3n + 2n",
+        "7n",
         "3^(2n) × 2^n",
-        "3^(2n+1) + 2^(n+2)",
-        "7n"
+        "3^(2n+1) + 2^(n+2)"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "u_n = 3^(2n+1) + 2^(n+2)."
     },
     {
       "emoji": "🎯",
-      "q": "On veut montrer que u_n est…\nنريد أن نبين أن u_n…",
+      "q": "On veut montrer que u_n est…",
       "choices": [
-        "عدد زوجي",
-        "مضاعف لـ 3",
-        "عدد أولي",
-        "مضاعف لـ 7"
+        "un nombre pair",
+        "un multiple de 3",
+        "un multiple de 7",
+        "un nombre premier"
       ],
-      "answer": 3,
-      "explain": "الهدف: u_n مضاعف لـ 7 لكل n."
+      "answer": 2,
+      "explain": "Le but : u_n est un multiple de 7 pour tout n."
     },
     {
       "emoji": "🔑",
-      "q": "L'astuce du cours : calculer…\nحيلة الدرس: نحسب…",
+      "q": "L'astuce du cours : calculer…",
       "choices": [
-        "9 × u_n فقط",
+        "u_(n+1) − 9 × u_n",
         "u_(n+1) + u_n",
         "u_n + 7",
-        "u_(n+1) − 9 × u_n"
+        "9 × u_n seulement"
       ],
-      "answer": 3,
-      "explain": "نحسب u_(n+1) − 9×u_n ونجده = −7 × 2^(n+2)."
+      "answer": 0,
+      "explain": "On calcule u_(n+1) − 9×u_n et on trouve −7 × 2^(n+2)."
     },
     {
       "emoji": "🧮",
-      "q": "Le résultat de u_(n+1) − 9 × u_n est…\nناتج u_(n+1) − 9×u_n هو…",
+      "q": "Le résultat de u_(n+1) − 9 × u_n est…",
       "choices": [
         "u_n",
+        "−7 × 2^(n+2)",
         "0",
-        "7 × 3^n",
-        "−7 × 2^(n+2)"
-      ],
-      "answer": 3,
-      "explain": "u_(n+1) − 9×u_n = −7 × 2^(n+2): مضاعف لـ 7 واضح."
-    },
-    {
-      "emoji": "🧮",
-      "q": "Étape 1 chiffrée : u_0 = ?\nالتحقق الأول: u_0 = ؟",
-      "choices": [
-        "35",
-        "7",
-        "9",
-        "0"
+        "7 × 3^n"
       ],
       "answer": 1,
-      "explain": "u_0 = 3^1 + 2^2 = 3 + 4 = 7: مضاعف لـ 7. ✓"
+      "explain": "u_(n+1) − 9×u_n = −7 × 2^(n+2) : un multiple de 7 évident."
     },
     {
       "emoji": "🧮",
-      "q": "Pour n = 1 : 3^3 = 27 et 2^3 = 8, donc u_1 = ?\nلـ n = 1: 3^3 = 27 و2^3 = 8، إذن u_1 = ؟",
+      "q": "Étape 1 chiffrée : u_0 = ?",
+      "choices": [
+        "9",
+        "35",
+        "0",
+        "7"
+      ],
+      "answer": 3,
+      "explain": "u_0 = 3^1 + 2^2 = 3 + 4 = 7 : un multiple de 7. ✓"
+    },
+    {
+      "emoji": "🧮",
+      "q": "Pour n = 1 : 3^3 = 27 et 2^3 = 8, donc u_1 = ?",
       "choices": [
         "27",
-        "36",
         "28",
+        "36",
         "35 = 5 × 7"
       ],
       "answer": 3,
-      "explain": "u_1 = 27 + 8 = 35 = 5 × 7: مضاعف لـ 7. ✓"
+      "explain": "u_1 = 27 + 8 = 35 = 5 × 7 : un multiple de 7. ✓"
     },
     {
       "emoji": "🔑",
-      "q": "Si u_p est un multiple de 7, alors 9 × u_p est…\nإذا كان u_p مضاعفا لـ 7، فإن 9×u_p…",
+      "q": "Si u_p est un multiple de 7, alors 9 × u_p est…",
       "choices": [
-        "مضاعف لـ 9 فقط",
-        "عدد أولي",
-        "مضاعف لـ 7 أيضا",
-        "ليس مضاعفا"
+        "pas un multiple",
+        "un nombre premier",
+        "un multiple de 7 aussi",
+        "un multiple de 9 seulement"
       ],
       "answer": 2,
-      "explain": "جداء مضاعف لـ 7 في أي عدد صحيح يبقى مضاعفا لـ 7."
+      "explain": "Le produit d'un multiple de 7 par n'importe quel entier reste un multiple de 7."
     },
     {
       "emoji": "🔑",
-      "q": "u_(p+1) = 9×u_p + (−7 × 2^(p+2)) : les deux termes sont multiples de 7, donc…\nكلا الحدين مضاعفان لـ 7، إذن u_(p+1)…",
+      "q": "u_(p+1) = 9×u_p + (−7 × 2^(p+2)) : les deux termes sont multiples de 7, donc…",
       "choices": [
-        "مضاعف لـ 7",
-        "صفر",
-        "عدد أولي",
-        "مضاعف لـ 9"
+        "u_(p+1) = 0",
+        "u_(p+1) est un multiple de 7",
+        "u_(p+1) est premier",
+        "u_(p+1) est un multiple de 9"
       ],
-      "answer": 0,
-      "explain": "مجموع مضاعفين لـ 7 هو مضاعف لـ 7: تمت الوراثة."
+      "answer": 1,
+      "explain": "La somme de deux multiples de 7 est un multiple de 7 : l'hérédité est prouvée."
     },
     {
       "emoji": "🧮",
-      "q": "Vérifie l'astuce pour n = 0 : 9 × u_0 = 63, et 63 − 28 = ?\nتحقق: 9 × 7 = 63، و63 − 28 = ؟",
+      "q": "Vérifie l'astuce pour n = 0 : 9 × u_0 = 63, et 63 − 28 = ?",
       "choices": [
-        "35 = u_1",
-        "7",
         "63",
-        "28"
+        "35 = u_1",
+        "28",
+        "7"
       ],
-      "answer": 0,
-      "explain": "63 − 28 = 35 = u_1: الحيلة صحيحة."
+      "answer": 1,
+      "explain": "63 − 28 = 35 = u_1 : l'astuce est juste."
     },
     {
       "emoji": "🧮",
-      "q": "Pour n = 2 : u_2 = 259. Et 259 = ?\nلـ n = 2: u_2 = 259 = ؟",
+      "q": "Pour n = 2 : u_2 = 259. Et 259 = ?",
       "choices": [
+        "7 × 37",
         "7 × 36",
-        "259 أولي",
-        "5 × 51",
-        "7 × 37"
+        "259 est premier",
+        "5 × 51"
+      ],
+      "answer": 0,
+      "explain": "259 = 7 × 37 : un multiple de 7. ✓"
+    },
+    {
+      "emoji": "⚠️",
+      "q": "Si le premier domino ne tombe pas…",
+      "choices": [
+        "pas de problème",
+        "tous les dominos tombent",
+        "seule la moitié tombe",
+        "rien ne prouve les autres"
       ],
       "answer": 3,
-      "explain": "259 = 7 × 37: مضاعف لـ 7. ✓"
+      "explain": "Sans la première étape (n = 0), la preuve ne démarre pas."
     },
     {
       "emoji": "⚠️",
-      "q": "Si le premier domino ne tombe pas…\nإذا لم يسقط حجر الدومينو الأول…",
+      "q": "Si un domino ne fait pas tomber le suivant…",
       "choices": [
-        "لا شيء يبرهن باقي الأحجار",
-        "يسقط نصفها فقط",
-        "كل الأحجار تسقط",
-        "لا مشكلة"
+        "la chaîne s'arrête : l'hérédité manque",
+        "la preuve continue",
+        "aucun effet",
+        "le premier tombe deux fois"
       ],
       "answer": 0,
-      "explain": "بدون الخطوة الأولى (n = 0) لا ينطلق البرهان."
-    },
-    {
-      "emoji": "⚠️",
-      "q": "Si un domino ne fait pas tomber le suivant…\nإذا لم يُسقط حجرٌ الذي بعده…",
-      "choices": [
-        "تتوقف السلسلة: الوراثة ناقصة",
-        "يسقط الأول مرتين",
-        "لا تأثير",
-        "يكمل البرهان"
-      ],
-      "answer": 0,
-      "explain": "بدون الوراثة (من p إلى p+1) تتوقف السلسلة."
+      "explain": "Sans l'hérédité (de p à p+1), la chaîne s'arrête."
     },
     {
       "emoji": "🎯",
-      "q": "Conclusion finale :\nالنتيجة النهائية:",
+      "q": "Conclusion finale :",
       "choices": [
-        "u_n مضاعف لـ 7 لكل n",
-        "لا نستطيع الجزم",
-        "u_n مضاعف لـ 7 لـ n = 0 فقط",
-        "u_n عدد أولي"
+        "u_n est un multiple de 7 pour tout n",
+        "u_n est premier",
+        "on ne peut pas conclure",
+        "u_n est un multiple de 7 pour n = 0 seulement"
       ],
       "answer": 0,
-      "explain": "بالخطوتين معا: الخاصية صحيحة لكل n: u_n مضاعف لـ 7 دائما."
+      "explain": "Avec les deux étapes réunies : la propriété est vraie pour tout n : u_n est toujours un multiple de 7."
     }
   ]
 

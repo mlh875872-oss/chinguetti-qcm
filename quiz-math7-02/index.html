@@ -1,293 +1,293 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختبار: القابلية للقسمة (divisibilité) — حسابيات السنة السابعة (باك C) (20 سؤالًا)</title>
-<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
-<link rel="stylesheet" href="../assets/style.css?v=4">
-<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+<title>Quiz : La divisibilité — Arithmétique Terminale C (20 questions)</title>
+<link rel="stylesheet" href="../assets/style7.css?v=1">
+<style>.question{white-space:pre-line}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a href="../">→ كل الاختبارات</a>
+    <a href="../">← Tous les quiz</a>
     <span class="qcount" id="count"></span>
   </div>
   <div class="progress"><div id="bar"></div></div>
   <div id="quiz"></div>
-  <p class="footer">أكاديمية لكويسي — الحسابيات 7C، الدرس 2: القابلية للقسمة</p>
+  <p class="footer">Académie Legweissi — Arithmétique 7C, Leçon 2 : la divisibilité</p>
 </div>
 <script>
 window.QUIZ_DATA = {
-  "labels": {
-    "question": "السؤال",
-    "good": "✔ أحسنت! إجابة صحيحة",
-    "bad": "✘ إجابة خاطئة، لا بأس!",
-    "next": "السؤال التالي",
-    "result": "عرض النتيجة",
-    "restart": "إعادة الاختبار",
-    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
-    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
-    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
-    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+"labels": {
+    "question": "Question",
+    "good": "\u2714 Bonne r\u00e9ponse !",
+    "bad": "\u2718 Mauvaise r\u00e9ponse, ce n'est pas grave !",
+    "next": "Question suivante",
+    "result": "Voir le r\u00e9sultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Excellent ! Tu ma\u00eetrises toute la le\u00e7on \ud83c\udf89",
+    "m2": "Tr\u00e8s bien ! Revois les questions rat\u00e9es.",
+    "m3": "Pas mal, regarde de nouveau la le\u00e7on puis r\u00e9essaie.",
+    "m4": "Revois la le\u00e7on avec ton professeur puis r\u00e9essaie.",
     "praises": [
-      "أحسنت يا بطل! 🎉",
-      "رائع! إجابة صحيحة 🌟",
-      "ممتاز! 👏",
-      "صحيح! أنت ذكي ✨",
-      "برافو عليك! 🎈"
+      "Bravo ! \ud83c\udf89",
+      "Excellent ! \ud83c\udf1f",
+      "Bonne r\u00e9ponse ! \ud83d\udc4f",
+      "C'est juste ! \u2728",
+      "Super ! \ud83c\udf88"
     ],
     "encourages": [
-      "لا بأس! ستنجح في المرة القادمة 💪",
-      "قريب! تذكر الدرس جيدا 🤗",
-      "محاولة جيدة! راجع التفسير 🌈"
+      "Pas grave ! Tu y arriveras \ud83d\udcaa",
+      "Presque ! Revois la le\u00e7on \ud83e\udd17",
+      "Bien essay\u00e9 ! Lis l'explication \ud83c\udf08"
     ],
-    "tfTrue": "✅ صح",
-    "tfFalse": "❌ خطأ",
-    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
-    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+    "tfTrue": "\u2705 Vrai",
+    "tfFalse": "\u274c Faux",
+    "tapHint": "Touche le bon endroit \ud83d\udc46",
+    "matchHint": "Touche un \u00e9l\u00e9ment d'une colonne puis celui qui correspond dans l'autre"
   },
-  "questions":   [
+  
+"questions":   [
     {
       "emoji": "🧮",
-      "q": "12 points rangés en 3 lignes de 4 : quelle égalité ?\n12 نقطة في 3 صفوف من 4: أي مساواة؟",
+      "q": "12 points rangés en 3 lignes de 4 : quelle égalité ?",
       "choices": [
         "12 = 2 × 5",
-        "12 = 3 × 4",
+        "12 = 4 − 3",
         "12 = 3 + 4",
-        "12 = 4 − 3"
+        "12 = 3 × 4"
       ],
-      "answer": 1,
-      "explain": "3 صفوف من 4 نقاط: 12 = 3 × 4."
+      "answer": 3,
+      "explain": "3 lignes de 4 points : 12 = 3 × 4."
     },
     {
       "emoji": "📖",
-      "q": "On dit alors que 12 est… par 4.\nنقول: 12 … على 4.",
+      "q": "On dit alors que 12 est… par 4.",
       "choices": [
-        "أكبر",
-        "قابل للقسمة (divisible)",
-        "أصغر",
-        "مساوٍ"
+        "plus petit",
+        "égal",
+        "plus grand",
+        "divisible"
       ],
-      "answer": 1,
-      "explain": "12 قابل للقسمة على 4 لأنه ينقسم عليها دون باق."
+      "answer": 3,
+      "explain": "12 est divisible par 4 car la division tombe juste."
     },
     {
       "emoji": "📖",
-      "q": "a est divisible par b s'il existe un entier k tel que…\na قابل للقسمة على b إذا وُجد عدد صحيح k بحيث…",
+      "q": "a est divisible par b s'il existe un entier k tel que…",
       "choices": [
         "a = k + b",
-        "a = k − b",
+        "a = b ÷ k",
         "a = k × b",
-        "a = b ÷ k"
+        "a = k − b"
       ],
       "answer": 2,
-      "explain": "التعريف: a = k × b حيث k عدد صحيح."
+      "explain": "La définition : a = k × b, où k est un entier."
     },
     {
       "emoji": "⚠️",
-      "q": "Quelle condition sur b ?\nما الشرط على b؟",
+      "q": "Quelle condition sur b ?",
       "choices": [
-        "b عدد زوجي",
-        "b لا يساوي صفرا",
-        "b موجب دائما",
-        "b أكبر من a"
-      ],
-      "answer": 1,
-      "explain": "القسمة على صفر ممنوعة، لذلك b ≠ 0."
-    },
-    {
-      "emoji": "📖",
-      "q": "b qui divise a s'appelle…\nالعدد b الذي يقسم a نسميه…",
-      "choices": [
-        "قاسما لـ a (diviseur)",
-        "باقي a",
-        "ضعف a",
-        "مضاعفا لـ a"
-      ],
-      "answer": 0,
-      "explain": "b قاسم لـ a: diviseur."
-    },
-    {
-      "emoji": "📖",
-      "q": "Et a s'appelle alors…\nونسمي a حينئذ…",
-      "choices": [
-        "باقي b",
-        "قاسما لـ b",
-        "مضاعفا لـ b (multiple)",
-        "نصف b"
+        "b est plus grand que a",
+        "b est pair",
+        "b n'est pas nul",
+        "b est toujours positif"
       ],
       "answer": 2,
-      "explain": "a مضاعف لـ b: multiple."
+      "explain": "La division par zéro est interdite, donc b ≠ 0."
+    },
+    {
+      "emoji": "📖",
+      "q": "b qui divise a s'appelle…",
+      "choices": [
+        "le reste de a",
+        "un multiple de a",
+        "un diviseur de a",
+        "le double de a"
+      ],
+      "answer": 2,
+      "explain": "b est un diviseur de a."
+    },
+    {
+      "emoji": "📖",
+      "q": "Et a s'appelle alors…",
+      "choices": [
+        "la moitié de b",
+        "un multiple de b",
+        "un diviseur de b",
+        "le reste de b"
+      ],
+      "answer": 1,
+      "explain": "a est un multiple de b."
     },
     {
       "emoji": "🔑",
-      "q": "« a divisible par b », « b diviseur de a », « a multiple de b » :\nهذه العبارات الثلاث…",
+      "q": "« a divisible par b », « b diviseur de a », « a multiple de b » :",
       "choices": [
-        "الأولى فقط صحيحة",
-        "تعني الشيء نفسه",
-        "لا علاقة بينها",
-        "ثلاثة معان مختلفة"
-      ],
-      "answer": 1,
-      "explain": "العبارات الثلاث تعني الشيء نفسه."
-    },
-    {
-      "emoji": "🧮",
-      "q": "20 = 5 × 4 : que peut-on dire ?\n20 = 5 × 4: ماذا نستنتج؟",
-      "choices": [
-        "5 مضاعف لـ 20",
-        "20 قاسم لـ 4",
-        "4 لا يقسم 20",
-        "4 قاسم لـ 20"
-      ],
-      "answer": 3,
-      "explain": "4 قاسم لـ 20، و5 أيضا."
-    },
-    {
-      "emoji": "🧮",
-      "q": "Et 20 est… de 4.\nو20 هو … للعدد 4.",
-      "choices": [
-        "مضاعف (multiple)",
-        "نصف",
-        "قاسم (diviseur)",
-        "باق"
-      ],
-      "answer": 0,
-      "explain": "20 مضاعف للعدد 4."
-    },
-    {
-      "emoji": "🧮",
-      "q": "7 est-il un diviseur de 20 ?\nهل 7 قاسم لـ 20؟",
-      "choices": [
-        "لا: 20 = 7 × 2 + 6",
-        "نعم",
-        "لا نستطيع المعرفة",
-        "نعم: 20 = 7 × 3"
-      ],
-      "answer": 0,
-      "explain": "20 = 7 × 2 + 6: يبقى 6، إذن 7 ليس قاسما لـ 20."
-    },
-    {
-      "emoji": "🧮",
-      "q": "36 est-il divisible par 9 ?\nهل 36 قابل للقسمة على 9؟",
-      "choices": [
-        "لا",
-        "لا: يبقى 1",
-        "نعم: 36 = 9 × 4",
-        "نعم: 36 = 9 × 5"
+        "seule la première est juste",
+        "trois sens différents",
+        "les trois phrases veulent dire la même chose",
+        "aucun rapport entre elles"
       ],
       "answer": 2,
-      "explain": "36 = 9 × 4 بالضبط."
+      "explain": "Les trois phrases veulent dire la même chose."
     },
     {
       "emoji": "🧮",
-      "q": "36 est-il divisible par 5 ?\nهل 36 قابل للقسمة على 5؟",
+      "q": "20 = 5 × 4 : que peut-on dire ?",
       "choices": [
-        "نعم: 36 = 5 × 7",
-        "لا: 36 = 5 × 7 + 1",
-        "لا: 36 عدد زوجي",
-        "نعم"
+        "4 ne divise pas 20",
+        "4 est un diviseur de 20",
+        "5 est un multiple de 20",
+        "20 est un diviseur de 4"
       ],
       "answer": 1,
-      "explain": "36 = 5 × 7 + 1: يبقى 1."
+      "explain": "4 est un diviseur de 20, et 5 aussi."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Et 20 est… de 4.",
+      "choices": [
+        "un multiple",
+        "un diviseur",
+        "un reste",
+        "la moitié"
+      ],
+      "answer": 0,
+      "explain": "20 est un multiple de 4."
+    },
+    {
+      "emoji": "🧮",
+      "q": "7 est-il un diviseur de 20 ?",
+      "choices": [
+        "On ne peut pas savoir",
+        "Oui : 20 = 7 × 3",
+        "Oui",
+        "Non : 20 = 7 × 2 + 6"
+      ],
+      "answer": 3,
+      "explain": "20 = 7 × 2 + 6 : il reste 6, donc 7 n'est pas un diviseur de 20."
+    },
+    {
+      "emoji": "🧮",
+      "q": "36 est-il divisible par 9 ?",
+      "choices": [
+        "Non : il reste 1",
+        "Oui : 36 = 9 × 5",
+        "Oui : 36 = 9 × 4",
+        "Non"
+      ],
+      "answer": 2,
+      "explain": "36 = 9 × 4 exactement."
+    },
+    {
+      "emoji": "🧮",
+      "q": "36 est-il divisible par 5 ?",
+      "choices": [
+        "Oui : 36 = 5 × 7",
+        "Oui",
+        "Non : 36 est pair",
+        "Non : 36 = 5 × 7 + 1"
+      ],
+      "answer": 3,
+      "explain": "36 = 5 × 7 + 1 : il reste 1."
     },
     {
       "emoji": "📖",
-      "q": "Dans a = k × b, le nombre k est…\nفي a = k × b، العدد k هو…",
+      "q": "Dans a = k × b, le nombre k est…",
       "choices": [
-        "عدد عشري",
-        "عدد صحيح (entier)",
-        "عدد موجب دائما",
-        "كسر"
+        "toujours positif",
+        "une fraction",
+        "un entier (relatif)",
+        "un nombre décimal"
       ],
-      "answer": 1,
-      "explain": "k عدد صحيح نسبي، يمكن أن يكون سالبا."
+      "answer": 2,
+      "explain": "k est un entier relatif : il peut être négatif."
     },
     {
       "emoji": "🧮",
-      "q": "−12 est-il divisible par 4 ?\nهل −12 قابل للقسمة على 4؟",
+      "q": "−12 est-il divisible par 4 ?",
       "choices": [
-        "نعم: −12 = 4 × 3",
-        "لا، لأنه صغير",
-        "نعم: −12 = 4 × (−3)",
-        "لا، لأنه سالب"
+        "Non, car il est petit",
+        "Oui : −12 = 4 × 3",
+        "Non, car il est négatif",
+        "Oui : −12 = 4 × (−3)"
       ],
-      "answer": 2,
-      "explain": "−12 = 4 × (−3): k = −3 عدد صحيح، فنعم."
+      "answer": 3,
+      "explain": "−12 = 4 × (−3) : k = −3 est un entier, donc oui."
     },
     {
       "emoji": "⚠️",
-      "q": "Que dit la règle sur la division par 0 ?\nماذا تقول القاعدة عن القسمة على 0؟",
+      "q": "Que dit la règle sur la division par 0 ?",
       "choices": [
-        "ممنوعة أبدا",
-        "مسموحة أحيانا",
-        "تعطي 0",
-        "تعطي 1"
+        "Elle donne 1",
+        "Elle donne 0",
+        "Interdite, toujours",
+        "Permise parfois"
       ],
-      "answer": 0,
-      "explain": "لا يجوز أبدا أن نقسم على صفر."
+      "answer": 2,
+      "explain": "On ne divise jamais par zéro."
     },
     {
       "emoji": "📖",
-      "q": "Dans la définition, a et b sont des…\nفي التعريف، a و b عددان…",
+      "q": "Dans la définition, a et b sont des…",
       "choices": [
-        "طبيعيان فقط",
-        "موجبان فقط",
-        "صحيحان نسبيان (entiers relatifs)",
-        "عشريان"
-      ],
-      "answer": 2,
-      "explain": "a و b عددان صحيحان نسبيان: موجبان أو سالبان."
-    },
-    {
-      "emoji": "🧮",
-      "q": "Si a = 45 et b = 9, que vaut k ?\nإذا كان a = 45 و b = 9، فما قيمة k؟",
-      "choices": [
-        "5",
-        "9",
-        "4",
-        "6"
-      ],
-      "answer": 0,
-      "explain": "45 = 5 × 9، إذن k = 5."
-    },
-    {
-      "emoji": "🧮",
-      "q": "5 est-il un diviseur de 5 ?\nهل 5 قاسم للعدد 5؟",
-      "choices": [
-        "لا أبدا",
-        "لا، القاسم أصغر دائما",
-        "نعم: 5 = 5 × 1",
-        "فقط للأعداد الكبيرة"
-      ],
-      "answer": 2,
-      "explain": "5 = 5 × 1: نعم، كل عدد قاسم لنفسه."
-    },
-    {
-      "emoji": "🧮",
-      "q": "1 est-il un diviseur de tout entier a ?\nهل 1 قاسم لكل عدد صحيح a؟",
-      "choices": [
-        "فقط للعدد 1",
-        "فقط للأعداد الزوجية",
-        "نعم: a = 1 × a",
-        "لا"
-      ],
-      "answer": 2,
-      "explain": "a = 1 × a دائما، فالواحد قاسم لكل عدد."
-    },
-    {
-      "emoji": "🧮",
-      "q": "Lequel montre que 6 est un diviseur de 42 ?\nأي مساواة تبين أن 6 قاسم لـ 42؟",
-      "choices": [
-        "42 = 7 − 6",
-        "42 = 6 × 6 + 6",
-        "42 = 6 + 7",
-        "42 = 6 × 7"
+        "décimaux",
+        "positifs seulement",
+        "entiers naturels seulement",
+        "entiers relatifs"
       ],
       "answer": 3,
-      "explain": "42 = 6 × 7: إذن 6 قاسم لـ 42 و42 مضاعف لـ 6."
+      "explain": "a et b sont des entiers relatifs : positifs ou négatifs."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Si a = 45 et b = 9, que vaut k ?",
+      "choices": [
+        "9",
+        "6",
+        "4",
+        "5"
+      ],
+      "answer": 3,
+      "explain": "45 = 5 × 9, donc k = 5."
+    },
+    {
+      "emoji": "🧮",
+      "q": "5 est-il un diviseur de 5 ?",
+      "choices": [
+        "Non, le diviseur est toujours plus petit",
+        "Non, jamais",
+        "Seulement pour les grands nombres",
+        "Oui : 5 = 5 × 1"
+      ],
+      "answer": 3,
+      "explain": "5 = 5 × 1 : oui, tout nombre est diviseur de lui-même."
+    },
+    {
+      "emoji": "🧮",
+      "q": "1 est-il un diviseur de tout entier a ?",
+      "choices": [
+        "Seulement pour le nombre 1",
+        "Non",
+        "Oui : a = 1 × a",
+        "Seulement pour les nombres pairs"
+      ],
+      "answer": 2,
+      "explain": "a = 1 × a toujours : 1 est un diviseur de tout nombre."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Laquelle montre que 6 est un diviseur de 42 ?",
+      "choices": [
+        "42 = 6 × 6 + 6",
+        "42 = 7 − 6",
+        "42 = 6 × 7",
+        "42 = 6 + 7"
+      ],
+      "answer": 2,
+      "explain": "42 = 6 × 7 : donc 6 est un diviseur de 42 et 42 est un multiple de 6."
     }
   ]
 

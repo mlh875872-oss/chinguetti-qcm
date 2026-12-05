@@ -1,293 +1,293 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختبار: قابلية القسمة (critères de divisibilité) — حسابيات السنة السابعة (باك C) (20 سؤالًا)</title>
-<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
-<link rel="stylesheet" href="../assets/style.css?v=4">
-<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+<title>Quiz : Les critères de divisibilité — Arithmétique Terminale C (20 questions)</title>
+<link rel="stylesheet" href="../assets/style7.css?v=1">
+<style>.question{white-space:pre-line}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a href="../">→ كل الاختبارات</a>
+    <a href="../">← Tous les quiz</a>
     <span class="qcount" id="count"></span>
   </div>
   <div class="progress"><div id="bar"></div></div>
   <div id="quiz"></div>
-  <p class="footer">أكاديمية لكويسي — الحسابيات 7C، الدرس 15: قابلية القسمة</p>
+  <p class="footer">Académie Legweissi — Arithmétique 7C, Leçon 15 : les critères de divisibilité</p>
 </div>
 <script>
 window.QUIZ_DATA = {
-  "labels": {
-    "question": "السؤال",
-    "good": "✔ أحسنت! إجابة صحيحة",
-    "bad": "✘ إجابة خاطئة، لا بأس!",
-    "next": "السؤال التالي",
-    "result": "عرض النتيجة",
-    "restart": "إعادة الاختبار",
-    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
-    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
-    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
-    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+"labels": {
+    "question": "Question",
+    "good": "\u2714 Bonne r\u00e9ponse !",
+    "bad": "\u2718 Mauvaise r\u00e9ponse, ce n'est pas grave !",
+    "next": "Question suivante",
+    "result": "Voir le r\u00e9sultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Excellent ! Tu ma\u00eetrises toute la le\u00e7on \ud83c\udf89",
+    "m2": "Tr\u00e8s bien ! Revois les questions rat\u00e9es.",
+    "m3": "Pas mal, regarde de nouveau la le\u00e7on puis r\u00e9essaie.",
+    "m4": "Revois la le\u00e7on avec ton professeur puis r\u00e9essaie.",
     "praises": [
-      "أحسنت يا بطل! 🎉",
-      "رائع! إجابة صحيحة 🌟",
-      "ممتاز! 👏",
-      "صحيح! أنت ذكي ✨",
-      "برافو عليك! 🎈"
+      "Bravo ! \ud83c\udf89",
+      "Excellent ! \ud83c\udf1f",
+      "Bonne r\u00e9ponse ! \ud83d\udc4f",
+      "C'est juste ! \u2728",
+      "Super ! \ud83c\udf88"
     ],
     "encourages": [
-      "لا بأس! ستنجح في المرة القادمة 💪",
-      "قريب! تذكر الدرس جيدا 🤗",
-      "محاولة جيدة! راجع التفسير 🌈"
+      "Pas grave ! Tu y arriveras \ud83d\udcaa",
+      "Presque ! Revois la le\u00e7on \ud83e\udd17",
+      "Bien essay\u00e9 ! Lis l'explication \ud83c\udf08"
     ],
-    "tfTrue": "✅ صح",
-    "tfFalse": "❌ خطأ",
-    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
-    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+    "tfTrue": "\u2705 Vrai",
+    "tfFalse": "\u274c Faux",
+    "tapHint": "Touche le bon endroit \ud83d\udc46",
+    "matchHint": "Touche un \u00e9l\u00e9ment d'une colonne puis celui qui correspond dans l'autre"
   },
-  "questions":   [
+  
+"questions":   [
     {
       "emoji": "🔑",
-      "q": "Critère de 9 : un nombre est divisible par 9 si…\nقاعدة 9: عدد يقبل القسمة على 9 إذا…",
+      "q": "Critère de 9 : un nombre est divisible par 9 si…",
       "choices": [
-        "9 يقسم مجموع أرقامه",
-        "أرقامه فردية",
-        "آخر رقم زوجي",
-        "ينتهي بـ 9"
+        "il finit par 9",
+        "ses chiffres sont impairs",
+        "9 divise la somme de ses chiffres",
+        "son dernier chiffre est pair"
       ],
-      "answer": 0,
-      "explain": "عدد يقبل القسمة على 9 إذا كان 9 يقسم مجموع أرقامه."
+      "answer": 2,
+      "explain": "Un nombre est divisible par 9 si 9 divise la somme de ses chiffres."
     },
     {
       "emoji": "📖",
-      "q": "Pourquoi ce critère marche ? Parce que 10 ≡ ? [9]\nلماذا تنجح القاعدة؟ لأن 10 ≡ ؟ [9]",
+      "q": "Pourquoi ce critère marche ? Parce que 10 ≡ ? [9]",
       "choices": [
-        "1",
         "0",
         "9",
+        "1",
         "−1"
       ],
-      "answer": 0,
-      "explain": "10 ≡ 1 [9]: عشرة تساوي 1 عندما نحسب بمقياس 9."
+      "answer": 2,
+      "explain": "10 ≡ 1 [9] : dix vaut 1 quand on calcule modulo 9."
     },
     {
       "emoji": "📖",
-      "q": "Donc 100, 1000, toute puissance 10^k ≡ ? [9]\nإذن 100 و1000 وكل قوة 10^k ≡ ؟ [9]",
+      "q": "Donc 100, 1000, toute puissance 10^k ≡ ? [9]",
       "choices": [
-        "0",
         "1",
         "10",
+        "0",
         "k"
       ],
-      "answer": 1,
-      "explain": "كل قوى 10 تساوي 1 بمقياس 9: 10^k ≡ 1 [9]."
+      "answer": 0,
+      "explain": "Toutes les puissances de 10 valent 1 modulo 9 : 10^k ≡ 1 [9]."
     },
     {
       "emoji": "🧮",
-      "q": "4275 = 4×1000 + 2×100 + 7×10 + 5. Modulo 9, cela devient…\nبمقياس 9 يصبح…",
+      "q": "4275 = 4×1000 + 2×100 + 7×10 + 5. Modulo 9, cela devient…",
       "choices": [
-        "4 × 2 × 7 × 5",
+        "4 + 2 + 7 + 5",
+        "4275",
         "1000 + 100 + 10",
-        "4275",
-        "4 + 2 + 7 + 5"
+        "4 × 2 × 7 × 5"
       ],
-      "answer": 3,
-      "explain": "كل قوة 10 تصبح 1، فيبقى 4 + 2 + 7 + 5."
+      "answer": 0,
+      "explain": "Chaque puissance de 10 devient 1, il reste 4 + 2 + 7 + 5."
     },
     {
       "emoji": "🧮",
-      "q": "4 + 2 + 7 + 5 = 18, et 9 divise 18. Donc 9 divise…\nالمجموع 18 و9 يقسمه، إذن 9 يقسم…",
+      "q": "4 + 2 + 7 + 5 = 18, et 9 divise 18. Donc 9 divise…",
       "choices": [
-        "18 فقط",
-        "المجموع فقط",
+        "18 seulement",
         "4275",
-        "لا شيء"
+        "la somme seulement",
+        "rien"
       ],
-      "answer": 2,
-      "explain": "9 يقسم 18، إذن 9 يقسم 4275. ✓"
+      "answer": 1,
+      "explain": "9 divise 18, donc 9 divise 4275. ✓"
     },
     {
       "emoji": "🔑",
-      "q": "Le même critère (somme des chiffres) marche aussi avec…\nنفس القاعدة (مجموع الأرقام) تنجح مع…",
+      "q": "Le même critère (somme des chiffres) marche aussi avec…",
       "choices": [
-        "2",
-        "3",
+        "5",
         "4",
-        "5"
-      ],
-      "answer": 1,
-      "explain": "لأن 10 ≡ 1 [3] أيضا: نفس القاعدة مع 3."
-    },
-    {
-      "emoji": "🧮",
-      "q": "4275 est-il divisible par 3 ?\nهل 4275 يقبل القسمة على 3؟",
-      "choices": [
-        "نعم: 18 يقبل القسمة على 3",
-        "نعم: لأنه زوجي",
-        "لا، لأنه ينتهي بـ 5",
-        "لا"
-      ],
-      "answer": 0,
-      "explain": "مجموع الأرقام 18، و3 يقسم 18: نعم."
-    },
-    {
-      "emoji": "🔑",
-      "q": "Critère de 2 :\nقاعدة القسمة على 2:",
-      "choices": [
-        "رقم الوحدات زوجي",
-        "مجموع الأرقام زوجي",
-        "ينتهي بـ 2 فقط",
-        "العدد كبير"
-      ],
-      "answer": 0,
-      "explain": "عدد يقبل القسمة على 2 إذا كان رقم وحداته زوجيا."
-    },
-    {
-      "emoji": "🔑",
-      "q": "Critère de 5 :\nقاعدة القسمة على 5:",
-      "choices": [
-        "مجموع الأرقام 5",
-        "رقم الوحدات 0 أو 5",
-        "رقم الوحدات فردي",
-        "ينتهي بـ 5 فقط"
-      ],
-      "answer": 1,
-      "explain": "يقبل القسمة على 5 إذا كان رقم وحداته 0 أو 5."
-    },
-    {
-      "emoji": "🔑",
-      "q": "Critère de 4 : on regarde…\nقاعدة القسمة على 4: ننظر إلى…",
-      "choices": [
-        "مجموع الأرقام",
-        "آخر رقمين",
-        "أول رقم",
-        "رقم الوحدات"
-      ],
-      "answer": 1,
-      "explain": "ننظر إلى العدد المكوّن من آخر رقمين: إذا قبل القسمة على 4 فالعدد كله يقبل."
-    },
-    {
-      "emoji": "🔑",
-      "q": "Critère de 25 :\nقاعدة القسمة على 25:",
-      "choices": [
-        "مجموع الأرقام",
-        "رقم الوحدات 5",
-        "نفس الشيء: آخر رقمين",
-        "العدد ينتهي بـ 25 فقط"
+        "3",
+        "2"
       ],
       "answer": 2,
-      "explain": "مثل 4: ننظر إلى آخر رقمين (00، 25، 50، 75)."
+      "explain": "Parce que 10 ≡ 1 [3] aussi : le même critère avec 3."
     },
     {
       "emoji": "🧮",
-      "q": "4275 est-il divisible par 25 ?\nهل 4275 يقبل القسمة على 25؟",
+      "q": "4275 est-il divisible par 3 ?",
       "choices": [
-        "لا",
-        "لا، ينتهي بـ 5 فقط",
-        "نعم: 75 زوجي",
-        "نعم: 75 = 3 × 25"
+        "Oui : car il est pair",
+        "Non, car il finit par 5",
+        "Non",
+        "Oui : 18 est divisible par 3"
       ],
       "answer": 3,
-      "explain": "آخر رقمين 75، و75 = 3 × 25: نعم."
+      "explain": "La somme des chiffres est 18, et 3 divise 18 : oui."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Critère de 2 :",
+      "choices": [
+        "le chiffre des unités est pair",
+        "il finit par 2 seulement",
+        "le nombre est grand",
+        "la somme des chiffres est paire"
+      ],
+      "answer": 0,
+      "explain": "Un nombre est divisible par 2 si son chiffre des unités est pair."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Critère de 5 :",
+      "choices": [
+        "le chiffre des unités est impair",
+        "il finit par 5 seulement",
+        "le chiffre des unités est 0 ou 5",
+        "la somme des chiffres vaut 5"
+      ],
+      "answer": 2,
+      "explain": "Divisible par 5 si son chiffre des unités est 0 ou 5."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Critère de 4 : on regarde…",
+      "choices": [
+        "la somme des chiffres",
+        "le chiffre des unités",
+        "les deux derniers chiffres",
+        "le premier chiffre"
+      ],
+      "answer": 2,
+      "explain": "On regarde le nombre formé par les deux derniers chiffres : s'il est divisible par 4, le nombre entier l'est."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Critère de 25 :",
+      "choices": [
+        "le nombre finit par 25 seulement",
+        "le chiffre des unités est 5",
+        "la somme des chiffres",
+        "pareil : les deux derniers chiffres"
+      ],
+      "answer": 3,
+      "explain": "Comme pour 4 : on regarde les deux derniers chiffres (00, 25, 50, 75)."
     },
     {
       "emoji": "🧮",
-      "q": "4275 est-il divisible par 4 ?\nهل 4275 يقبل القسمة على 4؟",
+      "q": "4275 est-il divisible par 25 ?",
       "choices": [
-        "لا: 75 ليس مضاعفا لـ 4",
-        "نعم: ينتهي بـ 5",
-        "لا: لأنه كبير",
-        "نعم"
+        "Non, il finit par 5 seulement",
+        "Non",
+        "Oui : 75 est pair",
+        "Oui : 75 = 3 × 25"
       ],
-      "answer": 0,
-      "explain": "75 = 4 × 18 + 3: ليس مضاعفا لـ 4، إذن لا."
+      "answer": 3,
+      "explain": "Les deux derniers chiffres sont 75, et 75 = 3 × 25 : oui."
+    },
+    {
+      "emoji": "🧮",
+      "q": "4275 est-il divisible par 4 ?",
+      "choices": [
+        "Oui",
+        "Oui : il finit par 5",
+        "Non : 75 n'est pas un multiple de 4",
+        "Non : car il est grand"
+      ],
+      "answer": 2,
+      "explain": "75 = 4 × 18 + 3 : pas un multiple de 4, donc non."
     },
     {
       "emoji": "📖",
-      "q": "Pour 11 : 10 ≡ ? [11]\nمن أجل 11: 10 ≡ ؟ [11]",
+      "q": "Pour 11 : 10 ≡ ? [11]",
       "choices": [
-        "−1",
-        "1",
         "11",
-        "0"
+        "−1",
+        "0",
+        "1"
       ],
-      "answer": 0,
-      "explain": "10 ≡ −1 [11]: هذا أساس قاعدة 11."
+      "answer": 1,
+      "explain": "10 ≡ −1 [11] : c'est la base du critère de 11."
     },
     {
       "emoji": "🔑",
-      "q": "Critère de 11 : on calcule…\nقاعدة القسمة على 11: نحسب…",
+      "q": "Critère de 11 : on calcule…",
       "choices": [
-        "آخر رقمين",
-        "مجموع الأرقام",
-        "رقم الوحدات",
-        "فرق مجموع أرقام الرتب الزوجية ومجموع أرقام الرتب الفردية"
-      ],
-      "answer": 3,
-      "explain": "نحسب الفرق بين مجموعي أرقام الرتب الزوجية والفردية: إذا قسمه 11 فالعدد يقبل القسمة على 11."
-    },
-    {
-      "emoji": "🧮",
-      "q": "Pour 4275 : chiffres de rang pair : 5 + 2 = 7 ; rang impair : 7 + 4 = 11. Différence ?\nلـ 4275: رتب زوجية 7، رتب فردية 11. الفرق؟",
-      "choices": [
-        "0",
-        "11 − 7 = 4 موجب دائما",
-        "7 − 11 = −4",
-        "18"
-      ],
-      "answer": 2,
-      "explain": "الفرق: 7 − 11 = −4."
-    },
-    {
-      "emoji": "🧮",
-      "q": "11 ne divise pas 4, donc 11… 4275.\n11 لا يقسم 4، إذن 11 … 4275.",
-      "choices": [
-        "يقسم",
-        "لا يقسم",
-        "نصف",
-        "يساوي"
-      ],
-      "answer": 1,
-      "explain": "11 لا يقسم الفرق −4، إذن 11 لا يقسم 4275."
-    },
-    {
-      "emoji": "🧮",
-      "q": "1234 est-il divisible par 9 ?\nهل 1234 يقبل القسمة على 9؟",
-      "choices": [
-        "نعم",
-        "لا: لأنه زوجي",
-        "نعم: ينتهي بـ 4",
-        "لا: 1+2+3+4 = 10"
-      ],
-      "answer": 3,
-      "explain": "مجموع الأرقام 10، و9 لا يقسم 10: لا."
-    },
-    {
-      "emoji": "🧮",
-      "q": "564 est-il divisible par 3 ?\nهل 564 يقبل القسمة على 3؟",
-      "choices": [
-        "نعم: لأنه زوجي فقط",
-        "لا: ينتهي بـ 4",
-        "لا",
-        "نعم: 5+6+4 = 15"
-      ],
-      "answer": 3,
-      "explain": "مجموع الأرقام 15، و3 يقسم 15: نعم."
-    },
-    {
-      "emoji": "🧮",
-      "q": "286 est-il divisible par 11 ?\nهل 286 يقبل القسمة على 11؟",
-      "choices": [
-        "نعم: (6+2) − 8 = 0 و11 يقسم 0",
-        "لا",
-        "لا: الفرق 2",
-        "نعم: 286 زوجي"
+        "la différence entre la somme des chiffres de rang pair et celle des chiffres de rang impair",
+        "le chiffre des unités",
+        "la somme des chiffres",
+        "les deux derniers chiffres"
       ],
       "answer": 0,
-      "explain": "رتب زوجية: 6+2 = 8، رتب فردية: 8؛ الفرق 0 و11 يقسمه: نعم (286 = 11 × 26)."
+      "explain": "On calcule la différence des deux sommes : si 11 la divise, le nombre est divisible par 11."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Pour 4275 : chiffres de rang pair : 5 + 2 = 7 ; rang impair : 7 + 4 = 11. Différence ?",
+      "choices": [
+        "7 − 11 = −4",
+        "0",
+        "18",
+        "11 − 7 = 4, toujours positif"
+      ],
+      "answer": 0,
+      "explain": "La différence : 7 − 11 = −4."
+    },
+    {
+      "emoji": "🧮",
+      "q": "11 ne divise pas 4, donc 11… 4275.",
+      "choices": [
+        "divise",
+        "est égal à",
+        "est la moitié de",
+        "ne divise pas"
+      ],
+      "answer": 3,
+      "explain": "11 ne divise pas la différence −4, donc 11 ne divise pas 4275."
+    },
+    {
+      "emoji": "🧮",
+      "q": "1234 est-il divisible par 9 ?",
+      "choices": [
+        "Oui",
+        "Oui : il finit par 4",
+        "Non : car il est pair",
+        "Non : 1+2+3+4 = 10"
+      ],
+      "answer": 3,
+      "explain": "La somme des chiffres est 10, et 9 ne divise pas 10 : non."
+    },
+    {
+      "emoji": "🧮",
+      "q": "564 est-il divisible par 3 ?",
+      "choices": [
+        "Oui : 5+6+4 = 15",
+        "Oui : car il est pair seulement",
+        "Non : il finit par 4",
+        "Non"
+      ],
+      "answer": 0,
+      "explain": "La somme des chiffres est 15, et 3 divise 15 : oui."
+    },
+    {
+      "emoji": "🧮",
+      "q": "286 est-il divisible par 11 ?",
+      "choices": [
+        "Oui : (6+2) − 8 = 0 et 11 divise 0",
+        "Non : la différence vaut 2",
+        "Non",
+        "Oui : 286 est pair"
+      ],
+      "answer": 0,
+      "explain": "Rangs pairs : 6+2 = 8, rangs impairs : 8 ; différence 0, et 11 divise 0 : oui (286 = 11 × 26)."
     }
   ]
 

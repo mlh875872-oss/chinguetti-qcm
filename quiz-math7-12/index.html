@@ -1,293 +1,293 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختبار: مبرهنة غاوس (théorème de Gauss) — حسابيات السنة السابعة (باك C) (20 سؤالًا)</title>
-<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
-<link rel="stylesheet" href="../assets/style.css?v=4">
-<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+<title>Quiz : Le théorème de Gauss — Arithmétique Terminale C (20 questions)</title>
+<link rel="stylesheet" href="../assets/style7.css?v=1">
+<style>.question{white-space:pre-line}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a href="../">→ كل الاختبارات</a>
+    <a href="../">← Tous les quiz</a>
     <span class="qcount" id="count"></span>
   </div>
   <div class="progress"><div id="bar"></div></div>
   <div id="quiz"></div>
-  <p class="footer">أكاديمية لكويسي — الحسابيات 7C، الدرس 12: مبرهنة غاوس</p>
+  <p class="footer">Académie Legweissi — Arithmétique 7C, Leçon 12 : le théorème de Gauss</p>
 </div>
 <script>
 window.QUIZ_DATA = {
-  "labels": {
-    "question": "السؤال",
-    "good": "✔ أحسنت! إجابة صحيحة",
-    "bad": "✘ إجابة خاطئة، لا بأس!",
-    "next": "السؤال التالي",
-    "result": "عرض النتيجة",
-    "restart": "إعادة الاختبار",
-    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
-    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
-    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
-    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+"labels": {
+    "question": "Question",
+    "good": "\u2714 Bonne r\u00e9ponse !",
+    "bad": "\u2718 Mauvaise r\u00e9ponse, ce n'est pas grave !",
+    "next": "Question suivante",
+    "result": "Voir le r\u00e9sultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Excellent ! Tu ma\u00eetrises toute la le\u00e7on \ud83c\udf89",
+    "m2": "Tr\u00e8s bien ! Revois les questions rat\u00e9es.",
+    "m3": "Pas mal, regarde de nouveau la le\u00e7on puis r\u00e9essaie.",
+    "m4": "Revois la le\u00e7on avec ton professeur puis r\u00e9essaie.",
     "praises": [
-      "أحسنت يا بطل! 🎉",
-      "رائع! إجابة صحيحة 🌟",
-      "ممتاز! 👏",
-      "صحيح! أنت ذكي ✨",
-      "برافو عليك! 🎈"
+      "Bravo ! \ud83c\udf89",
+      "Excellent ! \ud83c\udf1f",
+      "Bonne r\u00e9ponse ! \ud83d\udc4f",
+      "C'est juste ! \u2728",
+      "Super ! \ud83c\udf88"
     ],
     "encourages": [
-      "لا بأس! ستنجح في المرة القادمة 💪",
-      "قريب! تذكر الدرس جيدا 🤗",
-      "محاولة جيدة! راجع التفسير 🌈"
+      "Pas grave ! Tu y arriveras \ud83d\udcaa",
+      "Presque ! Revois la le\u00e7on \ud83e\udd17",
+      "Bien essay\u00e9 ! Lis l'explication \ud83c\udf08"
     ],
-    "tfTrue": "✅ صح",
-    "tfFalse": "❌ خطأ",
-    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
-    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+    "tfTrue": "\u2705 Vrai",
+    "tfFalse": "\u274c Faux",
+    "tapHint": "Touche le bon endroit \ud83d\udc46",
+    "matchHint": "Touche un \u00e9l\u00e9ment d'une colonne puis celui qui correspond dans l'autre"
   },
-  "questions":   [
+  
+"questions":   [
     {
       "emoji": "📖",
-      "q": "Le théorème porte le nom de…\nتحمل المبرهنة اسم…",
+      "q": "Le théorème porte le nom de…",
       "choices": [
-        "فيثاغورس",
-        "غاوس (Gauss)",
-        "بيزو (Bézout)",
-        "إقليدس"
+        "Gauss",
+        "Euclide",
+        "Pythagore",
+        "Bézout"
       ],
-      "answer": 1,
-      "explain": "مبرهنة غاوس: théorème de Gauss."
+      "answer": 0,
+      "explain": "Le théorème de Gauss."
     },
     {
       "emoji": "📖",
-      "q": "Les trois entiers du théorème sont…\nالأعداد الصحيحة الثلاثة في المبرهنة هي…",
+      "q": "Les trois entiers du théorème sont…",
       "choices": [
-        "x وy فقط",
-        "a وb فقط",
-        "p وq وr",
-        "a وb وc"
+        "a, b et c",
+        "x et y seulement",
+        "a et b seulement",
+        "p, q et r"
       ],
-      "answer": 3,
-      "explain": "نأخذ ثلاثة أعداد صحيحة: a وb وc."
+      "answer": 0,
+      "explain": "On prend trois entiers : a, b et c."
     },
     {
       "emoji": "🔑",
-      "q": "Première hypothèse : c divise…\nالفرضية الأولى: c يقسم…",
+      "q": "Première hypothèse : c divise…",
       "choices": [
-        "b فقط",
+        "b seulement",
         "a × b",
-        "a + b",
-        "a − b"
+        "a − b",
+        "a + b"
       ],
       "answer": 1,
-      "explain": "نفرض أن c يقسم الجداء a × b."
+      "explain": "On suppose que c divise le produit a × b."
     },
     {
       "emoji": "🔑",
-      "q": "Deuxième hypothèse : a et c sont…\nالفرضية الثانية: a وc…",
+      "q": "Deuxième hypothèse : a et c sont…",
       "choices": [
-        "زوجيان",
-        "أوليان كل واحد",
-        "أوليان فيما بينهما",
-        "متساويان"
+        "premiers entre eux",
+        "premiers chacun",
+        "pairs",
+        "égaux"
       ],
-      "answer": 2,
-      "explain": "a وc أوليان فيما بينهما: لا قاسم مشتركا غير 1."
+      "answer": 0,
+      "explain": "a et c sont premiers entre eux : aucun diviseur commun autre que 1."
     },
     {
       "emoji": "🎯",
-      "q": "La conclusion du théorème : c divise…\nنتيجة المبرهنة: c يقسم…",
+      "q": "La conclusion du théorème : c divise…",
       "choices": [
-        "a",
-        "a × b",
-        "c",
-        "b"
-      ],
-      "answer": 3,
-      "explain": "إذا كان c يقسم a×b وكان أوليا مع a، فإن c يقسم b."
-    },
-    {
-      "emoji": "📖",
-      "q": "« a et c premiers entre eux » veut dire PGCD(a ; c) = ?\n«a وc أوليان فيما بينهما» تعني PGCD = ؟",
-      "choices": [
-        "a",
-        "c",
-        "0",
-        "1"
-      ],
-      "answer": 3,
-      "explain": "أوليان فيما بينهما: PGCD(a ; c) = 1."
-    },
-    {
-      "emoji": "🔑",
-      "q": "La preuve utilise le théorème de…\nالبرهان يستعمل مبرهنة…",
-      "choices": [
-        "فيثاغورس",
-        "طالس",
-        "بيزو (Bézout)",
-        "إقليدس فقط"
-      ],
-      "answer": 2,
-      "explain": "نستعمل بيزو: توجد أعداد u وv بحيث a×u + c×v = 1."
-    },
-    {
-      "emoji": "📖",
-      "q": "Bézout donne deux entiers u et v avec…\nبيزو يعطي عددين u وv بحيث…",
-      "choices": [
-        "a + c = 1",
-        "a×u + c×v = 0",
-        "a×u + c×v = 1",
-        "u × v = 1"
-      ],
-      "answer": 2,
-      "explain": "لأن a وc أوليان فيما بينهما: a×u + c×v = 1."
-    },
-    {
-      "emoji": "🧮",
-      "q": "Ensuite on multiplie les deux côtés par…\nثم نضرب الطرفين في…",
-      "choices": [
-        "u",
         "b",
+        "a",
         "c",
-        "a"
+        "a × b"
+      ],
+      "answer": 0,
+      "explain": "Si c divise a×b et que c est premier avec a, alors c divise b."
+    },
+    {
+      "emoji": "📖",
+      "q": "« a et c premiers entre eux » veut dire PGCD(a ; c) = ?",
+      "choices": [
+        "c",
+        "a",
+        "1",
+        "0"
+      ],
+      "answer": 2,
+      "explain": "Premiers entre eux : PGCD(a ; c) = 1."
+    },
+    {
+      "emoji": "🔑",
+      "q": "La preuve utilise le théorème de…",
+      "choices": [
+        "Thalès",
+        "Bézout",
+        "Pythagore",
+        "Euclide seulement"
       ],
       "answer": 1,
-      "explain": "نضرب في b فنحصل على: a×b×u + c×b×v = b."
+      "explain": "On utilise Bézout : il existe des entiers u et v tels que a×u + c×v = 1."
+    },
+    {
+      "emoji": "📖",
+      "q": "Bézout donne deux entiers u et v avec…",
+      "choices": [
+        "a×u + c×v = 1",
+        "a + c = 1",
+        "u × v = 1",
+        "a×u + c×v = 0"
+      ],
+      "answer": 0,
+      "explain": "Comme a et c sont premiers entre eux : a×u + c×v = 1."
     },
     {
       "emoji": "🧮",
-      "q": "On obtient…\nنحصل على…",
+      "q": "Ensuite on multiplie les deux côtés par…",
       "choices": [
-        "a×b×u + c×b×v = b",
-        "c×v = b",
-        "a×u + c×v = b",
-        "a×b = b"
-      ],
-      "answer": 0,
-      "explain": "المساواة بعد الضرب في b: a×b×u + c×b×v = b."
-    },
-    {
-      "emoji": "🔑",
-      "q": "Le terme a×b×u est un multiple de c parce que…\nالحد a×b×u مضاعف لـ c لأن…",
-      "choices": [
-        "u صغير",
-        "c يقسم a×b (فرضية)",
-        "b كبير",
-        "a أولي"
-      ],
-      "answer": 1,
-      "explain": "بما أن c يقسم a×b، فإنه يقسم a×b×u أيضا."
-    },
-    {
-      "emoji": "🔑",
-      "q": "Le terme c×b×v est un multiple de c parce que…\nالحد c×b×v مضاعف لـ c لأن…",
-      "choices": [
-        "a يقسمه",
-        "b أولي",
-        "فيه العامل c ظاهرا",
-        "v سالب"
+        "c",
+        "a",
+        "b",
+        "u"
       ],
       "answer": 2,
-      "explain": "c×b×v فيه c عاملا: مضاعف لـ c بوضوح."
+      "explain": "On multiplie par b et on obtient : a×b×u + c×b×v = b."
+    },
+    {
+      "emoji": "🧮",
+      "q": "On obtient…",
+      "choices": [
+        "a×b = b",
+        "c×v = b",
+        "a×b×u + c×b×v = b",
+        "a×u + c×v = b"
+      ],
+      "answer": 2,
+      "explain": "L'égalité après multiplication par b : a×b×u + c×b×v = b."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Le terme a×b×u est un multiple de c parce que…",
+      "choices": [
+        "u est petit",
+        "a est premier",
+        "b est grand",
+        "c divise a×b (hypothèse)"
+      ],
+      "answer": 3,
+      "explain": "Comme c divise a×b, il divise aussi a×b×u."
+    },
+    {
+      "emoji": "🔑",
+      "q": "Le terme c×b×v est un multiple de c parce que…",
+      "choices": [
+        "v est négatif",
+        "a le divise",
+        "il contient le facteur c",
+        "b est premier"
+      ],
+      "answer": 2,
+      "explain": "c×b×v contient c en facteur : c'est clairement un multiple de c."
     },
     {
       "emoji": "🎯",
-      "q": "b = somme de deux multiples de c, donc…\nb = مجموع مضاعفين لـ c، إذن…",
+      "q": "b = somme de deux multiples de c, donc…",
       "choices": [
-        "c يقسم b",
+        "c divise b",
         "b = c",
-        "c لا يقسم b",
-        "b أولي"
+        "c ne divise pas b",
+        "b est premier"
       ],
       "answer": 0,
-      "explain": "مجموع مضاعفين لـ c هو مضاعف لـ c: إذن c يقسم b."
+      "explain": "La somme de deux multiples de c est un multiple de c : donc c divise b."
     },
     {
       "emoji": "🧮",
-      "q": "Exemple : 7 divise 6 × 14 et 7 est premier avec 6. Alors…\nمثال: 7 يقسم 6×14 و7 أولي مع 6. إذن…",
+      "q": "Exemple : 7 divise 6 × 14 et 7 est premier avec 6. Alors…",
       "choices": [
+        "7 divise 14",
+        "7 divise 6",
         "7 = 6 + 1",
-        "7 يقسم 6",
-        "7 يقسم 14",
-        "7 لا يقسم شيئا"
+        "7 ne divise rien"
       ],
-      "answer": 2,
-      "explain": "حسب غاوس: 7 يقسم 14. وبالفعل 14 = 7 × 2. ✓"
+      "answer": 0,
+      "explain": "D'après Gauss : 7 divise 14. Et en effet 14 = 7 × 2. ✓"
     },
     {
       "emoji": "⚠️",
-      "q": "6 divise 3 × 4 = 12, mais 6 ne divise ni 3 ni 4. Pourquoi Gauss ne s'applique pas ?\n6 يقسم 3×4=12 لكنه لا يقسم 3 ولا 4. لماذا لا تنطبق مبرهنة غاوس؟",
+      "q": "6 divise 3 × 4 = 12, mais 6 ne divise ni 3 ni 4. Pourquoi Gauss ne s'applique pas ?",
       "choices": [
-        "لأن 6 ليس أوليا مع 3 (PGCD = 3)",
-        "تنطبق فعلا",
-        "لأن 4 زوجي",
-        "لأن 12 صغير"
+        "Il s'applique en fait",
+        "Parce que 6 n'est pas premier avec 3 (PGCD = 3)",
+        "Parce que 12 est petit",
+        "Parce que 4 est pair"
       ],
-      "answer": 0,
-      "explain": "شرط «أوليان فيما بينهما» غير متحقق: PGCD(6 ; 3) = 3 ≠ 1."
+      "answer": 1,
+      "explain": "La condition « premiers entre eux » n'est pas remplie : PGCD(6 ; 3) = 3 ≠ 1."
     },
     {
       "emoji": "🔑",
-      "q": "Application : a est premier avec b et avec c, donc a est premier avec…\nتطبيق: a أولي مع b ومع c، إذن a أولي مع…",
+      "q": "Application : a est premier avec b et avec c, donc a est premier avec…",
       "choices": [
+        "a × c",
         "b − c",
         "b × c",
-        "a × c",
         "b + c"
       ],
-      "answer": 1,
-      "explain": "إذا كان a أوليا مع كل من b وc فهو أولي مع جدائهما b×c."
+      "answer": 2,
+      "explain": "Si a est premier avec b et avec c, il est premier avec leur produit b×c."
     },
     {
       "emoji": "📖",
-      "q": "Preuve de l'application : d divise a et b×c ; d premier avec b, donc d divise…\nفي البرهان: d يقسم a وb×c، وd أولي مع b، إذن d يقسم…",
+      "q": "Preuve de l'application : d divise a et b×c ; d premier avec b, donc d divise…",
       "choices": [
-        "1",
-        "c",
         "a",
-        "b"
+        "c",
+        "b",
+        "1"
       ],
       "answer": 1,
-      "explain": "حسب غاوس: d يقسم b×c وأولي مع b، فيقسم c."
+      "explain": "D'après Gauss : d divise b×c et est premier avec b, donc il divise c."
     },
     {
       "emoji": "🧮",
-      "q": "d divise a et c, et a est premier avec c, donc d = ?\nd يقسم a وc معا، وa أولي مع c، إذن d = ؟",
+      "q": "d divise a et c, et a est premier avec c, donc d = ?",
       "choices": [
         "a × c",
         "a",
-        "1",
-        "c"
+        "c",
+        "1"
       ],
-      "answer": 2,
-      "explain": "القاسم المشترك الوحيد لعددين أوليين فيما بينهما هو 1."
+      "answer": 3,
+      "explain": "Le seul diviseur commun de deux nombres premiers entre eux est 1."
     },
     {
       "emoji": "🧮",
-      "q": "5 est premier avec 3 et avec 4, donc 5 est premier avec…\n5 أولي مع 3 ومع 4، إذن 5 أولي مع…",
+      "q": "5 est premier avec 3 et avec 4, donc 5 est premier avec…",
       "choices": [
-        "20",
+        "8",
         "12",
         "7",
-        "8"
+        "20"
       ],
       "answer": 1,
-      "explain": "5 أولي مع 3×4 = 12. تحقق: قواسم 5: 1،5؛ و12 لا يقسم على 5. ✓"
+      "explain": "5 est premier avec 3×4 = 12. Vérification : les diviseurs de 5 sont 1 et 5, et 12 n'est pas divisible par 5. ✓"
     },
     {
       "emoji": "🎯",
-      "q": "À quoi sert le théorème de Gauss ?\nما فائدة مبرهنة غاوس؟",
+      "q": "À quoi sert le théorème de Gauss ?",
       "choices": [
-        "نقسم على صفر",
-        "ننقل القابلية للقسمة من a×b إلى b",
-        "نحسب PGCD",
-        "نفكك الأعداد"
+        "À diviser par zéro",
+        "À décomposer les nombres",
+        "À transférer la divisibilité de a×b vers b",
+        "À calculer le PGCD"
       ],
-      "answer": 1,
-      "explain": "غاوس: إذا قسم c العدد a×b وكان أوليا مع a، فالقسمة تنتقل إلى b."
+      "answer": 2,
+      "explain": "Gauss : si c divise a×b et est premier avec a, la divisibilité passe à b."
     }
   ]
 

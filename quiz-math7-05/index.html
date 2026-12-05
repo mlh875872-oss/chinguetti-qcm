@@ -1,293 +1,293 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختبار: الأعداد الأولية (nombres premiers) — حسابيات السنة السابعة (باك C) (20 سؤالًا)</title>
-<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
-<link rel="stylesheet" href="../assets/style.css?v=4">
-<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+<title>Quiz : Les nombres premiers — Arithmétique Terminale C (20 questions)</title>
+<link rel="stylesheet" href="../assets/style7.css?v=1">
+<style>.question{white-space:pre-line}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a href="../">→ كل الاختبارات</a>
+    <a href="../">← Tous les quiz</a>
     <span class="qcount" id="count"></span>
   </div>
   <div class="progress"><div id="bar"></div></div>
   <div id="quiz"></div>
-  <p class="footer">أكاديمية لكويسي — الحسابيات 7C، الدرس 5: الأعداد الأولية</p>
+  <p class="footer">Académie Legweissi — Arithmétique 7C, Leçon 5 : les nombres premiers</p>
 </div>
 <script>
 window.QUIZ_DATA = {
-  "labels": {
-    "question": "السؤال",
-    "good": "✔ أحسنت! إجابة صحيحة",
-    "bad": "✘ إجابة خاطئة، لا بأس!",
-    "next": "السؤال التالي",
-    "result": "عرض النتيجة",
-    "restart": "إعادة الاختبار",
-    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
-    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
-    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
-    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+"labels": {
+    "question": "Question",
+    "good": "\u2714 Bonne r\u00e9ponse !",
+    "bad": "\u2718 Mauvaise r\u00e9ponse, ce n'est pas grave !",
+    "next": "Question suivante",
+    "result": "Voir le r\u00e9sultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Excellent ! Tu ma\u00eetrises toute la le\u00e7on \ud83c\udf89",
+    "m2": "Tr\u00e8s bien ! Revois les questions rat\u00e9es.",
+    "m3": "Pas mal, regarde de nouveau la le\u00e7on puis r\u00e9essaie.",
+    "m4": "Revois la le\u00e7on avec ton professeur puis r\u00e9essaie.",
     "praises": [
-      "أحسنت يا بطل! 🎉",
-      "رائع! إجابة صحيحة 🌟",
-      "ممتاز! 👏",
-      "صحيح! أنت ذكي ✨",
-      "برافو عليك! 🎈"
+      "Bravo ! \ud83c\udf89",
+      "Excellent ! \ud83c\udf1f",
+      "Bonne r\u00e9ponse ! \ud83d\udc4f",
+      "C'est juste ! \u2728",
+      "Super ! \ud83c\udf88"
     ],
     "encourages": [
-      "لا بأس! ستنجح في المرة القادمة 💪",
-      "قريب! تذكر الدرس جيدا 🤗",
-      "محاولة جيدة! راجع التفسير 🌈"
+      "Pas grave ! Tu y arriveras \ud83d\udcaa",
+      "Presque ! Revois la le\u00e7on \ud83e\udd17",
+      "Bien essay\u00e9 ! Lis l'explication \ud83c\udf08"
     ],
-    "tfTrue": "✅ صح",
-    "tfFalse": "❌ خطأ",
-    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
-    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+    "tfTrue": "\u2705 Vrai",
+    "tfFalse": "\u274c Faux",
+    "tapHint": "Touche le bon endroit \ud83d\udc46",
+    "matchHint": "Touche un \u00e9l\u00e9ment d'une colonne puis celui qui correspond dans l'autre"
   },
-  "questions":   [
+  
+"questions":   [
     {
       "emoji": "🧮",
-      "q": "12 boules en rectangle : combien de façons ?\n12 كرة في مستطيل: كم طريقة؟",
+      "q": "12 boules en rectangle : combien de façons ?",
       "choices": [
-        "4 طرق",
-        "3 طرق: 1×12 و2×6 و3×4",
-        "طريقة واحدة",
-        "طريقتان فقط"
+        "Une seule façon",
+        "4 façons",
+        "Deux façons seulement",
+        "3 façons : 1×12, 2×6 et 3×4"
+      ],
+      "answer": 3,
+      "explain": "12 = 1×12 = 2×6 = 3×4 : trois façons."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Et avec 7 boules ?",
+      "choices": [
+        "Une seule façon : 1×7",
+        "Trois façons",
+        "Deux façons",
+        "Aucune"
+      ],
+      "answer": 0,
+      "explain": "7 ne se range qu'en une seule ligne : 1×7."
+    },
+    {
+      "emoji": "📖",
+      "q": "Un nombre premier a exactement…",
+      "choices": [
+        "beaucoup de diviseurs",
+        "deux diviseurs positifs : 1 et lui-même",
+        "un seul diviseur",
+        "trois diviseurs"
       ],
       "answer": 1,
-      "explain": "12 = 1×12 = 2×6 = 3×4: ثلاث طرق."
-    },
-    {
-      "emoji": "🧮",
-      "q": "Et avec 7 boules ?\nومع 7 كرات؟",
-      "choices": [
-        "لا شيء",
-        "ثلاث طرق",
-        "طريقة واحدة فقط: 1×7",
-        "طريقتان"
-      ],
-      "answer": 2,
-      "explain": "7 لا تُرتب إلا في صف واحد: 1×7."
+      "explain": "Un nombre premier a exactement deux diviseurs positifs : 1 et lui-même."
     },
     {
       "emoji": "📖",
-      "q": "Un nombre premier a exactement…\nالعدد الأولي له بالضبط…",
+      "q": "Un nombre qui n'est pas premier s'appelle…",
       "choices": [
-        "قاسمان موجبان: 1 ونفسه",
-        "قاسم واحد فقط",
-        "قواسم كثيرة",
-        "ثلاثة قواسم"
-      ],
-      "answer": 0,
-      "explain": "العدد الأولي (nombre premier): قاسمان موجبان فقط، 1 ونفسه."
-    },
-    {
-      "emoji": "📖",
-      "q": "« Nombre premier » en arabe :\nترجمة nombre premier بالعربية:",
-      "choices": [
-        "عدد أولي",
-        "عدد زوجي",
-        "عدد مركب",
-        "عدد كسري"
-      ],
-      "answer": 0,
-      "explain": "nombre premier = عدد أولي."
-    },
-    {
-      "emoji": "📖",
-      "q": "Un nombre qui n'est pas premier s'appelle…\nالعدد الذي ليس أوليا نسميه…",
-      "choices": [
-        "عددا سالبا",
-        "عددا فرديا",
-        "عددا مثاليا",
-        "عددا مركبا (composé)"
+        "un nombre impair",
+        "un nombre négatif",
+        "un nombre parfait",
+        "un nombre composé"
       ],
       "answer": 3,
-      "explain": "غير الأولي = مركب (composé)."
+      "explain": "Non premier = composé."
+    },
+    {
+      "emoji": "📖",
+      "q": "« Nombre composé » veut dire…",
+      "choices": [
+        "qui se compose de chiffres",
+        "qui a plus de deux diviseurs positifs",
+        "qui est pair",
+        "qui est grand"
+      ],
+      "answer": 1,
+      "explain": "Un nombre composé a plus de deux diviseurs positifs."
     },
     {
       "emoji": "⚠️",
-      "q": "0 est-il premier ?\nهل 0 عدد أولي؟",
+      "q": "0 est-il premier ?",
       "choices": [
-        "لا نستطيع المعرفة",
-        "نعم، لأنه صغير",
-        "لا: كل عدد غير معدوم يقسمه",
-        "نعم"
+        "Oui",
+        "Oui, car il est petit",
+        "Non : tout nombre non nul le divise",
+        "On ne peut pas savoir"
       ],
       "answer": 2,
-      "explain": "كل عدد غير معدوم قاسم للصفر، فله قواسم كثيرة: ليس أوليا."
+      "explain": "Tout nombre non nul divise 0 : il a beaucoup de diviseurs, donc il n'est pas premier."
     },
     {
       "emoji": "⚠️",
-      "q": "1 est-il premier ?\nهل 1 عدد أولي؟",
+      "q": "1 est-il premier ?",
       "choices": [
-        "نعم، لأنه يقسم الكل",
-        "نعم",
-        "نعم، هو أصغر عدد",
-        "لا: له قاسم موجب واحد فقط"
+        "Non : il n'a qu'un seul diviseur positif",
+        "Oui",
+        "Oui, c'est le plus petit nombre",
+        "Oui, car il divise tout"
       ],
-      "answer": 3,
-      "explain": "1 له قاسم موجب واحد فقط (نفسه)، والأولي يحتاج قاسمين بالضبط."
+      "answer": 0,
+      "explain": "1 n'a qu'un seul diviseur positif (lui-même), alors qu'un nombre premier en a exactement deux."
     },
     {
       "emoji": "🔑",
-      "q": "2 est-il premier ?\nهل 2 عدد أولي؟",
+      "q": "2 est-il premier ?",
       "choices": [
-        "لا، لأنه زوجي",
-        "لا، لأنه صغير",
-        "نعم: قواسمه الموجبة 1 و2",
-        "لا، لأنه يقسم الكل"
+        "Non, car il est petit",
+        "Oui : ses diviseurs positifs sont 1 et 2",
+        "Non, car il divise tout",
+        "Non, car il est pair"
       ],
-      "answer": 2,
-      "explain": "2 أولي: قواسمه الموجبة هي 1 و2 فقط."
+      "answer": 1,
+      "explain": "2 est premier : ses seuls diviseurs positifs sont 1 et 2."
     },
     {
       "emoji": "🔑",
-      "q": "Le seul nombre premier pair est…\nالعدد الزوجي الأولي الوحيد هو…",
+      "q": "Le seul nombre premier pair est…",
       "choices": [
         "6",
-        "0",
         "4",
+        "0",
         "2"
       ],
       "answer": 3,
-      "explain": "كل زوجي أكبر من 2 يقسم على 2، فليس أوليا. 2 وحده أولي زوجي."
+      "explain": "Tout nombre pair plus grand que 2 est divisible par 2, donc pas premier. 2 est le seul premier pair."
     },
     {
       "emoji": "🧮",
-      "q": "9 est-il premier ?\nهل 9 عدد أولي؟",
+      "q": "9 est-il premier ?",
       "choices": [
-        "نعم",
-        "لا، لأنه مربع صغير",
-        "نعم، لأنه فردي",
-        "لا: 9 = 3 × 3"
+        "Oui, car il est impair",
+        "Non : 9 = 3 × 3",
+        "Non, car c'est un petit carré",
+        "Oui"
       ],
-      "answer": 3,
-      "explain": "قواسم 9 الموجبة: 1 و3 و9، ثلاثة قواسم: مركب."
+      "answer": 1,
+      "explain": "Les diviseurs positifs de 9 : 1, 3, 9 — trois diviseurs : composé."
     },
     {
       "emoji": "🧮",
-      "q": "11 est-il premier ?\nهل 11 عدد أولي؟",
+      "q": "11 est-il premier ?",
       "choices": [
-        "لا: 11 أكبر من 10",
-        "لا: 11 = 2 × 5 + 1",
-        "نعم: قواسمه 1 و11 فقط",
-        "لا: 11 فردي"
+        "Non : 11 est plus grand que 10",
+        "Non : 11 = 2 × 5 + 1",
+        "Oui : ses diviseurs sont 1 et 11 seulement",
+        "Non : 11 est impair"
       ],
       "answer": 2,
-      "explain": "11 لا يقبل القسمة إلا على 1 و11: أولي."
+      "explain": "11 n'est divisible que par 1 et 11 : premier."
     },
     {
       "emoji": "🧮",
-      "q": "15 est-il premier ?\nهل 15 عدد أولي؟",
+      "q": "15 est-il premier ?",
       "choices": [
-        "نعم، لأنه فردي",
-        "لا: 15 = 3 × 5",
-        "نعم",
-        "لا، لأنه ينتهي بـ 5 فقط"
+        "Oui",
+        "Oui, car il est impair",
+        "Non : 15 = 3 × 5",
+        "Non, seulement car il finit par 5"
       ],
-      "answer": 1,
-      "explain": "15 = 3 × 5: مركب."
+      "answer": 2,
+      "explain": "15 = 3 × 5 : composé."
     },
     {
       "emoji": "🧮",
-      "q": "13 est-il premier ?\nهل 13 عدد أولي؟",
+      "q": "13 est-il premier ?",
       "choices": [
-        "لا: 13 = 3 × 4 + 1",
-        "نعم",
-        "لا: 13 فردي",
-        "لا: 13 أكبر من 12"
+        "Non : 13 est plus grand que 12",
+        "Non : 13 = 3 × 4 + 1",
+        "Non : 13 est impair",
+        "Oui"
       ],
-      "answer": 1,
-      "explain": "قواسم 13 الموجبة: 1 و13 فقط: أولي."
+      "answer": 3,
+      "explain": "Les diviseurs positifs de 13 : 1 et 13 seulement : premier."
     },
     {
       "emoji": "📖",
-      "q": "Les premiers nombres premiers sont…\nالأعداد الأولية الأولى هي…",
+      "q": "Les premiers nombres premiers sont…",
       "choices": [
-        "1، 2، 3، 5، 7",
-        "3، 5، 7، 9، 11",
-        "2، 4، 6، 8",
-        "2، 3، 5، 7، 11، 13"
+        "1, 2, 3, 5, 7",
+        "2, 3, 5, 7, 11, 13",
+        "2, 4, 6, 8",
+        "3, 5, 7, 9, 11"
       ],
-      "answer": 3,
-      "explain": "انتبه: 1 ليس أوليا، و9 مركب. القائمة: 2، 3، 5، 7، 11، 13."
+      "answer": 1,
+      "explain": "Attention : 1 n'est pas premier et 9 est composé. La liste : 2, 3, 5, 7, 11, 13."
     },
     {
       "emoji": "🧮",
-      "q": "Les diviseurs positifs de 7 sont…\nالقواسم الموجبة للعدد 7 هي…",
+      "q": "Les diviseurs positifs de 7 sont…",
       "choices": [
-        "7 فقط",
-        "1، 7، 14",
-        "1، 2، 7",
-        "1 و7 فقط"
+        "7 seulement",
+        "1 et 7 seulement",
+        "1, 2, 7",
+        "1, 7, 14"
       ],
-      "answer": 3,
-      "explain": "7 أولي: قاسمان موجبان فقط."
+      "answer": 1,
+      "explain": "7 est premier : seulement deux diviseurs positifs."
     },
     {
       "emoji": "🧮",
-      "q": "21 est-il premier ?\nهل 21 عدد أولي؟",
+      "q": "21 est-il premier ?",
       "choices": [
-        "نعم، لأنه فردي",
-        "لا، لأنه أكبر من 20",
-        "لا: 21 = 3 × 7",
-        "نعم"
+        "Oui, car il est impair",
+        "Non, car il est plus grand que 20",
+        "Non : 21 = 3 × 7",
+        "Oui"
       ],
       "answer": 2,
-      "explain": "21 = 3 × 7: مركب."
+      "explain": "21 = 3 × 7 : composé."
     },
     {
       "emoji": "🧮",
-      "q": "17 est-il premier ?\nهل 17 عدد أولي؟",
+      "q": "17 est-il premier ?",
       "choices": [
-        "لا: 17 فردي",
-        "لا: 17 = 3 × 6 − 1",
-        "لا: 17 = 2 × 8 + 1",
-        "نعم"
+        "Non : 17 est impair",
+        "Non : 17 = 2 × 8 + 1",
+        "Non : 17 = 3 × 6 − 1",
+        "Oui"
       ],
       "answer": 3,
-      "explain": "17 لا يقبل القسمة إلا على 1 و17: أولي."
+      "explain": "17 n'est divisible que par 1 et 17 : premier."
     },
     {
       "emoji": "📖",
-      "q": "Un nombre composé a…\nالعدد المركب له…",
+      "q": "Un nombre composé a…",
       "choices": [
-        "لا قواسم",
-        "قاسم واحد",
-        "قاسمان بالضبط",
-        "أكثر من قاسمين موجبين"
+        "un seul diviseur",
+        "plus de deux diviseurs positifs",
+        "aucun diviseur",
+        "exactement deux diviseurs"
       ],
-      "answer": 3,
-      "explain": "المركب: أكثر من قاسمين موجبين (مثل 12: 1، 2، 3، 4، 6، 12)."
+      "answer": 1,
+      "explain": "Composé : plus de deux diviseurs positifs (par exemple 12 : 1, 2, 3, 4, 6, 12)."
     },
     {
       "emoji": "🧮",
-      "q": "4 est composé parce que…\n4 عدد مركب لأن…",
+      "q": "4 est composé parce que…",
       "choices": [
-        "هو عدد صغير",
-        "لا يقسم على 2",
-        "قواسمه الموجبة 1، 2، 4",
-        "هو عدد زوجي فقط"
+        "il n'est pas divisible par 2",
+        "il est pair seulement",
+        "ses diviseurs positifs sont 1, 2, 4",
+        "il est petit"
       ],
       "answer": 2,
-      "explain": "لـ 4 ثلاثة قواسم موجبة: 1 و2 و4."
+      "explain": "4 a trois diviseurs positifs : 1, 2 et 4."
     },
     {
       "emoji": "🔑",
-      "q": "Le plus petit nombre premier est…\nأصغر عدد أولي هو…",
+      "q": "Le plus petit nombre premier est…",
       "choices": [
-        "1",
-        "3",
         "2",
-        "0"
+        "1",
+        "0",
+        "3"
       ],
-      "answer": 2,
-      "explain": "0 و1 ليسا أوليين، فأصغر أولي هو 2."
+      "answer": 0,
+      "explain": "0 et 1 ne sont pas premiers : le plus petit premier est 2."
     }
   ]
 

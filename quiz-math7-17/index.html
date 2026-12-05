@@ -1,293 +1,293 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختبار: الخلاصة (révision du chapitre) — حسابيات السنة السابعة (باك C) (20 سؤالًا)</title>
-<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
-<link rel="stylesheet" href="../assets/style.css?v=4">
-<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+<title>Quiz : Révision du chapitre — Arithmétique Terminale C (20 questions)</title>
+<link rel="stylesheet" href="../assets/style7.css?v=1">
+<style>.question{white-space:pre-line}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a href="../">→ كل الاختبارات</a>
+    <a href="../">← Tous les quiz</a>
     <span class="qcount" id="count"></span>
   </div>
   <div class="progress"><div id="bar"></div></div>
   <div id="quiz"></div>
-  <p class="footer">أكاديمية لكويسي — الحسابيات 7C، الدرس 17: خلاصة الفصل</p>
+  <p class="footer">Académie Legweissi — Arithmétique 7C, Leçon 17 : révision du chapitre</p>
 </div>
 <script>
 window.QUIZ_DATA = {
-  "labels": {
-    "question": "السؤال",
-    "good": "✔ أحسنت! إجابة صحيحة",
-    "bad": "✘ إجابة خاطئة، لا بأس!",
-    "next": "السؤال التالي",
-    "result": "عرض النتيجة",
-    "restart": "إعادة الاختبار",
-    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
-    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
-    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
-    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+"labels": {
+    "question": "Question",
+    "good": "\u2714 Bonne r\u00e9ponse !",
+    "bad": "\u2718 Mauvaise r\u00e9ponse, ce n'est pas grave !",
+    "next": "Question suivante",
+    "result": "Voir le r\u00e9sultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Excellent ! Tu ma\u00eetrises toute la le\u00e7on \ud83c\udf89",
+    "m2": "Tr\u00e8s bien ! Revois les questions rat\u00e9es.",
+    "m3": "Pas mal, regarde de nouveau la le\u00e7on puis r\u00e9essaie.",
+    "m4": "Revois la le\u00e7on avec ton professeur puis r\u00e9essaie.",
     "praises": [
-      "أحسنت يا بطل! 🎉",
-      "رائع! إجابة صحيحة 🌟",
-      "ممتاز! 👏",
-      "صحيح! أنت ذكي ✨",
-      "برافو عليك! 🎈"
+      "Bravo ! \ud83c\udf89",
+      "Excellent ! \ud83c\udf1f",
+      "Bonne r\u00e9ponse ! \ud83d\udc4f",
+      "C'est juste ! \u2728",
+      "Super ! \ud83c\udf88"
     ],
     "encourages": [
-      "لا بأس! ستنجح في المرة القادمة 💪",
-      "قريب! تذكر الدرس جيدا 🤗",
-      "محاولة جيدة! راجع التفسير 🌈"
+      "Pas grave ! Tu y arriveras \ud83d\udcaa",
+      "Presque ! Revois la le\u00e7on \ud83e\udd17",
+      "Bien essay\u00e9 ! Lis l'explication \ud83c\udf08"
     ],
-    "tfTrue": "✅ صح",
-    "tfFalse": "❌ خطأ",
-    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
-    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+    "tfTrue": "\u2705 Vrai",
+    "tfFalse": "\u274c Faux",
+    "tapHint": "Touche le bon endroit \ud83d\udc46",
+    "matchHint": "Touche un \u00e9l\u00e9ment d'une colonne puis celui qui correspond dans l'autre"
   },
-  "questions":   [
+  
+"questions":   [
     {
       "emoji": "🧮",
-      "q": "17 = 5 × 3 + 2 : c'est une…\n17 = 5 × 3 + 2: هذه…",
+      "q": "17 = 5 × 3 + 2 : c'est une…",
       "choices": [
-        "قسمة إقليدية",
-        "كتابة في أساس",
-        "قاعدة 11",
-        "مبرهنة غاوس"
+        "application du critère de 11",
+        "application du théorème de Gauss",
+        "division euclidienne",
+        "écriture en base n"
+      ],
+      "answer": 2,
+      "explain": "Une division euclidienne, et le reste 2 est plus petit que 5. ✓"
+    },
+    {
+      "emoji": "🧮",
+      "q": "60 = 2² × 3 × 5 : c'est…",
+      "choices": [
+        "une décomposition en facteurs premiers",
+        "un critère de divisibilité",
+        "une division euclidienne",
+        "le théorème de Bézout"
       ],
       "answer": 0,
-      "explain": "division euclidienne: القسمة الإقليدية، والباقي 2 أصغر من 5. ✓"
+      "explain": "C'est la décomposition en facteurs premiers de 60."
     },
     {
       "emoji": "🧮",
-      "q": "60 = 2² × 3 × 5 : c'est…\n60 = 2² × 3 × 5: هذه…",
+      "q": "Question 1 de la révision : PGCD(90 ; 36) = ?",
       "choices": [
-        "قاعدة قسمة",
-        "مبرهنة بيزو",
-        "قسمة إقليدية",
-        "التفكيك إلى عوامل أولية"
-      ],
-      "answer": 3,
-      "explain": "décomposition en facteurs premiers: التفكيك إلى عوامل أولية."
-    },
-    {
-      "emoji": "🧮",
-      "q": "Question 1 de la révision : PGCD(90 ; 36) = ?\nسؤال الخلاصة 1: PGCD لـ 90 و36 = ؟",
-      "choices": [
-        "6",
         "36",
-        "9",
-        "18"
+        "6",
+        "18",
+        "9"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "PGCD(90 ; 36) = 18."
     },
     {
       "emoji": "🧮",
-      "q": "Vérifie : 90 = 18 × ? et 36 = 18 × ?\nتحقق: 90 = 18 × ؟ و36 = 18 × ؟",
+      "q": "Vérifie : 90 = 18 × ? et 36 = 18 × ?",
       "choices": [
-        "6 و4",
-        "5 و2",
-        "3 و2",
-        "9 و1"
+        "9 et 1",
+        "5 et 2",
+        "6 et 4",
+        "3 et 2"
       ],
       "answer": 1,
-      "explain": "90 = 18 × 5 و36 = 18 × 2. ✓"
+      "explain": "90 = 18 × 5 et 36 = 18 × 2. ✓"
     },
     {
       "emoji": "🧮",
-      "q": "Question 2 : 143 est-il premier ?\nسؤال الخلاصة 2: هل 143 عدد أولي؟",
+      "q": "Question 2 : 143 est-il premier ?",
       "choices": [
-        "لا: 143 = 3 × 47",
-        "لا: 143 = 11 × 13",
-        "نعم، لأنه فردي",
-        "نعم"
-      ],
-      "answer": 1,
-      "explain": "143 = 11 × 13: عدد مركب."
-    },
-    {
-      "emoji": "🧮",
-      "q": "Question 3 : reste de 10^100 divisé par 9 ?\nسؤال الخلاصة 3: باقي قسمة 10^100 على 9؟",
-      "choices": [
-        "1",
-        "0",
-        "100",
-        "9"
+        "Non : 143 = 11 × 13",
+        "Oui",
+        "Non : 143 = 3 × 47",
+        "Oui, car il est impair"
       ],
       "answer": 0,
-      "explain": "لأن 10 ≡ 1 [9]، فـ 10^100 ≡ 1 [9]: الباقي 1."
+      "explain": "143 = 11 × 13 : c'est un nombre composé."
+    },
+    {
+      "emoji": "🧮",
+      "q": "Question 3 : reste de 10^100 divisé par 9 ?",
+      "choices": [
+        "9",
+        "100",
+        "1",
+        "0"
+      ],
+      "answer": 2,
+      "explain": "Comme 10 ≡ 1 [9], on a 10^100 ≡ 1 [9] : le reste est 1."
     },
     {
       "emoji": "📖",
-      "q": "Pourquoi 10^100 ≡ 1 [9] ?\nلماذا 10^100 ≡ 1 [9]؟",
+      "q": "Pourquoi 10^100 ≡ 1 [9] ?",
       "choices": [
-        "لأن 10^100 كبير",
-        "لأن 9 يقسم 10",
-        "لأن 10 ≡ 1 [9]",
-        "لأن 100 زوجي"
+        "Parce que 9 divise 10",
+        "Parce que 10^100 est grand",
+        "Parce que 100 est pair",
+        "Parce que 10 ≡ 1 [9]"
       ],
-      "answer": 2,
-      "explain": "10 ≡ 1 [9]، وكل قوة لـ 1 تساوي 1."
+      "answer": 3,
+      "explain": "10 ≡ 1 [9], et toute puissance de 1 vaut 1."
     },
     {
       "emoji": "🧮",
-      "q": "(203)₅ en base 10 = ?\n(203)₅ في الأساس 10 = ؟",
+      "q": "(203)₅ en base 10 = ?",
       "choices": [
-        "203",
-        "53",
         "23",
-        "35"
+        "35",
+        "53",
+        "203"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "(203)₅ = 2×25 + 0×5 + 3 = 53."
     },
     {
       "emoji": "🔑",
-      "q": "Pour simplifier une fraction, on utilise…\nلتبسيط الكسور نستعمل…",
+      "q": "Pour simplifier une fraction, on utilise…",
       "choices": [
-        "التراجع",
-        "PGCD",
-        "PPCM فقط",
-        "الأساس 10"
+        "la base 10",
+        "le PGCD",
+        "le PPCM seulement",
+        "la récurrence"
       ],
       "answer": 1,
-      "explain": "نقسم البسط والمقام على PGCD لهما."
+      "explain": "On divise le numérateur et le dénominateur par leur PGCD."
     },
     {
       "emoji": "📖",
-      "q": "Deux nombres premiers entre eux ont…\nعددان أوليان فيما بينهما لهما…",
+      "q": "Deux nombres premiers entre eux ont…",
       "choices": [
-        "قاسم مشترك واحد فقط: 1",
-        "نفس القواسم",
-        "قاسم مشترك كبير",
-        "لا قواسم إطلاقا"
+        "les mêmes diviseurs",
+        "un grand diviseur commun",
+        "un seul diviseur commun : 1",
+        "aucun diviseur du tout"
       ],
-      "answer": 0,
-      "explain": "أوليان فيما بينهما: PGCD = 1."
+      "answer": 2,
+      "explain": "Premiers entre eux : PGCD = 1."
     },
     {
       "emoji": "📖",
-      "q": "Théorème de Bézout : si a et b sont premiers entre eux, il existe u et v avec…\nمبرهنة بيزو: توجد u وv بحيث…",
+      "q": "Théorème de Bézout : si a et b sont premiers entre eux, il existe u et v avec…",
       "choices": [
         "a×u + b×v = 0",
         "a×u + b×v = 1",
-        "u + v = 1",
-        "a×b = 1"
+        "a×b = 1",
+        "u + v = 1"
       ],
       "answer": 1,
-      "explain": "بيزو: a×u + b×v = 1 عندما يكون a وb أوليين فيما بينهما."
+      "explain": "Bézout : a×u + b×v = 1 quand a et b sont premiers entre eux."
     },
     {
       "emoji": "📖",
-      "q": "Théorème de Gauss : si c divise a×b et c est premier avec a, alors…\nمبرهنة غاوس: إذا قسم c العدد a×b وكان أوليا مع a، فإن…",
+      "q": "Théorème de Gauss : si c divise a×b et c est premier avec a, alors…",
       "choices": [
-        "c يقسم b",
-        "c يقسم a",
-        "c = b",
-        "c أولي"
+        "c divise a",
+        "c est premier",
+        "c divise b",
+        "c = b"
       ],
-      "answer": 0,
-      "explain": "غاوس: c يقسم b."
+      "answer": 2,
+      "explain": "Gauss : c divise b."
     },
     {
       "emoji": "🔑",
-      "q": "Critère de divisibilité par 9 :\nقاعدة القسمة على 9:",
+      "q": "Critère de divisibilité par 9 :",
       "choices": [
-        "9 يقسم مجموع الأرقام",
-        "رقم الوحدات 9",
-        "آخر رقمين",
-        "العدد فردي"
+        "9 divise la somme des chiffres",
+        "le nombre est impair",
+        "le chiffre des unités est 9",
+        "les deux derniers chiffres"
       ],
       "answer": 0,
-      "explain": "عدد يقبل القسمة على 9 إذا كان 9 يقسم مجموع أرقامه."
+      "explain": "Un nombre est divisible par 9 si 9 divise la somme de ses chiffres."
     },
     {
       "emoji": "🔑",
-      "q": "Critère de divisibilité par 11 :\nقاعدة القسمة على 11:",
+      "q": "Critère de divisibilité par 11 :",
       "choices": [
-        "رقم الوحدات 1",
-        "11 يقسم فرق مجموعي الرتب الزوجية والفردية",
-        "آخر رقمين",
-        "مجموع الأرقام فقط"
+        "la somme des chiffres seulement",
+        "le chiffre des unités est 1",
+        "les deux derniers chiffres",
+        "11 divise la différence des sommes des rangs pairs et impairs"
       ],
-      "answer": 1,
-      "explain": "إذا قسم 11 الفرق بين مجموعي الرتب فالعدد يقبل القسمة على 11."
+      "answer": 3,
+      "explain": "Si 11 divise la différence des deux sommes, le nombre est divisible par 11."
     },
     {
       "emoji": "📖",
-      "q": "Un nombre premier a…\nالعدد الأولي له…",
+      "q": "Un nombre premier a…",
       "choices": [
-        "ثلاثة قواسم",
-        "قاسمان موجبان بالضبط",
-        "قاسم واحد",
-        "أربعة قواسم"
+        "un seul diviseur",
+        "quatre diviseurs",
+        "exactement deux diviseurs positifs",
+        "trois diviseurs"
       ],
-      "answer": 1,
-      "explain": "الأولي: قاسمان موجبان بالضبط، 1 ونفسه."
+      "answer": 2,
+      "explain": "Premier : exactement deux diviseurs positifs, 1 et lui-même."
     },
     {
       "emoji": "⚠️",
-      "q": "1 est-il un nombre premier ?\nهل 1 عدد أولي؟",
+      "q": "1 est-il un nombre premier ?",
       "choices": [
-        "نعم",
-        "نعم، أصغر عدد",
-        "أحيانا",
-        "لا"
+        "Parfois",
+        "Non",
+        "Oui, le plus petit nombre",
+        "Oui"
       ],
-      "answer": 3,
-      "explain": "1 له قاسم موجب واحد فقط: ليس أوليا."
+      "answer": 1,
+      "explain": "1 n'a qu'un seul diviseur positif : il n'est pas premier."
     },
     {
       "emoji": "🔑",
-      "q": "L'algorithme d'Euclide sert à trouver…\nخوارزمية إقليدس تستعمل لإيجاد…",
+      "q": "L'algorithme d'Euclide sert à trouver…",
       "choices": [
-        "الأعداد الأولية",
-        "PGCD",
-        "الباقي فقط",
-        "الأساس n"
-      ],
-      "answer": 1,
-      "explain": "algorithme d'Euclide: طريقة لحساب PGCD بقسمات متتالية."
-    },
-    {
-      "emoji": "📖",
-      "q": "Le PPCM de deux nombres est leur plus petit…\nPPCM لعددين هو أصغر…",
-      "choices": [
-        "فرق بينهما",
-        "قاسم مشترك لهما",
-        "مضاعف مشترك لهما",
-        "عدد أولي"
+        "seulement le reste",
+        "la base n",
+        "le PGCD",
+        "les nombres premiers"
       ],
       "answer": 2,
-      "explain": "PPCM: plus petit multiple commun = أصغر مضاعف مشترك."
+      "explain": "L'algorithme d'Euclide : une méthode pour calculer le PGCD par divisions successives."
     },
     {
       "emoji": "📖",
-      "q": "Théorème de Gauss utile quand…\nمبرهنة غاوس تفيد عندما…",
+      "q": "Le PPCM de deux nombres est leur plus petit…",
       "choices": [
-        "نريد الجمع فقط",
-        "c يقسم a×b وأولي مع a",
-        "نقسم على 0",
-        "الأعداد سالبة فقط"
+        "diviseur commun",
+        "nombre premier",
+        "écart",
+        "multiple commun"
       ],
-      "answer": 1,
-      "explain": "شروط غاوس: c | a×b وPGCD(a ; c) = 1، والنتيجة c | b."
+      "answer": 3,
+      "explain": "PPCM : plus petit multiple commun aux deux nombres."
+    },
+    {
+      "emoji": "📖",
+      "q": "Le théorème de Gauss est utile quand…",
+      "choices": [
+        "on veut seulement additionner",
+        "les nombres sont négatifs seulement",
+        "on divise par 0",
+        "c divise a×b et c est premier avec a"
+      ],
+      "answer": 3,
+      "explain": "Conditions de Gauss : c | a×b et PGCD(a ; c) = 1, et la conclusion : c | b."
     },
     {
       "emoji": "🎯",
-      "q": "Conseil de fin de chapitre :\nنصيحة آخر الفصل:",
+      "q": "Conseil de fin de chapitre :",
       "choices": [
-        "راجع الدرس وحل تمارين الكتاب",
-        "توقف هنا",
-        "راجع غدا فقط",
-        "احفظ دون فهم"
+        "Revois seulement demain",
+        "Revois la leçon et fais les exercices du livre",
+        "Apprends par cœur sans comprendre",
+        "Arrête-toi ici"
       ],
-      "answer": 0,
-      "explain": "راجع الفصل وحل تمارين الكتاب: بالتوفيق! 🍀"
+      "answer": 1,
+      "explain": "Revois le chapitre et fais les exercices du livre : bonne chance ! 🍀"
     }
   ]
 

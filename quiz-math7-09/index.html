@@ -1,293 +1,293 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختبار: تبسيط الكسور (fractions irréductibles) — حسابيات السنة السابعة (باك C) (20 سؤالًا)</title>
-<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
-<link rel="stylesheet" href="../assets/style.css?v=4">
-<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+<title>Quiz : La simplification des fractions — Arithmétique Terminale C (20 questions)</title>
+<link rel="stylesheet" href="../assets/style7.css?v=1">
+<style>.question{white-space:pre-line}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a href="../">→ كل الاختبارات</a>
+    <a href="../">← Tous les quiz</a>
     <span class="qcount" id="count"></span>
   </div>
   <div class="progress"><div id="bar"></div></div>
   <div id="quiz"></div>
-  <p class="footer">أكاديمية لكويسي — الحسابيات 7C، الدرس 9: تبسيط الكسور</p>
+  <p class="footer">Académie Legweissi — Arithmétique 7C, Leçon 9 : simplification des fractions</p>
 </div>
 <script>
 window.QUIZ_DATA = {
-  "labels": {
-    "question": "السؤال",
-    "good": "✔ أحسنت! إجابة صحيحة",
-    "bad": "✘ إجابة خاطئة، لا بأس!",
-    "next": "السؤال التالي",
-    "result": "عرض النتيجة",
-    "restart": "إعادة الاختبار",
-    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
-    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
-    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
-    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+"labels": {
+    "question": "Question",
+    "good": "\u2714 Bonne r\u00e9ponse !",
+    "bad": "\u2718 Mauvaise r\u00e9ponse, ce n'est pas grave !",
+    "next": "Question suivante",
+    "result": "Voir le r\u00e9sultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Excellent ! Tu ma\u00eetrises toute la le\u00e7on \ud83c\udf89",
+    "m2": "Tr\u00e8s bien ! Revois les questions rat\u00e9es.",
+    "m3": "Pas mal, regarde de nouveau la le\u00e7on puis r\u00e9essaie.",
+    "m4": "Revois la le\u00e7on avec ton professeur puis r\u00e9essaie.",
     "praises": [
-      "أحسنت يا بطل! 🎉",
-      "رائع! إجابة صحيحة 🌟",
-      "ممتاز! 👏",
-      "صحيح! أنت ذكي ✨",
-      "برافو عليك! 🎈"
+      "Bravo ! \ud83c\udf89",
+      "Excellent ! \ud83c\udf1f",
+      "Bonne r\u00e9ponse ! \ud83d\udc4f",
+      "C'est juste ! \u2728",
+      "Super ! \ud83c\udf88"
     ],
     "encourages": [
-      "لا بأس! ستنجح في المرة القادمة 💪",
-      "قريب! تذكر الدرس جيدا 🤗",
-      "محاولة جيدة! راجع التفسير 🌈"
+      "Pas grave ! Tu y arriveras \ud83d\udcaa",
+      "Presque ! Revois la le\u00e7on \ud83e\udd17",
+      "Bien essay\u00e9 ! Lis l'explication \ud83c\udf08"
     ],
-    "tfTrue": "✅ صح",
-    "tfFalse": "❌ خطأ",
-    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
-    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+    "tfTrue": "\u2705 Vrai",
+    "tfFalse": "\u274c Faux",
+    "tapHint": "Touche le bon endroit \ud83d\udc46",
+    "matchHint": "Touche un \u00e9l\u00e9ment d'une colonne puis celui qui correspond dans l'autre"
   },
-  "questions":   [
+  
+"questions":   [
     {
       "emoji": "🔑",
-      "q": "Pour simplifier une fraction, on utilise…\nلتبسيط الكسور نستعمل…",
+      "q": "Pour simplifier une fraction, on utilise…",
       "choices": [
-        "الطرح فقط",
-        "الجمع",
-        "التخمين",
-        "PGCD (القاسم المشترك الأكبر)"
+        "seulement la soustraction",
+        "le PGCD (plus grand commun diviseur)",
+        "le hasard",
+        "l'addition"
       ],
-      "answer": 3,
-      "explain": "نستعمل PGCD لنقسم البسط والمقام عليه."
+      "answer": 1,
+      "explain": "On divise le numérateur et le dénominateur par leur PGCD."
     },
     {
       "emoji": "🧮",
-      "q": "Décomposition de 72 :\nتفكيك 72 إلى عوامل أولية:",
+      "q": "Décomposition de 72 en facteurs premiers :",
       "choices": [
-        "72 = 3³ × 8",
-        "72 = 2⁶",
         "72 = 2³ × 3²",
-        "72 = 2 × 36"
+        "72 = 2⁶",
+        "72 = 2 × 36",
+        "72 = 3³ × 8"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "72 = 8 × 9 = 2³ × 3²."
     },
     {
       "emoji": "🧮",
-      "q": "Décomposition de 64 :\nتفكيك 64:",
+      "q": "Décomposition de 64 :",
       "choices": [
+        "64 = 4 × 16 seulement",
         "64 = 2⁵ × 2",
-        "64 = 4 × 16 فقط",
-        "64 = 2³ × 3",
-        "64 = 2⁶"
+        "64 = 2⁶",
+        "64 = 2³ × 3"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "64 = 2 × 2 × 2 × 2 × 2 × 2 = 2⁶."
     },
     {
       "emoji": "🧮",
-      "q": "PGCD(72 ; 64) = ?\nPGCD لـ 72 و64 = ؟",
+      "q": "PGCD(72 ; 64) = ?",
       "choices": [
+        "2³ = 8",
         "2⁶ = 64",
-        "3² = 9",
         "2",
-        "2³ = 8"
+        "3² = 9"
       ],
-      "answer": 3,
-      "explain": "المشترك: 2³ فقط (لا 3 في 64)، إذن PGCD = 8."
+      "answer": 0,
+      "explain": "Facteur commun : 2³ seulement (pas de 3 dans 64), donc PGCD = 8."
     },
     {
       "emoji": "🧮",
-      "q": "72/64 simplifié donne…\nتبسيط الكسر 72/64 يعطي…",
+      "q": "72/64 simplifié donne…",
       "choices": [
-        "8/9",
-        "3/4",
         "36/32",
-        "9/8"
+        "8/9",
+        "9/8",
+        "3/4"
       ],
-      "answer": 3,
-      "explain": "نقسم على 8: 72 ÷ 8 = 9 و64 ÷ 8 = 8: الناتج 9/8."
+      "answer": 2,
+      "explain": "On divise par 8 : 72 ÷ 8 = 9 et 64 ÷ 8 = 8 : le résultat est 9/8."
     },
     {
       "emoji": "🔑",
-      "q": "PGCD(9 ; 8) = 1, donc 9/8 est…\nPGCD لـ 9 و8 = 1، إذن الكسر 9/8…",
+      "q": "PGCD(9 ; 8) = 1, donc 9/8 est…",
       "choices": [
-        "كسر عشري",
-        "irréductible (غير قابل للتبسيط)",
-        "قابل للتبسيط",
-        "يساوي 1"
+        "égal à 1",
+        "irréductible",
+        "simplifiable",
+        "une fraction décimale"
       ],
       "answer": 1,
-      "explain": "إذا كان PGCD للبسط والمقام = 1 فالكسر irréductible."
+      "explain": "Si le PGCD du numérateur et du dénominateur vaut 1, la fraction est irréductible."
     },
     {
       "emoji": "📖",
-      "q": "« Irréductible » veut dire…\nكلمة irréductible تعني…",
+      "q": "« Irréductible » veut dire…",
       "choices": [
-        "كسر سالب",
-        "لا يمكن تبسيط الكسر أكثر",
-        "الكسر يساوي صفرا",
-        "البسط أكبر من المقام"
-      ],
-      "answer": 1,
-      "explain": "irréductible: لا يُبسَّط أكثر، لأن قاسمهما المشترك الأكبر 1."
-    },
-    {
-      "emoji": "🧮",
-      "q": "382/534 : première simplification par 2 :\n382/534: نبسط أولا على 2:",
-      "choices": [
-        "191/267",
-        "191/534",
-        "96/134",
-        "382/267"
+        "qu'on ne peut plus simplifier la fraction",
+        "que le numérateur est plus grand que le dénominateur",
+        "une fraction négative",
+        "que la fraction vaut zéro"
       ],
       "answer": 0,
-      "explain": "382 ÷ 2 = 191 و534 ÷ 2 = 267."
+      "explain": "Irréductible : on ne peut plus la simplifier, car leur plus grand diviseur commun est 1."
     },
     {
       "emoji": "🧮",
-      "q": "191 est…\nالعدد 191 هو…",
+      "q": "382/534 : première simplification par 2 :",
       "choices": [
-        "عدد مركب",
-        "مضاعف لـ 7",
-        "عدد أولي",
-        "مضاعف لـ 3"
+        "382/267",
+        "191/534",
+        "191/267",
+        "96/134"
       ],
       "answer": 2,
-      "explain": "191 عدد أولي: لا يقبل القسمة إلا على 1 ونفسه."
+      "explain": "382 ÷ 2 = 191 et 534 ÷ 2 = 267."
+    },
+    {
+      "emoji": "🧮",
+      "q": "191 est…",
+      "choices": [
+        "un multiple de 7",
+        "un nombre premier",
+        "un nombre composé",
+        "un multiple de 3"
+      ],
+      "answer": 1,
+      "explain": "191 est premier : il n'est divisible que par 1 et lui-même."
     },
     {
       "emoji": "🔑",
-      "q": "191 ne divise pas 267, donc 191/267 est…\n191 لا يقسم 267، إذن الكسر 191/267…",
+      "q": "191 ne divise pas 267, donc 191/267 est…",
       "choices": [
+        "simplifiable par 2",
         "irréductible",
-        "قابل للتبسيط على 3",
-        "يساوي نصفا",
-        "قابل للتبسيط على 2"
+        "égale à un demi",
+        "simplifiable par 3"
       ],
-      "answer": 0,
-      "explain": "بما أن 191 أولي ولا يقسم 267، فلا قاسم مشترك غير 1: الكسر غير قابل للتبسيط."
+      "answer": 1,
+      "explain": "Comme 191 est premier et ne divise pas 267, il n'y a pas de diviseur commun autre que 1 : la fraction est irréductible."
     },
     {
       "emoji": "🧮",
-      "q": "Simplifie 12/18 :\nبسط الكسر 12/18:",
+      "q": "Simplifie 12/18 :",
       "choices": [
+        "4/6",
         "3/2",
         "2/3",
-        "4/6",
         "6/9"
       ],
-      "answer": 1,
-      "explain": "PGCD(12 ; 18) = 6: 12 ÷ 6 = 2 و18 ÷ 6 = 3: الناتج 2/3."
+      "answer": 2,
+      "explain": "PGCD(12 ; 18) = 6 : 12 ÷ 6 = 2 et 18 ÷ 6 = 3 : le résultat est 2/3."
     },
     {
       "emoji": "🧮",
-      "q": "PGCD(12 ; 18) = ?\nPGCD لـ 12 و18 = ؟",
+      "q": "PGCD(12 ; 18) = ?",
       "choices": [
+        "3",
         "2",
-        "36",
         "6",
-        "3"
+        "36"
       ],
       "answer": 2,
-      "explain": "قواسم 12: 1،2،3،4،6،12؛ قواسم 18: 1،2،3،6،9،18؛ أكبر مشترك: 6."
+      "explain": "Diviseurs de 12 : 1, 2, 3, 4, 6, 12 ; diviseurs de 18 : 1, 2, 3, 6, 9, 18 ; le plus grand commun : 6."
     },
     {
       "emoji": "🧮",
-      "q": "Simplifie 25/35 :\nبسط الكسر 25/35:",
+      "q": "Simplifie 25/35 :",
       "choices": [
-        "5/7",
         "1/7",
-        "25/7",
-        "5/5"
+        "5/7",
+        "5/5",
+        "25/7"
       ],
-      "answer": 0,
-      "explain": "PGCD = 5: 25 ÷ 5 = 5 و35 ÷ 5 = 7: الناتج 5/7."
+      "answer": 1,
+      "explain": "PGCD = 5 : 25 ÷ 5 = 5 et 35 ÷ 5 = 7 : le résultat est 5/7."
     },
     {
       "emoji": "🔑",
-      "q": "Une fraction est irréductible quand PGCD(numérateur ; dénominateur) = ?\nالكسر غير قابل للتبسيط عندما PGCD للبسط والمقام = ؟",
+      "q": "Une fraction est irréductible quand PGCD(numérateur ; dénominateur) = ?",
       "choices": [
+        "le numérateur lui-même",
         "1",
-        "البسط نفسه",
-        "2",
-        "0"
+        "0",
+        "2"
       ],
-      "answer": 0,
-      "explain": "PGCD = 1 يعني لا قاسم مشتركا غير 1: لا تبسيط ممكن."
+      "answer": 1,
+      "explain": "PGCD = 1 veut dire aucun diviseur commun autre que 1 : aucune simplification possible."
     },
     {
       "emoji": "📖",
-      "q": "2³ veut dire…\n2³ تعني…",
+      "q": "2³ veut dire…",
       "choices": [
+        "2 × 2 × 2 = 8",
         "3 × 3 = 9",
-        "2 × 3 = 6",
         "2 + 3 = 5",
-        "2 × 2 × 2 = 8"
+        "2 × 3 = 6"
       ],
-      "answer": 3,
-      "explain": "الأس 3: نضرب 2 في نفسها ثلاث مرات: 2³ = 8."
+      "answer": 0,
+      "explain": "L'exposant 3 : on multiplie 2 par lui-même trois fois : 2³ = 8."
     },
     {
       "emoji": "🧮",
-      "q": "Décomposition de 36 en facteurs premiers :\nتفكيك 36 إلى عوامل أولية:",
+      "q": "Décomposition de 36 en facteurs premiers :",
       "choices": [
+        "36 = 4 × 9 seulement",
+        "36 = 6² seulement",
         "36 = 2 × 3",
-        "36 = 2² × 3²",
-        "36 = 4 × 9 فقط",
-        "36 = 6² فقط"
+        "36 = 2² × 3²"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "36 = 4 × 9 = 2² × 3²."
     },
     {
       "emoji": "🧮",
-      "q": "Avec 36 = 2² × 3² et 24 = 2³ × 3, PGCD(36 ; 24) = ?\nباستعمال التفكيكين: PGCD لـ 36 و24 = ؟",
+      "q": "Avec 36 = 2² × 3² et 24 = 2³ × 3, PGCD(36 ; 24) = ?",
       "choices": [
-        "2² × 3 = 12",
-        "2² = 4",
         "3",
-        "2³ × 3² = 72"
+        "2² = 4",
+        "2³ × 3² = 72",
+        "2² × 3 = 12"
       ],
-      "answer": 0,
-      "explain": "نأخذ أصغر أس لكل عامل مشترك: 2² × 3 = 12."
+      "answer": 3,
+      "explain": "On prend le plus petit exposant de chaque facteur commun : 2² × 3 = 12."
     },
     {
       "emoji": "🧮",
-      "q": "Simplifie 24/36 :\nبسط الكسر 24/36:",
+      "q": "Simplifie 24/36 :",
       "choices": [
         "4/9",
+        "12/18",
         "3/4",
-        "2/3",
-        "12/18"
+        "2/3"
       ],
-      "answer": 2,
-      "explain": "نقسم على PGCD = 12: 24 ÷ 12 = 2 و36 ÷ 12 = 3."
+      "answer": 3,
+      "explain": "On divise par le PGCD 12 : 24 ÷ 12 = 2 et 36 ÷ 12 = 3."
     },
     {
       "emoji": "📖",
-      "q": "Si on divise le numérateur par 8, on doit…\nإذا قسمنا البسط على 8 وجب أن…",
+      "q": "Si on divise le numérateur par 8, on doit…",
       "choices": [
-        "نترك المقام كما هو",
-        "نقسم المقام على 8 أيضا",
-        "نقسم المقام على 2",
-        "نضرب المقام في 8"
+        "multiplier le dénominateur par 8",
+        "laisser le dénominateur tel quel",
+        "diviser le dénominateur par 8 aussi",
+        "diviser le dénominateur par 2"
       ],
-      "answer": 1,
-      "explain": "الكسر لا يتغير إذا قسمنا البسط والمقام على نفس العدد."
+      "answer": 2,
+      "explain": "La fraction ne change pas si on divise le numérateur et le dénominateur par le même nombre."
     },
     {
       "emoji": "🧮",
-      "q": "9/8 : peut-on encore simplifier ?\nهل يمكن تبسيط 9/8 أكثر؟",
+      "q": "9/8 : peut-on encore simplifier ?",
       "choices": [
-        "نعم، على 3",
-        "لا: PGCD(9 ; 8) = 1",
-        "نعم، على 9",
-        "نعم، على 2"
+        "Non : PGCD(9 ; 8) = 1",
+        "Oui, par 2",
+        "Oui, par 9",
+        "Oui, par 3"
       ],
-      "answer": 1,
-      "explain": "9 = 3² و8 = 2³: لا عامل مشترك: الكسر irréductible."
+      "answer": 0,
+      "explain": "9 = 3² et 8 = 2³ : aucun facteur commun : la fraction est irréductible."
     }
   ]
 

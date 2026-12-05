@@ -1,293 +1,293 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختبار: مسألة الأكياس (Introduction) — حسابيات السنة السابعة (باك C) (20 سؤالًا)</title>
-<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
-<link rel="stylesheet" href="../assets/style.css?v=4">
-<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+<title>Quiz : Le problème des sacs (introduction) — Arithmétique Terminale C (20 questions)</title>
+<link rel="stylesheet" href="../assets/style7.css?v=1">
+<style>.question{white-space:pre-line}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a href="../">→ كل الاختبارات</a>
+    <a href="../">← Tous les quiz</a>
     <span class="qcount" id="count"></span>
   </div>
   <div class="progress"><div id="bar"></div></div>
   <div id="quiz"></div>
-  <p class="footer">أكاديمية لكويسي — الحسابيات 7C، الدرس 1: مسألة الأكياس</p>
+  <p class="footer">Académie Legweissi — Arithmétique 7C, Leçon 1 : le problème des sacs</p>
 </div>
 <script>
 window.QUIZ_DATA = {
-  "labels": {
-    "question": "السؤال",
-    "good": "✔ أحسنت! إجابة صحيحة",
-    "bad": "✘ إجابة خاطئة، لا بأس!",
-    "next": "السؤال التالي",
-    "result": "عرض النتيجة",
-    "restart": "إعادة الاختبار",
-    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
-    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
-    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
-    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+"labels": {
+    "question": "Question",
+    "good": "\u2714 Bonne r\u00e9ponse !",
+    "bad": "\u2718 Mauvaise r\u00e9ponse, ce n'est pas grave !",
+    "next": "Question suivante",
+    "result": "Voir le r\u00e9sultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Excellent ! Tu ma\u00eetrises toute la le\u00e7on \ud83c\udf89",
+    "m2": "Tr\u00e8s bien ! Revois les questions rat\u00e9es.",
+    "m3": "Pas mal, regarde de nouveau la le\u00e7on puis r\u00e9essaie.",
+    "m4": "Revois la le\u00e7on avec ton professeur puis r\u00e9essaie.",
     "praises": [
-      "أحسنت يا بطل! 🎉",
-      "رائع! إجابة صحيحة 🌟",
-      "ممتاز! 👏",
-      "صحيح! أنت ذكي ✨",
-      "برافو عليك! 🎈"
+      "Bravo ! \ud83c\udf89",
+      "Excellent ! \ud83c\udf1f",
+      "Bonne r\u00e9ponse ! \ud83d\udc4f",
+      "C'est juste ! \u2728",
+      "Super ! \ud83c\udf88"
     ],
     "encourages": [
-      "لا بأس! ستنجح في المرة القادمة 💪",
-      "قريب! تذكر الدرس جيدا 🤗",
-      "محاولة جيدة! راجع التفسير 🌈"
+      "Pas grave ! Tu y arriveras \ud83d\udcaa",
+      "Presque ! Revois la le\u00e7on \ud83e\udd17",
+      "Bien essay\u00e9 ! Lis l'explication \ud83c\udf08"
     ],
-    "tfTrue": "✅ صح",
-    "tfFalse": "❌ خطأ",
-    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
-    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+    "tfTrue": "\u2705 Vrai",
+    "tfFalse": "\u274c Faux",
+    "tapHint": "Touche le bon endroit \ud83d\udc46",
+    "matchHint": "Touche un \u00e9l\u00e9ment d'une colonne puis celui qui correspond dans l'autre"
   },
-  "questions":   [
+  
+"questions":   [
     {
       "emoji": "📖",
-      "q": "Que veut-on faire avec les boules ?\nماذا نريد أن نفعل بالكرات؟",
+      "q": "Que veut-on faire avec les boules ?",
       "choices": [
-        "نضعها في أكياس متشابهة",
-        "نبيعها في السوق",
-        "نعدّها فقط",
-        "نلوّنها من جديد"
+        "Les mettre dans des sacs identiques",
+        "Seulement les compter",
+        "Les vendre au marché",
+        "Les repeindre"
       ],
       "answer": 0,
-      "explain": "84 كرة زرقاء و36 كرة صفراء، نضعها في أكياس متشابهة."
+      "explain": "84 boules bleues et 36 boules jaunes : on les répartit dans des sacs identiques."
     },
     {
       "emoji": "📖",
-      "q": "« Sacs identiques » veut dire…\n«أكياس متشابهة» تعني…",
+      "q": "« Sacs identiques » veut dire…",
       "choices": [
-        "نفس لون الكرات فقط",
-        "كل الكرات في كيس واحد",
-        "أكياس بألوان مختلفة",
-        "في كل كيس نفس عدد الزرقاء، ونفس عدد الصفراء"
+        "Dans chaque sac, le même nombre de bleues et le même nombre de jaunes",
+        "Des sacs de couleurs différentes",
+        "Toutes les boules dans un seul sac",
+        "Seulement des boules de la même couleur"
       ],
-      "answer": 3,
-      "explain": "التشابه في عدد الزرقاء وفي عدد الصفراء داخل كل كيس."
+      "answer": 0,
+      "explain": "Identique = même nombre de bleues et même nombre de jaunes dans chaque sac."
     },
     {
       "emoji": "📖",
-      "q": "Quelle condition est obligatoire ?\nما الشرط الواجب؟",
+      "q": "Quelle condition est obligatoire ?",
       "choices": [
-        "أن نستعمل أكياس كبيرة",
-        "أن نترك بعض الكرات خارجا",
-        "أن يكون عدد الأكياس 5",
-        "ألا تبقى أي كرة خارج الأكياس"
+        "Que le nombre de sacs soit 5",
+        "Qu'on laisse quelques boules de côté",
+        "Qu'aucune boule ne reste en dehors des sacs",
+        "Qu'on utilise de grands sacs"
       ],
-      "answer": 3,
-      "explain": "الشرط: لا كرة خارج الأكياس أبدا."
+      "answer": 2,
+      "explain": "La condition : aucune boule ne doit rester en dehors des sacs."
     },
     {
       "emoji": "🎯",
-      "q": "Quelle est la question du problème ?\nما هو سؤال المسألة؟",
+      "q": "Quelle est la question du problème ?",
       "choices": [
-        "كم لونا للكرات؟",
-        "كم كرة زرقاء عندنا؟",
-        "ما أصغر عدد من الأكياس؟",
-        "ما أكبر عدد ممكن من الأكياس؟"
+        "Quel est le plus petit nombre de sacs ?",
+        "Quel est le plus grand nombre possible de sacs ?",
+        "Combien y a-t-il de couleurs ?",
+        "Combien avons-nous de boules bleues ?"
       ],
-      "answer": 3,
-      "explain": "نبحث عن أكبر عدد ممكن من الأكياس."
+      "answer": 1,
+      "explain": "On cherche le plus grand nombre possible de sacs."
     },
     {
       "emoji": "🧮",
-      "q": "Essai avec 5 sacs : que donne 84 ÷ 5 ?\nنجرب 5 أكياس: ماذا تعطي 84 ÷ 5؟",
+      "q": "Essai avec 5 sacs : que donne 84 ÷ 5 ?",
       "choices": [
-        "15 والباقي 9",
-        "16 والباقي 4",
-        "16 والباقي 1",
-        "17 دون باق"
+        "17 sans reste",
+        "16 et il reste 1",
+        "16 et il reste 4",
+        "15 et il reste 9"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "84 = 5 × 16 + 4."
     },
     {
       "emoji": "📖",
-      "q": "Que montre le reste 4 ?\nماذا يعني الباقي 4؟",
+      "q": "Que montre le reste 4 ?",
       "choices": [
-        "تبقى 4 كرات خارج الأكياس",
-        "عندنا 4 كرات صفراء فقط",
-        "تنقص 4 أكياس",
-        "لا يعني شيئا"
+        "Il reste 4 boules en dehors des sacs",
+        "Il manque 4 sacs",
+        "Il ne veut rien dire",
+        "Il n'y a que 4 boules jaunes"
       ],
       "answer": 0,
-      "explain": "الباقي 4 أي 4 كرات لا تدخل في الأكياس: المحاولة فاشلة."
+      "explain": "Le reste 4 : 4 boules n'entrent pas dans les sacs, l'essai échoue."
     },
     {
       "emoji": "🔑",
-      "q": "Pourquoi 5 sacs ne convient pas ?\nلماذا لا تصلح 5 أكياس؟",
+      "q": "Pourquoi 5 sacs ne convient pas ?",
       "choices": [
-        "لأن 84 لا تنقسم على 5 دون باق",
-        "لأن 5 عدد صغير",
-        "لأن الكرات زرقاء",
-        "لأن 36 أكبر من 5"
+        "Parce que 36 est plus grand que 5",
+        "Parce que 5 est un petit nombre",
+        "Parce que les boules sont bleues",
+        "Parce que 84 n'est pas divisible par 5"
       ],
-      "answer": 0,
-      "explain": "السبب: 84 لا تنقسم على 5 دون باق، فتبقى كرات خارجا."
+      "answer": 3,
+      "explain": "84 n'est pas divisible par 5 : il reste des boules dehors."
     },
     {
       "emoji": "🧮",
-      "q": "Vérifie : 5 × 16 + 4 = ?\nتحقق: 5 × 16 + 4 = ?",
+      "q": "Vérifie : 5 × 16 + 4 = ?",
       "choices": [
         "74",
-        "80",
         "84",
-        "86"
+        "86",
+        "80"
       ],
-      "answer": 2,
-      "explain": "5 × 16 = 80، و80 + 4 = 84. ✓"
+      "answer": 1,
+      "explain": "5 × 16 = 80, et 80 + 4 = 84. ✓"
     },
     {
       "emoji": "🧮",
-      "q": "Et 36 boules en 5 sacs ?\nوهل تصلح 36 كرة في 5 أكياس؟",
+      "q": "Et 36 boules dans 5 sacs ?",
       "choices": [
-        "لا: 36 = 5 × 7 + 1",
-        "نعم: 36 = 5 × 6",
-        "نعم تماما دون باق",
-        "نعم: 36 = 5 × 8"
+        "Non : 36 = 5 × 7 + 1",
+        "Oui : 36 = 5 × 6",
+        "Oui : 36 = 5 × 8",
+        "Oui, exactement sans reste"
       ],
       "answer": 0,
-      "explain": "36 = 5 × 7 + 1، يبقى 1 خارجا."
+      "explain": "36 = 5 × 7 + 1 : il reste 1 boule dehors."
     },
     {
       "emoji": "🔑",
-      "q": "Un nombre de sacs qui marche doit…\nعدد الأكياس الصالح يجب أن…",
+      "q": "Un nombre de sacs qui marche doit…",
       "choices": [
-        "يقسم 84 و36 معا دون باق",
-        "يقسم 36 فقط",
-        "يكون أكبر من 36",
-        "يقسم 84 فقط"
+        "être plus grand que 36",
+        "diviser 36 seulement",
+        "diviser 84 seulement",
+        "diviser 84 et 36 à la fois, sans reste"
+      ],
+      "answer": 3,
+      "explain": "Les deux nombres doivent être divisibles par lui, sans reste."
+    },
+    {
+      "emoji": "🧮",
+      "q": "2 sacs, ça marche ?",
+      "choices": [
+        "Oui : 84 = 2 × 42 et 36 = 2 × 18",
+        "Oui mais avec un reste",
+        "Non, jamais",
+        "Seulement pour les bleues"
       ],
       "answer": 0,
-      "explain": "يجب أن ينقسم عليه العددان معا دون باق."
+      "explain": "84 = 2 × 42 et 36 = 2 × 18 : ça marche !"
     },
     {
       "emoji": "🧮",
-      "q": "2 sacs, ça marche ?\nهل يصلح كيسان؟",
+      "q": "3 sacs ?",
       "choices": [
-        "نعم: 84 = 2 × 42 و 36 = 2 × 18",
-        "نعم لكن مع باق",
-        "فقط للكرات الزرقاء",
-        "لا أبدا"
-      ],
-      "answer": 0,
-      "explain": "84 = 2 × 42 و 36 = 2 × 18: يصلح!"
-    },
-    {
-      "emoji": "🧮",
-      "q": "3 sacs ?\nو3 أكياس؟",
-      "choices": [
-        "فقط للصفراء",
-        "نعم: 84 = 3 × 28 و 36 = 3 × 12",
-        "لا: يبقى 2",
-        "لا: يبقى 1"
-      ],
-      "answer": 1,
-      "explain": "84 = 3 × 28 و 36 = 3 × 12: يصلح!"
-    },
-    {
-      "emoji": "🧮",
-      "q": "4 sacs ?\nو4 أكياس؟",
-      "choices": [
-        "لا: يبقى 1",
-        "نعم: 84 = 4 × 21 و 36 = 4 × 9",
-        "لا: يبقى 3",
-        "فقط للزرقاء"
-      ],
-      "answer": 1,
-      "explain": "84 = 4 × 21 و 36 = 4 × 9: يصلح!"
-    },
-    {
-      "emoji": "🧮",
-      "q": "6 sacs ?\nو6 أكياس؟",
-      "choices": [
-        "لا: يبقى 4",
-        "لا: يبقى 2",
-        "نعم: 84 = 6 × 14 و 36 = 6 × 6",
-        "فقط للصفراء"
+        "Non : il reste 2",
+        "Non : il reste 1",
+        "Oui : 84 = 3 × 28 et 36 = 3 × 12",
+        "Seulement pour les jaunes"
       ],
       "answer": 2,
-      "explain": "84 = 6 × 14 و 36 = 6 × 6: يصلح!"
+      "explain": "84 = 3 × 28 et 36 = 3 × 12 : ça marche !"
     },
     {
       "emoji": "🧮",
-      "q": "7 sacs ?\nو7 أكياس؟",
+      "q": "4 sacs ?",
       "choices": [
-        "لا: 84 = 7 × 11 + 3",
-        "نعم: 84 = 7 × 12 فيكفي",
-        "نعم تماما",
-        "لا: 36 = 7 × 5 + 1"
+        "Oui : 84 = 4 × 21 et 36 = 4 × 9",
+        "Non : il reste 3",
+        "Seulement pour les bleues",
+        "Non : il reste 1"
       ],
-      "answer": 3,
-      "explain": "84 = 7 × 12 تصلح، لكن 36 = 7 × 5 + 1: يبقى 1. لا يصلح."
+      "answer": 0,
+      "explain": "84 = 4 × 21 et 36 = 4 × 9 : ça marche !"
     },
     {
       "emoji": "🧮",
-      "q": "12 sacs ?\nو12 كيسا؟",
+      "q": "6 sacs ?",
       "choices": [
-        "لا: يبقى 6",
-        "نعم: 84 = 12 × 7 و 36 = 12 × 3",
-        "لا: يبقى 5",
-        "فقط للزرقاء"
+        "Seulement pour les jaunes",
+        "Non : il reste 4",
+        "Oui : 84 = 6 × 14 et 36 = 6 × 6",
+        "Non : il reste 2"
+      ],
+      "answer": 2,
+      "explain": "84 = 6 × 14 et 36 = 6 × 6 : ça marche !"
+    },
+    {
+      "emoji": "🧮",
+      "q": "7 sacs ?",
+      "choices": [
+        "Oui : 84 = 7 × 12 suffit",
+        "Non : 36 = 7 × 5 + 1",
+        "Oui, exactement",
+        "Non : 84 = 7 × 11 + 3"
       ],
       "answer": 1,
-      "explain": "84 = 12 × 7 و 36 = 12 × 3: يصلح!"
+      "explain": "84 = 7 × 12 convient, mais 36 = 7 × 5 + 1 : il reste 1. Ça ne marche pas."
     },
     {
       "emoji": "🧮",
-      "q": "9 sacs ?\nو9 أكياس؟",
+      "q": "12 sacs ?",
       "choices": [
-        "لا: 84 = 9 × 9 + 3",
-        "نعم: 36 = 9 × 4 فيكفي",
-        "نعم تماما",
-        "لا: 36 = 9 × 3 + 9"
-      ],
-      "answer": 0,
-      "explain": "36 = 9 × 4 تصلح، لكن 84 = 9 × 9 + 3: يبقى 3. لا يصلح."
-    },
-    {
-      "emoji": "📖",
-      "q": "Que va-t-on construire dans ce chapitre ?\nماذا سنبني في هذا الفصل؟",
-      "choices": [
-        "جدول الضرب",
-        "آلة حاسبة",
-        "لعبة كرات",
-        "الأدوات واحدة بعد الأخرى"
+        "Seulement pour les bleues",
+        "Non : il reste 6",
+        "Non : il reste 5",
+        "Oui : 84 = 12 × 7 et 36 = 12 × 3"
       ],
       "answer": 3,
-      "explain": "سنبني الأدوات واحدة بعد الأخرى حتى نصل إلى الجواب."
+      "explain": "84 = 12 × 7 et 36 = 12 × 3 : ça marche !"
+    },
+    {
+      "emoji": "🧮",
+      "q": "9 sacs ?",
+      "choices": [
+        "Non : 36 = 9 × 3 + 9",
+        "Oui, exactement",
+        "Oui : 36 = 9 × 4 suffit",
+        "Non : 84 = 9 × 9 + 3"
+      ],
+      "answer": 3,
+      "explain": "36 = 9 × 4 convient, mais 84 = 9 × 9 + 3 : il reste 3. Ça ne marche pas."
     },
     {
       "emoji": "📖",
-      "q": "Pourquoi ne pas essayer tous les nombres un par un ?\nلماذا لا نجرب كل الأعداد واحدا واحدا؟",
+      "q": "Que va-t-on construire dans ce chapitre ?",
       "choices": [
-        "لأنها طريقة بطيئة ولا تعلّمنا السبب",
-        "لأن الجواب هو 5",
-        "لأن الأعداد كبيرة جدا فقط",
-        "لأن الكرات كثيرة"
+        "Une table de multiplication",
+        "Un jeu de boules",
+        "Les outils, l'un après l'autre",
+        "Une calculatrice"
+      ],
+      "answer": 2,
+      "explain": "On construira les outils un par un jusqu'à trouver la réponse."
+    },
+    {
+      "emoji": "📖",
+      "q": "Pourquoi ne pas essayer tous les nombres un par un ?",
+      "choices": [
+        "C'est lent et ça n'explique pas pourquoi",
+        "Parce qu'il y a beaucoup de boules",
+        "Parce que la réponse est 5",
+        "Seulement parce que les nombres sont grands"
       ],
       "answer": 0,
-      "explain": "التخمين بطيء؛ بالأدوات نصل إلى الجواب ونفهم لماذا هو صحيح."
+      "explain": "Deviner est lent ; avec les outils, on trouve la réponse et on comprend pourquoi elle est juste."
     },
     {
       "emoji": "🎯",
-      "q": "À la fin du chapitre, tu sauras…\nفي آخر الفصل ستستطيع…",
+      "q": "À la fin du chapitre, tu sauras…",
       "choices": [
-        "أن تجيب بنفسك وتفهم لماذا الجواب صحيح",
-        "أن ترسم الأكياس",
-        "أن تعد الكرات أسرع",
-        "أن تحفظ الجواب فقط"
+        "dessiner les sacs",
+        "seulement retenir la réponse",
+        "compter les boules plus vite",
+        "répondre toi-même et comprendre pourquoi la réponse est juste"
       ],
-      "answer": 0,
-      "explain": "ستجيب بنفسك، وستفهم لماذا الجواب صحيح."
+      "answer": 3,
+      "explain": "Tu répondras toi-même, et tu comprendras pourquoi la réponse est juste."
     }
   ]
 
