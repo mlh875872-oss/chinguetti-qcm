@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: دفع التوازن ومشتقّات الأحماض — الكيمياء السنة السابعة (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>.question{white-space:pre-line;unicode-bidi:plaintext}</style>
+<style id="chimfix">.ill-img{max-width:none!important;width:100%!important;border-radius:12px;margin:0 0 12px}.emoji-banner{display:none!important}</style></head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الكيمياء: دفع التوازن ومشتقّات الأحماض</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "emoji": "",
+      "q": "Pour déplacer l'équilibre vers l'ester, on peut :\nلدفع التوازن نحو الإستر يمكن:",
+      "choices": [
+        "introduire l'un des réactifs en excès",
+        "diluer le mélange avec de l'eau",
+        "retirer l'acide et l'alcool",
+        "refroidir fortement"
+      ],
+      "answer": 0,
+      "explain": "زيادة أحد المتفاعلين.",
+      "img": "../assets/img/chim/equilibrage.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Deuxième moyen de déplacer l'équilibre :\nالوسيلة الثانية:",
+      "choices": [
+        "arrêter la réaction",
+        "ajouter de l'ester au départ",
+        "extraire l'ester ou l'eau au fur et à mesure",
+        "ajouter de l'eau"
+      ],
+      "answer": 2,
+      "explain": "نزع الإستر أو الماء أثناء تكوّنهما.",
+      "img": "../assets/img/chim/ethanoate_ethyle.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Si on retire l'eau formée, l'équilibre :\nإذا نزعنا الماء المتكوّن فإن التوازن:",
+      "choices": [
+        "se déplace vers l'acide",
+        "ne change pas",
+        "disparaît",
+        "se déplace vers l'ester"
+      ],
+      "answer": 3,
+      "explain": "يتحرّك نحو الإستر.",
+      "img": "../assets/img/chim/eau.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Avec 5 mol d'acide pour 1 mol d'alcool, le rendement est environ :\nخمسة مولات حمض لمول كحول:",
+      "choices": [
+        "95 %",
+        "67 %",
+        "33 %",
+        "5 %"
+      ],
+      "answer": 0,
+      "explain": "خمسة وتسعون بالمئة.",
+      "img": "../assets/img/chim/acide.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Ajouter un réactif en excès :\nإضافة متفاعل بزيادة:",
+      "choices": [
+        "augmente la quantité d'ester obtenue",
+        "diminue le rendement",
+        "rend la réaction instantanée",
+        "change la constante K"
+      ],
+      "answer": 0,
+      "explain": "يزيد كمية الإستر.",
+      "img": "../assets/img/chim/alcool.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Les dérivés de l'acide carboxylique sont :\nمشتقّات الحمض الكربوكسيلي:",
+      "choices": [
+        "alcanes, alcènes, alcynes",
+        "sels, bases, oxydes",
+        "esters, anhydrides, halogénures d'acide, amides, nitriles",
+        "métaux, gaz, liquides"
+      ],
+      "answer": 2,
+      "explain": "خمس عائلات.",
+      "img": "../assets/img/chim/acide.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Les deux dérivés utilisés pour estérifier sont :\nالمشتقّان المستعملان في الأسترة:",
+      "choices": [
+        "l'alcool et l'eau",
+        "l'ester et l'acide",
+        "le chlorure d'acyle et l'anhydride d'acide",
+        "l'amide et le nitrile"
+      ],
+      "answer": 2,
+      "explain": "كلوريد الأسيل وأنهدريد الحمض.",
+      "img": "../assets/img/chim/acides_anh.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "La formule générale d'un chlorure d'acyle est :\nالصيغة العامّة لكلوريد الأسيل:",
+      "choices": [
+        "R-COOR'",
+        "R-COCl",
+        "R-CO-O-CO-R",
+        "R-COOH"
+      ],
+      "answer": 1,
+      "explain": "مجموعة OH استُبدلت بذرّة كلور.",
+      "img": "../assets/img/chim/chlorure.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Dans un chlorure d'acyle, le groupe OH de l'acide est remplacé par :\nمجموعة OH استُبدلت بـ:",
+      "choices": [
+        "un atome d'azote",
+        "un groupe OR'",
+        "un atome d'oxygène",
+        "un atome de chlore"
+      ],
+      "answer": 3,
+      "explain": "ذرّة كلور.",
+      "img": "../assets/img/chim/acide_cl.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Pour nommer un chlorure d'acyle, la terminaison « oïque » devient :\nالنهاية oïque تصبح:",
+      "choices": [
+        "« ol »",
+        "« ate »",
+        "« ane »",
+        "« oyle »"
+      ],
+      "answer": 3,
+      "explain": "أويل.",
+      "img": "../assets/img/chim/chlorure.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Le mot « acide » est remplacé par :\nكلمة acide تُستبدل بـ:",
+      "choices": [
+        "« chlorure »",
+        "« alcool »",
+        "« ester »",
+        "« anhydride »"
+      ],
+      "answer": 0,
+      "explain": "كلوريد.",
+      "img": "../assets/img/chim/chlorure.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "CH3COCl s'appelle :\nاسم CH3COCl:",
+      "choices": [
+        "éthanoate d'éthyle",
+        "chlorure de propanoyle",
+        "chlorure d'éthanoyle",
+        "acide éthanoïque"
+      ],
+      "answer": 2,
+      "explain": "كلوريد الإيثانويل.",
+      "img": "../assets/img/chim/acide_cl.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "CH3CH2COCl s'appelle :\nاسم CH3CH2COCl:",
+      "choices": [
+        "chlorure d'éthanoyle",
+        "chlorure de propanoyle",
+        "propanoate de méthyle",
+        "chlorure de butanoyle"
+      ],
+      "answer": 1,
+      "explain": "كلوريد البروبانويل.",
+      "img": "../assets/img/chim/chlorure.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "On obtient un chlorure d'acyle en faisant agir sur l'acide :\nنحصل على كلوريد الأسيل بتأثير:",
+      "choices": [
+        "l'eau",
+        "NaOH",
+        "SOCl2 ou PCl5",
+        "H2SO4 seul"
+      ],
+      "answer": 2,
+      "explain": "كلوريد التيونيل أو خماسي كلوريد الفوسفور.",
+      "img": "../assets/img/chim/socl2.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Avec SOCl2, on obtient le chlorure d'acyle, SO2 et HCl. SO2 et HCl sont :\nSO2 وHCl:",
+      "choices": [
+        "des solides",
+        "des gaz",
+        "des sels",
+        "des liquides colorés"
+      ],
+      "answer": 1,
+      "explain": "غازان.",
+      "img": "../assets/img/chim/gaz_so2_hcl.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Avec PCl5, on obtient le chlorure d'acyle, HCl et :\nمع PCl5 نحصل أيضًا على:",
+      "choices": [
+        "SO2",
+        "H2O",
+        "POCl3",
+        "NaCl"
+      ],
+      "answer": 2,
+      "explain": "POCl3.",
+      "img": "../assets/img/chim/pcl5.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Un chlorure d'acyle mis en contact avec l'eau :\nكلوريد الأسيل مع الماء:",
+      "choices": [
+        "reste inchangé",
+        "donne un alcool",
+        "redonne l'acide carboxylique et HCl",
+        "donne un ester"
+      ],
+      "answer": 2,
+      "explain": "يعيد الحمض وHCl.",
+      "img": "../assets/img/chim/cl_eau.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "L'anhydride d'acide a pour formule générale :\nالصيغة العامّة لأنهدريد الحمض:",
+      "choices": [
+        "R-COOH",
+        "R-COO-R'",
+        "R-COCl",
+        "R1-CO-O-CO-R2"
+      ],
+      "answer": 3,
+      "explain": "حمضان مرتبطان بذرّة أكسجين.",
+      "img": "../assets/img/chim/anhydride.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "On obtient un anhydride en :\nنحصل على الأنهدريد بـ:",
+      "choices": [
+        "ajoutant de l'eau à un ester",
+        "chauffant un alcène",
+        "retirant une molécule d'eau entre deux molécules d'acide",
+        "oxydant un alcool"
+      ],
+      "answer": 2,
+      "explain": "نزع جزيء ماء بين جزيئين من الحمض.",
+      "img": "../assets/img/chim/acides_anh.jpg?v=1"
+    },
+    {
+      "emoji": "",
+      "q": "Anhydride mixte : les deux acides sont :\nالأنهدريد المختلط:",
+      "choices": [
+        "différents, nommés par ordre alphabétique",
+        "identiques",
+        "deux alcools",
+        "un acide et un alcool"
+      ],
+      "answer": 0,
+      "explain": "مختلفان، بالترتيب الأبجدي.",
+      "img": "../assets/img/chim/anh_mixte.jpg?v=1"
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
