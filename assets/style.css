@@ -218,3 +218,6 @@ html.ph .next-btn,html.ph .restart-btn{font-size:1.5rem;min-height:76px}
 html.ph .explain{font-size:1.35rem}
 html.ph .topbar a,html.ph .qcount{font-size:1.25rem}
 html.ph .footer{font-size:1.1rem}
+/* long LTR runs inside RTL questions must wrap on phones instead of being clipped */
+@media (max-width:700px){bdi[dir=ltr]{white-space:normal;max-width:100%}}
+html.ph bdi[dir=ltr]{white-space:normal;max-width:100%}
