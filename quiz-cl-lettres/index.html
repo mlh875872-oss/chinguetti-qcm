@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz : Les lettres — calcul littéral 5ème</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">← Tous les quiz</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — Calcul littéral 5ème (1/2) : les lettres, les conventions d'écriture, réduire et évaluer</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "Question",
+    "good": "✔ Bonne réponse !",
+    "bad": "✘ Mauvaise réponse",
+    "next": "Question suivante",
+    "result": "Voir le résultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Parfait ! Les lettres n'ont plus de secret pour toi 🎉",
+    "m2": "Très bien ! Revois les questions qui t'ont manqué.",
+    "m3": "Pas mal. Regarde de nouveau la vidéo et réessaie.",
+    "m4": "Revois la leçon, puis retente ta chance."
+  },
+  "questions": [
+    {
+      "q": "Dans la formule du périmètre d'un carré P = 4 × c, que représente la lettre c ?",
+      "choices": [
+        "Le périmètre du carré",
+        "La longueur du côté du carré",
+        "L'aire du carré",
+        "Un nombre qui ne change jamais"
+      ],
+      "answer": 1,
+      "explain": "c est un nombre déguisé : il vaut 2 pour un petit carré, 5 ou 7 pour un plus grand. Le 4, lui, ne change pas : un carré a toujours 4 côtés."
+    },
+    {
+      "q": "Un carré a un côté de 7 cm. Avec la formule P = 4 × c, combien vaut son périmètre P ?",
+      "choices": [
+        "11 cm",
+        "14 cm",
+        "28 cm",
+        "8 cm"
+      ],
+      "answer": 2,
+      "explain": "On remplace c par 7 : P = 4 × 7 = 28 cm."
+    },
+    {
+      "q": "Dans une expression littérale, une lettre est…",
+      "choices": [
+        "un dessin décoratif",
+        "un nombre déguisé",
+        "toujours égale à 1",
+        "un signe d'opération"
+      ],
+      "answer": 1,
+      "explain": "Une lettre cache un nombre : on ne connaît pas encore sa valeur, ou elle peut changer."
+    },
+    {
+      "q": "Un rectangle a pour longueur x et pour largeur y. Comment écrire son aire A ?",
+      "choices": [
+        "A = x + y",
+        "A = x × y",
+        "A = 2x + 2y",
+        "A = 4 × x"
+      ],
+      "answer": 1,
+      "explain": "Aire d'un rectangle = longueur × largeur = x × y."
+    },
+    {
+      "q": "Ce même rectangle (longueur x, largeur y). Comment écrire son périmètre P ?",
+      "choices": [
+        "P = x × y",
+        "P = x + y",
+        "P = 2x + 2y",
+        "P = 4x + 4y"
+      ],
+      "answer": 2,
+      "explain": "Périmètre = 2 longueurs + 2 largeurs = 2x + 2y."
+    },
+    {
+      "q": "« Le double de x » s'écrit…",
+      "choices": [
+        "x + 2",
+        "2 × x",
+        "x × x",
+        "x²"
+      ],
+      "answer": 1,
+      "explain": "Double veut dire 2 fois : le double de x, c'est 2 × x."
+    },
+    {
+      "q": "« Le triple de x » s'écrit…",
+      "choices": [
+        "x + 3",
+        "x × x × x",
+        "3 × x",
+        "x³"
+      ],
+      "answer": 2,
+      "explain": "Triple veut dire 3 fois : le triple de x, c'est 3 × x."
+    },
+    {
+      "q": "Le successeur du nombre n (celui qui vient juste après) s'écrit…",
+      "choices": [
+        "n − 1",
+        "n + 1",
+        "2n",
+        "n × n"
+      ],
+      "answer": 1,
+      "explain": "Juste après n, il y a n + 1. Exemple : le successeur de 7 est 8."
+    },
+    {
+      "q": "Le prédécesseur du nombre n (celui qui vient juste avant) s'écrit…",
+      "choices": [
+        "n + 1",
+        "2n",
+        "n − 1",
+        "n − 2"
+      ],
+      "answer": 2,
+      "explain": "Juste avant n, il y a n − 1. Exemple : le prédécesseur de 7 est 6."
+    },
+    {
+      "q": "Comment écrit-on 3 × a sans le signe × ?",
+      "choices": [
+        "a3",
+        "3a",
+        "3 × a (le × est obligatoire)",
+        "a + a + a + 3"
+      ],
+      "answer": 1,
+      "explain": "Devant une lettre, le signe × disparaît et le nombre se met devant : 3 × a = 3a."
+    },
+    {
+      "q": "Comment écrit-on 4 × (y + 6) sans le signe × ?",
+      "choices": [
+        "4y + 6",
+        "4(y + 6)",
+        "y + 64",
+        "(y + 6)4"
+      ],
+      "answer": 1,
+      "explain": "Devant une parenthèse aussi, le × disparaît : 4 × (y + 6) = 4(y + 6), et le nombre reste devant."
+    },
+    {
+      "q": "Que vaut 1 × a ?",
+      "choices": [
+        "1a, et on doit l'écrire en entier",
+        "a",
+        "1",
+        "a + 1"
+      ],
+      "answer": 1,
+      "explain": "Multiplier par 1 ne change rien : 1 × a = a. Le 1 est invisible, on ne l'écrit pas."
+    },
+    {
+      "q": "⚠️ Piège ! Si a = 5, combien vaut 3a ?",
+      "choices": [
+        "35",
+        "15",
+        "8",
+        "53"
+      ],
+      "answer": 1,
+      "explain": "3a veut dire 3 × a, pas « 3 collé à 5 » ! Donc 3a = 3 × 5 = 15."
+    },
+    {
+      "q": "Réduis : 5x + 2x",
+      "choices": [
+        "7x²",
+        "7x",
+        "10x",
+        "On ne peut pas réduire"
+      ],
+      "answer": 1,
+      "explain": "Mêmes lettres : on additionne les nombres devant et on garde la lettre : 5x + 2x = (5 + 2)x = 7x."
+    },
+    {
+      "q": "Peut-on réduire 3x + 2y ?",
+      "choices": [
+        "Oui : 5xy",
+        "Oui : 6xy",
+        "Oui : 5x",
+        "Non"
+      ],
+      "answer": 3,
+      "explain": "x et y sont des lettres différentes : on ne peut pas les regrouper. 3x + 2y reste tel quel."
+    },
+    {
+      "q": "Réduis : x − 7yz + 3x + 2yz",
+      "choices": [
+        "4x − 9yz",
+        "3x − 5yz",
+        "4x − 5yz",
+        "4x + 9yz"
+      ],
+      "answer": 2,
+      "explain": "On regroupe les mêmes lettres : x + 3x = (1 + 3)x = 4x, et −7yz + 2yz = (−7 + 2)yz = −5yz. Résultat : 4x − 5yz."
+    },
+    {
+      "q": "Pour évaluer une expression (lettre remplacée par un nombre), quelle est la première étape ?",
+      "choices": [
+        "Calculer de gauche à droite",
+        "Remettre les × cachés",
+        "Deviner la valeur de la lettre",
+        "Enlever les parenthèses"
+      ],
+      "answer": 1,
+      "explain": "Trois étapes : 1. remettre les × cachés, 2. remplacer la lettre par son nombre, 3. calculer dans le bon ordre."
+    },
+    {
+      "q": "Si a = 5, combien vaut 3a + 2 ?",
+      "choices": [
+        "37",
+        "10",
+        "52",
+        "17"
+      ],
+      "answer": 3,
+      "explain": "On remet le × caché : 3 × a + 2, puis on remplace : 3 × 5 + 2 = 15 + 2 = 17."
+    },
+    {
+      "q": "Si x = 2 et y = 4, combien vaut 6x + 3 × (x × y − 2) ?",
+      "choices": [
+        "36",
+        "30",
+        "26",
+        "34"
+      ],
+      "answer": 1,
+      "explain": "On remplace : 6 × 2 + 3 × (2 × 4 − 2) = 12 + 3 × 6 = 12 + 18 = 30."
+    },
+    {
+      "q": "🎩 Tour de magie : choisis un nombre, multiplie-le par 2, ajoute 6, puis enlève le double de ton nombre. Que trouves-tu ?",
+      "choices": [
+        "Ça dépend du nombre choisi",
+        "Toujours 6",
+        "Toujours 0",
+        "Le double du nombre de départ"
+      ],
+      "answer": 1,
+      "explain": "Avec la lettre n : 2n + 6 − 2n = 6. Le nombre de départ disparaît, il reste toujours 6 !"
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz.js?v=9"></script>
+</body>
+</html>

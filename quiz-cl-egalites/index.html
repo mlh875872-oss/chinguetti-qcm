@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz : Égalités et programmes de calcul — calcul littéral 5ème</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">← Tous les quiz</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — Calcul littéral 5ème (2/2) : égalités, équations, tester une solution, programmes de calcul</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "Question",
+    "good": "✔ Bonne réponse !",
+    "bad": "✘ Mauvaise réponse",
+    "next": "Question suivante",
+    "result": "Voir le résultat",
+    "restart": "Recommencer le quiz",
+    "m1": "Parfait ! Égalités et équations n'ont plus de secret pour toi 🎉",
+    "m2": "Très bien ! Revois les questions qui t'ont manqué.",
+    "m3": "Pas mal. Regarde de nouveau la vidéo et réessaie.",
+    "m4": "Revois la leçon, puis retente ta chance."
+  },
+  "questions": [
+    {
+      "q": "L'égalité 3 + 4 = 7 est…",
+      "choices": [
+        "vraie",
+        "fausse"
+      ],
+      "answer": 0,
+      "explain": "3 + 4 = 7 : les deux membres sont égaux, l'égalité est vraie."
+    },
+    {
+      "q": "Dans l'égalité 3 + 4 = 8, le membre de gauche est…",
+      "choices": [
+        "8",
+        "3 + 4",
+        "le signe =",
+        "4"
+      ],
+      "answer": 1,
+      "explain": "Le membre de gauche est ce qui est à gauche du signe = : 3 + 4. Et cette égalité est fausse, car 3 + 4 = 7, pas 8."
+    },
+    {
+      "q": "Une équation, c'est…",
+      "choices": [
+        "une égalité toujours vraie",
+        "une égalité avec une lettre (l'inconnue)",
+        "un calcul sans signe =",
+        "une addition de deux nombres"
+      ],
+      "answer": 1,
+      "explain": "Une équation est une égalité qui contient une lettre. Elle peut être vraie ou fausse : ça dépend de la valeur de la lettre !"
+    },
+    {
+      "q": "Dans l'équation x + 2 = 2x − 3, l'inconnue est…",
+      "choices": [
+        "2",
+        "3",
+        "x",
+        "="
+      ],
+      "answer": 2,
+      "explain": "L'inconnue est la lettre dont on cherche la valeur : ici, c'est x."
+    },
+    {
+      "q": "Teste x = 2 dans l'équation x + 2 = 2x − 3. Que vaut le membre de gauche ?",
+      "choices": [
+        "4",
+        "1",
+        "2",
+        "7"
+      ],
+      "answer": 0,
+      "explain": "À gauche : x + 2 = 2 + 2 = 4."
+    },
+    {
+      "q": "Toujours avec x = 2, que vaut le membre de droite de x + 2 = 2x − 3 ?",
+      "choices": [
+        "4",
+        "7",
+        "1",
+        "3"
+      ],
+      "answer": 2,
+      "explain": "À droite : 2x − 3 = 2 × 2 − 3 = 4 − 3 = 1. Comme 4 ≠ 1, x = 2 n'est pas une solution."
+    },
+    {
+      "q": "Teste maintenant x = 5 dans x + 2 = 2x − 3. Que constates-tu ?",
+      "choices": [
+        "Gauche = 7, droite = 12",
+        "Gauche = 7, droite = 7",
+        "Gauche = 5, droite = 7",
+        "Gauche = 10, droite = 7"
+      ],
+      "answer": 1,
+      "explain": "À gauche : 5 + 2 = 7. À droite : 2 × 5 − 3 = 10 − 3 = 7. 7 = 7, donc 5 est une solution !"
+    },
+    {
+      "q": "Une solution d'une équation, c'est…",
+      "choices": [
+        "le plus grand nombre possible",
+        "un nombre qui rend l'égalité vraie",
+        "toujours le nombre 0",
+        "le nombre de lettres de l'équation"
+      ],
+      "answer": 1,
+      "explain": "Une solution est un nombre qui rend l'égalité vraie quand on le met à la place de la lettre."
+    },
+    {
+      "q": "En 5ème, pour trouver si un nombre est solution d'une équation, on…",
+      "choices": [
+        "résout l'équation avec les méthodes de 4ème",
+        "teste le nombre dans chaque membre et on compare",
+        "devine au hasard sans calculer",
+        "regarde seulement le membre de gauche"
+      ],
+      "answer": 1,
+      "explain": "En 5ème, on teste : on remplace la lettre par le nombre dans les deux membres et on regarde si les résultats sont égaux. Résoudre, ce sera pour plus tard !"
+    },
+    {
+      "q": "Teste x = 1 dans l'équation x² − 3x + 2 = 0. Que trouves-tu ?",
+      "choices": [
+        "0 : l'égalité est vraie",
+        "2 : l'égalité est fausse",
+        "6 : l'égalité est fausse",
+        "−2 : l'égalité est fausse"
+      ],
+      "answer": 0,
+      "explain": "1² − 3 × 1 + 2 = 1 − 3 + 2 = 0. L'égalité est vraie : 1 est une solution."
+    },
+    {
+      "q": "Teste x = 2 dans la même équation x² − 3x + 2 = 0.",
+      "choices": [
+        "0 : vrai aussi",
+        "2 : faux",
+        "−4 : faux",
+        "4 : faux"
+      ],
+      "answer": 0,
+      "explain": "2² − 3 × 2 + 2 = 4 − 6 + 2 = 0. Vrai aussi : 2 est une solution, comme 1 !"
+    },
+    {
+      "q": "Et x = 3 dans x² − 3x + 2 = 0 ?",
+      "choices": [
+        "0 : vrai",
+        "2 : faux",
+        "−6 : faux",
+        "11 : faux"
+      ],
+      "answer": 1,
+      "explain": "3² − 3 × 3 + 2 = 9 − 9 + 2 = 2, et 2 ≠ 0 : l'égalité est fausse. 3 n'est pas une solution."
+    },
+    {
+      "q": "D'après ces tests, une équation peut avoir…",
+      "choices": [
+        "une seule solution, jamais deux",
+        "plusieurs solutions",
+        "toujours zéro solution",
+        "une infinité de solutions, toujours"
+      ],
+      "answer": 1,
+      "explain": "x² − 3x + 2 = 0 a deux solutions : 1 et 2. Une équation peut avoir plusieurs solutions !"
+    },
+    {
+      "q": "🟪 Problème des post-it : on entoure un carré 5 × 5 avec des post-it (le bord seulement). Combien en faut-il ?",
+      "choices": [
+        "25",
+        "20",
+        "16",
+        "9"
+      ],
+      "answer": 2,
+      "explain": "On compte le bord : 5 + 5 + 3 + 3 = 16 post-it (les coins ne se comptent pas deux fois)."
+    },
+    {
+      "q": "Même problème avec un carré 7 × 7 : combien de post-it pour le bord ?",
+      "choices": [
+        "49",
+        "28",
+        "24",
+        "26"
+      ],
+      "answer": 2,
+      "explain": "7 + 7 + 5 + 5 = 24 post-it."
+    },
+    {
+      "q": "Trois façons de compter le bord d'un carré n × n : 2n + 2(n − 2), 4(n − 1) et n² − (n − 2)². Pour n = 5, que donnent-elles ?",
+      "choices": [
+        "16, 16 et 16",
+        "16, 20 et 25",
+        "16, 16 et 9",
+        "des résultats tous différents"
+      ],
+      "answer": 0,
+      "explain": "2 × 5 + 2 × 3 = 16 ; 4 × 4 = 16 ; 25 − 9 = 16. Les trois expressions donnent toujours le même résultat : ce sont trois façons d'écrire la même chose."
+    },
+    {
+      "q": "🏆 Défi : on a utilisé 156 post-it pour entourer un carré. Quelle est la taille du carré ?",
+      "choices": [
+        "39 × 39",
+        "40 × 40",
+        "38 × 38",
+        "42 × 42"
+      ],
+      "answer": 1,
+      "explain": "Avec 4(n − 1) = 156 : n − 1 = 156 ÷ 4 = 39, donc n = 40. C'est un carré 40 × 40."
+    },
+    {
+      "q": "Deux expressions littérales sont égales si…",
+      "choices": [
+        "elles ont les mêmes lettres",
+        "elles donnent toujours le même résultat, quel que soit le nombre choisi",
+        "elles donnent le même résultat pour un seul nombre",
+        "elles s'écrivent de la même façon"
+      ],
+      "answer": 1,
+      "explain": "Égales = même résultat pour TOUTES les valeurs de la lettre, pas seulement pour une."
+    },
+    {
+      "q": "🎩 Programme de calcul : choisis un nombre, ajoute 3, multiplie par 2, enlève 6. Que trouves-tu à la fin ?",
+      "choices": [
+        "Un nombre qui dépend du départ",
+        "Toujours 6",
+        "Le double du nombre de départ",
+        "Toujours 0"
+      ],
+      "answer": 2,
+      "explain": "Avec la lettre n : 2(n + 3) − 6 = 2n + 6 − 6 = 2n. Le résultat est le double du nombre de départ : voilà le secret du tour de magie !"
+    },
+    {
+      "q": "3 est-il solution de l'équation 2x + 1 = x + 4 ?",
+      "choices": [
+        "Oui : les deux membres valent 7",
+        "Non : les deux membres sont différents"
+      ],
+      "answer": 0,
+      "explain": "À gauche : 2 × 3 + 1 = 7. À droite : 3 + 4 = 7. 7 = 7, donc oui, 3 est une solution !"
+    }
+  ]
+};
+</script>
+<script src="../assets/quiz.js?v=9"></script>
+</body>
+</html>
