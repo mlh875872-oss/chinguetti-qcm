@@ -1,0 +1,21 @@
+/* Extra-large phone layout (Med, 6 Dec 2026): loaded after style.css on top of its phone rules */
+@media (max-width:700px){
+  html{font-size:20px}
+  body{padding:10px 8px 28px}
+  .card{padding:24px 16px}
+  .question{font-size:1.75rem;line-height:1.55}
+  .choice{font-size:1.5rem;padding:22px 16px;min-height:76px;margin-bottom:14px}
+  .next-btn,.restart-btn{font-size:1.5rem;min-height:76px}
+  .explain{font-size:1.35rem}
+  .topbar a,.qcount{font-size:1.25rem}
+  .footer{font-size:1.1rem}
+}
+html.ph{font-size:20px}
+html.ph body{padding:10px 8px 28px}
+html.ph .card{padding:24px 16px}
+html.ph .question{font-size:1.75rem;line-height:1.55}
+html.ph .choice{font-size:1.5rem;padding:22px 16px;min-height:76px}
+html.ph .next-btn,html.ph .restart-btn{font-size:1.5rem;min-height:76px}
+html.ph .explain{font-size:1.35rem}
+html.ph .topbar a,html.ph .qcount{font-size:1.25rem}
+html.ph .footer{font-size:1.1rem}
