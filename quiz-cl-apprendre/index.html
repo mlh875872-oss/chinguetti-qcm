@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apprendre le calcul littéral (5ème) en jouant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f6ff;color:#17233b;font-size:20px;line-height:1.45}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin-bottom:8px}
+.top a{color:#1e6fd9;text-decoration:none}
+.path{display:flex;gap:6px;margin:6px 0 14px}
+.dot{flex:1;height:10px;border-radius:6px;background:#cfdcf5;transition:.4s}
+.dot.cur{background:#ffb703}.dot.ok{background:#2fb86b}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 18px rgba(30,70,140,.12);animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+h1{font-size:26px;margin:4px 0 8px}h2{font-size:24px;margin:0 0 8px}
+.L{color:#d98a00;font-weight:800}.N{color:#1e6fd9;font-weight:800}
+.big{font-size:30px;font-weight:800;text-align:center;margin:8px 0}
+svg{width:100%;height:auto;display:block;margin:8px auto;max-height:300px}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:#1e6fd9;color:#fff;font-weight:700;font-size:21px;margin-top:12px}
+.btn.alt{background:#e4ecfb;color:#1e4fa0}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.chip{padding:12px 18px;border-radius:14px;border:3px solid #cfdcf5;background:#fff;font-weight:800;font-size:22px}
+.chip.on{border-color:#ffb703;background:#fff4d6}
+.say{background:#eef5ff;border-left:6px solid #1e6fd9;border-radius:10px;padding:10px 12px;margin:10px 0}
+.choice{display:block;width:100%;text-align:left;padding:14px 16px;margin:10px 0;border-radius:14px;border:3px solid #cfdcf5;background:#fff;font-size:21px}
+.choice.good{background:#d9f7e5;border-color:#2fb86b}.choice.bad{background:#ffe0e0;border-color:#e04848;animation:shake .4s}
+.choice[disabled]{cursor:default}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{border-radius:14px;padding:12px;margin-top:10px;animation:pop .3s}
+.fb.good{background:#d9f7e5}.fb.bad{background:#fff0d6}
+.hint{font-size:17px;color:#555;margin-top:6px}
+.small{font-size:16px;color:#4a5a78}
+.stars{font-size:40px;text-align:center}
+.pulse{animation:pulse 1.6s infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+.fade1{animation:fadeout 2.4s ease-in-out infinite}@keyframes fadeout{0%,30%{opacity:1}60%,100%{opacity:0}}
+.fade2{animation:fadein 2.4s ease-in-out infinite}@keyframes fadein{0%,30%{opacity:0}60%,100%{opacity:1}}
+.beam{transition:transform .7s cubic-bezier(.3,1.6,.5,1);transform-box:view-box;transform-origin:200px 120px}
+.bounce{animation:bnc 1.2s infinite}@keyframes bnc{50%{transform:translateY(-8px)}}
+input[type=range]{width:100%;height:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a href="../">← Tous les quiz</a><span id="score"></span></div>
+ <div class="path" id="path"></div>
+ <div id="main"></div>
+ <p class="small" style="text-align:center">أكاديمية لكويسي — Calcul littéral 5ème : apprendre en jouant</p>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const L=t=>`<span class="L">${t}</span>`,N=t=>`<span class="N">${t}</span>`;
+function h(t,a={}){const e=document.createElement(t);for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k==='on')e.onclick=a[k];else e.setAttribute(k,a[k])}return e}
+let QZ=false;const GOLD='#d98a00',BLUE='#1e6fd9';
+/* ---------- illustrations (SVG) ---------- */
+function T(x,y,t,o={}){return `<text x="${x}" y="${y}" font-size="${o.s||26}" font-weight="800" fill="${o.c||'#17233b'}" text-anchor="${o.a||'middle'}">${t}</text>`}
+function svg(b,vb='0 0 400 200'){return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${b}</svg>`}
+function square(c){const s=30+c*13,x=200-s/2,y=42;
+ return svg(`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="6" fill="#ffe9a8" stroke="#d98a00" stroke-width="5"><animate attributeName="opacity" from=".3" to="1" dur=".4s"/></rect>`+
+ T(200,32,'côté c = '+c,{c:GOLD,s:22})+T(200,y+s/2+8,'c',{s:24,c:GOLD})+T(200,208,QZ?'P = 4 × c':'P = 4 × '+c+' = '+4*c,{s:26,c:BLUE}),'0 0 400 220')}
+function bars(k,v='n'){let b='';for(let i=0;i<k;i++)b+=`<rect x="${20+i*(340/k)}" y="60" width="${340/k-8}" height="46" rx="10" fill="${GOLD}" opacity=".9"><animate attributeName="opacity" from="0" to=".9" dur=".5s" begin="${i*.4}s" fill="freeze"/></rect>`+T(20+i*(340/k)+(340/k-8)/2,92,v,{c:'#fff'});
+ return svg(b+T(200,150,QZ?k+' fois '+v:(k==1?'1 fois '+v:k+' fois '+v+' → '+k+v),{s:26,c:BLUE}))}
+function numline(n){let b='<line x1="20" y1="100" x2="380" y2="100" stroke="#17233b" stroke-width="4"/>';
+ const lab=['n − 1','n','n + 1'],cols=['#7a5af8',GOLD,'#2fb86b'];
+ for(let i=0;i<3;i++){const x=80+i*120;b+=`<circle cx="${x}" cy="100" r="16" fill="${cols[i]}"/>`+T(x,70,QZ&&i!==1?'?':lab[i],{c:cols[i],s:24})+T(x,150,['avant','mon nombre','après'][i],{s:16,c:'#4a5a78'})}
+ b+=`<circle r="9" fill="#e04848" cy="100"><animate attributeName="cx" values="80;200;320;200;80" dur="5s" repeatCount="indefinite"/></circle>`;return svg(b)}
+function rect(){return svg(`<rect x="90" y="40" width="220" height="110" rx="6" fill="#d7ecff" stroke="${BLUE}" stroke-width="5"/>`+T(200,32,'longueur x',{c:GOLD,s:22})+T(70,100,'y',{c:GOLD,s:24,a:'end'})+(QZ?T(200,102,'aire ?',{s:22,c:BLUE})+T(200,185,'contour ?',{s:22,c:BLUE}):T(200,102,'aire A = x × y',{s:22,c:BLUE})+T(200,185,'contour : 2x + 2y',{s:22,c:BLUE})))}
+function coins(k,v){let b='';for(let g=0;g<k;g++){b+=`<rect x="${20+g*(360/k)}" y="30" width="${360/k-14}" height="100" rx="14" fill="#fff4d6" stroke="${GOLD}" stroke-width="4"/>`;
+ b+=T(20+g*(360/k)+(360/k-14)/2,90,v,{s:44,c:BLUE});}
+ return svg(b+T(200,172,QZ?k+' paquets de '+v:k+' paquets de '+v+' = '+k+' × '+v+' = '+k*v,{s:22,c:'#17233b'}))}
+function trap(){return svg(T(200,70,'3a  ≠  « 3 collé à 5 »',{s:26,c:'#e04848'})+T(200,120,'a = 5  →  3a = 3 × 5 = 15',{s:28,c:'#2fb86b'})+T(200,170,'(et pas 35 !)',{s:22,c:'#e04848'}))}
+function fruit(x,y,t){return t==='A'?`<circle cx="${x}" cy="${y}" r="16" fill="#e63946"/><path d="M${x} ${y-16} q4 -12 10 -12" stroke="#2d6a4f" stroke-width="4" fill="none"/>`:`<ellipse cx="${x}" cy="${y+4}" rx="15" ry="19" fill="#9ccc3c"/><circle cx="${x}" cy="${y-12}" r="10" fill="#9ccc3c"/><path d="M${x} ${y-22} q4 -8 8 -8" stroke="#6b4f1d" stroke-width="3" fill="none"/>`}
+function fruits(a,b,mode){let t='';for(let i=0;i<a;i++)t+=fruit(32+i*44,60,'A');
+ for(let i=0;i<b;i++)t+=mode==='mix'?fruit(32+i*44,120,'B'):fruit(32+(a+i)*44,60,'A');
+ const cap=QZ?T(200,190,a+'x et '+b+(mode==='mix'?'y':'x'),{s:24,c:'#17233b'}):mode==='mix'?T(200,182,a+'x (pommes) + '+b+'y (poires)',{s:21,c:'#e04848'})+T(200,206,'on ne mélange pas !',{s:19,c:'#e04848'}):T(200,140,a+'x + '+b+'x = '+(a+b)+'x',{s:30,c:BLUE})+T(200,180,'même fruit : on compte ensemble',{s:18,c:'#4a5a78'});return svg(t+cap,'0 0 400 215')}
+function ladder(){if(QZ)return mathbox('3a + 2, avec a = 5',30);return svg(`<g font-size="22" font-weight="800">`+
+ [['1','Remettre les × cachés','3a + 2  →  3 × a + 2'],['2','Remplacer la lettre','3 × 5 + 2'],['3','Calculer dans le bon ordre','15 + 2 = 17']].map((r,i)=>`<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".5s" begin="${i*1.2}s" fill="freeze"/><circle cx="34" cy="${40+i*58}" r="20" fill="${GOLD}"/><text x="34" y="${48+i*58}" text-anchor="middle" fill="#fff">${r[0]}</text><text x="68" y="${34+i*58}" fill="#17233b">${r[1]}</text><text x="68" y="${58+i*58}" fill="${BLUE}">${r[2]}</text></g>`).join('')+`</g>`,'0 0 400 200')}
+function scale(l,r,ll,rr){const d=QZ?0:Math.max(-14,Math.min(14,(l-r)*3));
+ const head=QZ?T(200,60,'⚖️ Regarde bien les deux côtés',{s:20,c:'#4a5a78'}):T(200,50,l===r?'⚖️ Égal : l\'égalité est VRAIE':'Pas égal : l\'égalité est FAUSSE',{s:22,c:l===r?'#2fb86b':'#e04848'})+T(200,85,l+(l===r?' = ':' ≠ ')+r,{s:30,c:BLUE});
+ return svg(`<rect x="188" y="120" width="24" height="70" fill="#8a6a3b"/><rect x="150" y="186" width="100" height="10" rx="4" fill="#8a6a3b"/>
+ <g class="beam" style="transform:rotate(${d}deg)"><rect x="30" y="114" width="340" height="12" rx="6" fill="#17233b"/>
+ <line x1="75" y1="120" x2="75" y2="148" stroke="#17233b" stroke-width="3"/><rect x="15" y="148" width="120" height="36" rx="8" fill="#ffe9a8" stroke="${GOLD}" stroke-width="3"/>${T(75,173,ll,{s:17,c:'#17233b'})}
+ <line x1="325" y1="120" x2="325" y2="148" stroke="#17233b" stroke-width="3"/><rect x="265" y="148" width="120" height="36" rx="8" fill="#d7ecff" stroke="${BLUE}" stroke-width="3"/>${T(325,173,rr,{s:17,c:'#17233b'})}</g>
+ <circle cx="200" cy="120" r="10" fill="${GOLD}"/>`+head,'0 0 400 215')}
+function grid(n){const s=Math.min(220/n,34),x0=200-s*n/2;let b='';for(let i=0;i<n;i++)for(let j=0;j<n;j++){const e=i===0||j===0||i===n-1||j===n-1;b+=`<rect x="${x0+j*s}" y="${10+i*s}" width="${s-3}" height="${s-3}" rx="4" fill="${e?'#ff8fab':'#eef2fb'}"/>`}
+ return svg(b+(QZ?T(200,244,'bord rose = ? post-it',{s:20,c:BLUE}):T(200,244,'bord rose = '+(4*(n-1))+' post-it  (4 × '+(n-1)+')',{s:20,c:BLUE})),'0 0 400 250')}
+function chain(a){return svg(a.map((t,i)=>`<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".4s" begin="${i*.9}s" fill="freeze"/><rect x="${10+i*(380/a.length)}" y="70" width="${380/a.length-14}" height="64" rx="12" fill="${i%2?'#fff4d6':'#d7ecff'}" stroke="${i%2?GOLD:BLUE}" stroke-width="3"/><text x="${10+i*(380/a.length)+(380/a.length-14)/2}" y="109" text-anchor="middle" font-size="${a.length>4?15:18}" font-weight="800">${t}</text></g>`).join(''))}
+function magic(){return chain(['Choisis n','× 2','+ 6','− 2n','Résultat : 6 !'])}
+function prog(){return chain(['Choisis n','+ 3','× 2','− 6','= 2n'])}
+function mathbox(t,s=34){return svg(T(200,115,t,{s,c:BLUE}))}
+/* ---------- lessons (interactive) ---------- */
+const lessons={
+ 1(c){c.append(h('div',{class:'say',html:`Une lettre est un ${N('nombre déguisé')}. Elle peut prendre plusieurs valeurs. Touche un nombre pour voir le carré changer !`}));
+  const box=h('div'),row=h('div',{class:'row'});const upd=v=>{box.innerHTML=square(v);[...row.children].forEach(x=>x.classList.toggle('on',+x.dataset.v===v))};
+  [2,5,7].forEach(v=>{const b=h('button',{class:'chip','data-v':v,html:'c = '+v,on:()=>upd(v)});row.append(b)});c.append(row,box);upd(2);
+  c.append(h('div',{class:'say',html:`La formule ${L('P')} = 4 × ${L('c')} marche pour <b>tous</b> les carrés. Le ${N('4')} ne change jamais, la lettre ${L('c')} change.`}))},
+ 2(c){c.append(h('div',{class:'say',html:`Avec une lettre on écrit : le <b>double</b> de ${L('x')} = 2 × ${L('x')} ; le <b>triple</b> = 3 × ${L('x')}. Touche pour voir :`}));
+  const box=h('div'),row=h('div',{class:'row'});const upd=k=>{box.innerHTML=bars(k,'x');[...row.children].forEach(x=>x.classList.toggle('on',+x.dataset.v===k))};
+  [1,2,3].forEach(k=>row.append(h('button',{class:'chip','data-v':k,html:['x','double','triple'][k-1],on:()=>upd(k)})));c.append(row,box);upd(2);
+  c.append(h('div',{class:'say',html:`Le nombre juste <b>après</b> n s'écrit ${L('n + 1')}. Le nombre juste <b>avant</b> s'écrit ${L('n − 1')}.`}),h('div',{html:numline()}))},
+ 3(c){c.append(h('div',{class:'say',html:`Pour écrire plus court, le signe <b>×</b> disparaît devant une lettre ou une parenthèse. Regarde :`}),
+  h('div',{html:svg(`<text x="200" y="85" font-size="54" font-weight="800" text-anchor="middle"><tspan fill="${BLUE}">3</tspan><tspan class="fade1" fill="#e04848"> × </tspan><tspan fill="${GOLD}">a</tspan></text><text x="200" y="165" font-size="54" font-weight="800" text-anchor="middle" class="fade2"><tspan fill="${BLUE}">3</tspan><tspan fill="${GOLD}">a</tspan></text>`)}),
+  h('div',{class:'say',html:`${N('Règles')} : 1) le × disparaît ; 2) le nombre passe <b>devant</b> (b × 4 = 4b) ; 3) le ${N('1')} devient invisible (1 × a = a). Les lettres en <span class=L>or</span>, les nombres en <span class=N>bleu</span>.`}))},
+ 4(c){c.append(h('div',{class:'say',html:`On peut <b>réduire</b> quand les lettres sont les mêmes : c'est comme compter des pommes.`}),h('div',{html:fruits(5,2,'same')}),
+  h('div',{class:'say',html:`Mais ${L('x')} (pomme) et ${L('y')} (poire) sont différentes : 3x + 2y ne se réduit pas.`}),h('div',{html:fruits(3,2,'mix')}))},
+ 5(c){c.append(h('div',{class:'say',html:`<b>Évaluer</b>, c'est remplacer la lettre par un nombre. Exemple avec a = 5 :`}),h('div',{html:ladder()}),
+  h('div',{class:'say',html:`Attention : ${L('3a')} veut dire 3 × a. Avec a = 5 on ne lit pas « 35 », on calcule 3 × 5 = 15.`}))},
+ 6(c){c.append(h('div',{class:'say',html:`Une <b>égalité</b> est comme une balance : si les deux côtés (<b>membres</b>) sont égaux, elle est ${N('vraie')}. Sinon elle est ${L('fausse')}.`}),
+  h('div',{html:scale(7,7,'3 + 4','7')}),h('div',{html:scale(7,8,'3 + 4','8')}),
+  h('div',{class:'say',html:`Une <b>équation</b> est une égalité avec une lettre, l'<b>inconnue</b>. Elle est vraie ou fausse selon la valeur de la lettre.`}))},
+ 7(c){c.append(h('div',{class:'say',html:`Testons l'équation <b>x + 2 = 2x − 3</b>. Glisse pour choisir x et regarde la balance :`}));
+  const box=h('div'),lab=h('div',{class:'big'}),r=h('input',{type:'range',min:0,max:8,value:2});
+  const upd=()=>{const x=+r.value;lab.innerHTML='x = '+x;box.innerHTML=scale(x+2,2*x-3,'x + 2 = '+(x+2),'2x − 3 = '+(2*x-3))};r.oninput=upd;c.append(lab,r,box);upd();
+  c.append(h('div',{class:'say',html:`Quand la balance est en équilibre, ce nombre est une ${N('solution')}. Ici : x = 5 ! En 5ème, on <b>teste</b> un nombre dans chaque membre.`}))},
+ 8(c){c.append(h('div',{class:'say',html:`On entoure un carré <b>n × n</b> avec des post-it. Choisis n :`}));
+  const box=h('div'),row=h('div',{class:'row'});const upd=n=>{box.innerHTML=grid(n);[...row.children].forEach(x=>x.classList.toggle('on',+x.dataset.v===n))};
+  [3,5,7,9].forEach(n=>row.append(h('button',{class:'chip','data-v':n,html:'n = '+n,on:()=>upd(n)})));c.append(row,box);upd(5);
+  c.append(h('div',{class:'say',html:`Trois écritures, <b>même résultat</b> : 2n + 2(n − 2) ; 4(n − 1) ; n² − (n − 2)². Deux expressions sont égales si elles donnent <b>toujours</b> le même résultat.`}))},
+ 9(c){c.append(h('div',{class:'say',html:`Un <b>programme de calcul</b> : la lettre n permet de voir le secret du tour de magie.`}),h('div',{html:prog()}),
+  h('div',{class:'say',html:`2(n + 3) − 6 = 2n + 6 − 6 = ${N('2n')}. Le résultat est toujours le <b>double</b> du nombre choisi !`}))}
+};
+/* ---------- steps & questions ---------- */
+const S=[
+{t:'Une lettre, c\'est un nombre déguisé',e:'🎭',q:[
+ {q:'Dans P = 4 × c (périmètre d\'un carré), que représente c ?',i:()=>square(5),c:['Le périmètre','La longueur du côté','L\'aire','Un nombre fixe'],a:1,x:'c est un nombre déguisé : la longueur du côté. Il change selon le carré.',hint:'Un carré a 4 côtés égaux : P = 4 × (un côté).'},
+ {q:'Un carré a un côté de 7 cm. Que vaut P = 4 × c ?',i:()=>square(7),c:['11 cm','14 cm','28 cm','8 cm'],a:2,x:'On remplace c par 7 : 4 × 7 = 28 cm.',hint:'Remplace c par 7 puis multiplie.'},
+ {q:'Dans le 4 de P = 4 × c : le 4 change-t-il quand le carré grandit ?',i:()=>square(2),c:['Oui, il grandit aussi','Non, un carré a toujours 4 côtés','Oui, il double','On ne sait pas'],a:1,x:'Le 4 est un vrai nombre, il ne change jamais. Seule la lettre c change.',hint:'Combien de côtés a un carré, petit ou grand ?'},
+ {q:'Une lettre dans une expression est…',i:()=>mathbox('a = ?'),c:['un dessin','un nombre déguisé','toujours égale à 1','un signe d\'opération'],a:1,x:'Une lettre cache un nombre, qui peut changer.',hint:'Pense au titre de la leçon.'}]},
+{t:'Double, triple, suivant, précédent',e:'✖️',q:[
+ {q:'« Le double de x » s\'écrit…',i:()=>bars(2,'x'),c:['2 + x','2 × x','x + 1','x ÷ 2'],a:1,x:'Double = 2 fois : 2 × x.',hint:'Double veut dire 2 fois.'},
+ {q:'« Le triple de x » s\'écrit…',i:()=>bars(3,'x'),c:['3 × x','x + 3','x − 3','x ÷ 3'],a:0,x:'Triple = 3 fois : 3 × x.',hint:'Triple veut dire 3 fois.'},
+ {q:'Le nombre juste après n s\'écrit…',i:()=>numline(),c:['n − 1','2n','n + 1','n × 1'],a:2,x:'Juste après n : n + 1 (après 7, on a 8).',hint:'Après 7, c\'est 8 : on a ajouté 1.'},
+ {q:'Le nombre juste avant n s\'écrit…',i:()=>numline(),c:['n + 1','n − 1','n ÷ 2','1 − n'],a:1,x:'Juste avant n : n − 1 (avant 7, on a 6).',hint:'Avant 7, c\'est 6 : on a enlevé 1.'},
+ {q:'Rectangle de longueur x et de largeur y. Son aire A ?',i:()=>rect(),c:['x + y','x × y','2x + 2y','4 × x'],a:1,x:'Aire = longueur × largeur = x × y.',hint:'Aire : on multiplie les deux dimensions.'},
+ {q:'Le même rectangle. Son périmètre (le tour) P ?',i:()=>rect(),c:['x × y','2x + 2y','x + y','4xy'],a:1,x:'Le tour : 2 longueurs + 2 largeurs = 2x + 2y.',hint:'Il y a 2 longueurs et 2 largeurs.'}]},
+{t:'Écrire plus court',e:'✂️',q:[
+ {q:'Comment écrit-on 3 × a sans le signe × ?',i:()=>mathbox('3 × a = ?'),c:['a3','3a','3 + a','33a'],a:1,x:'Le × disparaît devant la lettre, le nombre se met devant : 3a.',hint:'Le nombre se met devant la lettre.'},
+ {q:'Comment écrit-on b × 4 ?',i:()=>mathbox('b × 4 = ?'),c:['b4','4b','b + 4','b4b'],a:1,x:'Le nombre passe devant : b × 4 = 4b.',hint:'On met toujours le nombre devant.'},
+ {q:'Comment écrit-on 4 × (y + 6) ?',i:()=>mathbox('4 × (y + 6)',30),c:['4(y + 6)','4y + 6','(y + 6)4 + 4','46y'],a:0,x:'Devant une parenthèse aussi, le × disparaît : 4(y + 6).',hint:'Même règle que pour une lettre.'},
+ {q:'Que vaut 1 × a ?',i:()=>mathbox('1 × a = ?'),c:['1a','a','a + 1','11a'],a:1,x:'Multiplier par 1 ne change rien. Le 1 est invisible : a.',hint:'1 fois un nombre, c\'est le nombre lui-même.'},
+ {q:'⚠️ Piège : si a = 5, combien vaut 3a ?',i:()=>coins(3,5),c:['35','8','15','53'],a:2,x:'3a = 3 × a = 3 × 5 = 15. Ce n\'est pas « 3 collé à 5 » !',hint:'3a veut dire 3 × a.'}]},
+{t:'Réduire une expression',e:'🍎',q:[
+ {q:'Réduis : 5x + 2x',i:()=>fruits(5,2,'same'),c:['7x','10x','7x²','52x'],a:0,x:'Même lettre : 5 + 2 = 7, on garde x : 7x.',hint:'5 pommes + 2 pommes = ?'},
+ {q:'Réduis : x + x',i:()=>fruits(1,1,'same'),c:['x²','2x','x2','1'],a:1,x:'x + x = 1x + 1x = 2x.',hint:'Une pomme + une pomme.'},
+ {q:'Peut-on réduire 3x + 2y ?',i:()=>fruits(3,2,'mix'),c:['Oui : 5xy','Oui : 5x','Non','Oui : 6xy'],a:2,x:'x et y sont des lettres différentes : on ne les regroupe pas.',hint:'Peut-on additionner des pommes et des poires ?'},
+ {q:'Réduis : x − 7yz + 3x + 2yz',i:()=>mathbox('x − 7yz + 3x + 2yz',26),c:['4x − 5yz','4x + 5yz','−3xyz','4x − 9yz'],a:0,x:'x + 3x = 4x ; −7yz + 2yz = −5yz. Résultat : 4x − 5yz.',hint:'Regroupe d\'abord les x, puis les yz.'}]},
+{t:'Évaluer : remplacer la lettre',e:'🔢',q:[
+ {q:'Pour évaluer 3a + 2, quelle est la première étape ?',i:()=>ladder(),c:['Calculer 3 + 2','Remettre les × cachés','Effacer la lettre','Doubler a'],a:1,x:'1. Remettre les × cachés ; 2. remplacer ; 3. calculer.',hint:'3a cache un signe.'},
+ {q:'Si a = 5, combien vaut 3a + 2 ?',i:()=>ladder(),c:['17','10','352','27'],a:0,x:'3 × 5 + 2 = 15 + 2 = 17.',hint:'3 × 5 d\'abord, puis + 2.'},
+ {q:'Si a = 4, combien vaut 2a + 5 ?',i:()=>mathbox('2a + 5, a = 4',30),c:['13','65','11','45'],a:0,x:'2 × 4 + 5 = 8 + 5 = 13.',hint:'2 × 4 = 8.'},
+ {q:'Si x = 2 et y = 4, combien vaut 6x + 3 × (x × y − 2) ?',i:()=>mathbox('6x + 3 × (x × y − 2)',26),c:['30','24','36','18'],a:0,x:'6 × 2 + 3 × (2 × 4 − 2) = 12 + 3 × 6 = 12 + 18 = 30.',hint:'D\'abord la parenthèse, puis × , puis +.'}]},
+{t:'Égalités et équations',e:'⚖️',q:[
+ {q:'L\'égalité 3 + 4 = 7 est…',i:()=>scale(7,7,'3 + 4','7'),c:['vraie','fausse'],a:0,x:'Les deux membres sont égaux (7 = 7) : vraie.',hint:'Calcule 3 + 4.'},
+ {q:'L\'égalité 3 + 4 = 8 est…',i:()=>scale(7,8,'3 + 4','8'),c:['vraie','fausse'],a:1,x:'3 + 4 = 7, pas 8 : fausse.',hint:'Compare les deux côtés.'},
+ {q:'Dans 3 + 4 = 8, le membre de gauche est…',i:()=>scale(7,8,'3 + 4','8'),c:['8','3 + 4','=','7'],a:1,x:'Le membre de gauche est ce qui est à gauche du signe =.',hint:'Gauche du signe = .'},
+ {q:'Une équation, c\'est…',i:()=>mathbox('x + 2 = 7'),c:['un calcul sans lettre','une égalité avec une lettre (l\'inconnue)','un nombre','une figure'],a:1,x:'Une équation est une égalité qui contient une lettre.',hint:'Regarde l\'exemple : il y a une lettre.'},
+ {q:'Dans x + 2 = 2x − 3, l\'inconnue est…',i:()=>mathbox('x + 2 = 2x − 3',28),c:['2','3','x','='],a:2,x:'L\'inconnue est la lettre dont on cherche la valeur : x.',hint:'Cherche la lettre.'}]},
+{t:'Tester une solution',e:'🧪',q:[
+ {q:'Teste x = 2 dans x + 2 = 2x − 3. Membre de gauche ?',i:()=>scale(4,1,'x + 2','2x − 3'),c:['4','1','7','2'],a:0,x:'2 + 2 = 4.',hint:'Remplace x par 2 dans x + 2.'},
+ {q:'Toujours x = 2. Membre de droite 2x − 3 ?',i:()=>scale(4,1,'x + 2','2x − 3'),c:['1','4','7','−1'],a:0,x:'2 × 2 − 3 = 4 − 3 = 1. Comme 4 ≠ 1, 2 n\'est pas solution.',hint:'2 × 2 d\'abord.'},
+ {q:'Teste x = 5 dans x + 2 = 2x − 3. Que constates-tu ?',i:()=>scale(7,7,'x + 2','2x − 3'),c:['Gauche = 7, droite = 7','Gauche = 7, droite = 10','Gauche = 5, droite = 7','Gauche = 2, droite = 3'],a:0,x:'5 + 2 = 7 et 2 × 5 − 3 = 7. 7 = 7 : 5 est solution !',hint:'Calcule les deux côtés.'},
+ {q:'Une solution d\'une équation, c\'est…',i:()=>mathbox('x + 2 = 7'),c:['un nombre qui rend l\'égalité vraie','la lettre','le signe =','un résultat faux'],a:0,x:'C\'est un nombre qui rend l\'égalité vraie quand on le met à la place de la lettre.',hint:'Pense à la balance en équilibre.'},
+ {q:'Teste x = 3 dans x² − 3x + 2 = 0. Résultat à gauche ?',i:()=>mathbox('3² − 3×3 + 2 = ?',28),c:['0, donc vrai','2, donc faux','5, donc vrai','−2'],a:1,x:'9 − 9 + 2 = 2, et 2 ≠ 0 : faux. 3 n\'est pas solution.',hint:'3² = 9.'},
+ {q:'Une équation peut avoir…',i:()=>mathbox('x² − 3x + 2 = 0',28),c:['une seule solution toujours','plusieurs solutions','jamais de solution','toujours 3 solutions'],a:1,x:'x² − 3x + 2 = 0 a deux solutions : 1 et 2.',hint:'Teste x = 1 et x = 2.'},
+ {q:'3 est-il solution de 2x + 1 = x + 4 ?',i:()=>scale(7,7,'2x + 1','x + 4'),c:['Oui : les deux membres valent 7','Non : 7 et 8','Non : 6 et 4','On ne peut pas savoir'],a:0,x:'2 × 3 + 1 = 7 et 3 + 4 = 7. Oui !',hint:'Remplace x par 3 des deux côtés.'}]},
+{t:'Le problème des post-it',e:'🟪',q:[
+ {q:'Un carré 5 × 5 entouré de post-it (seulement le bord). Combien ?',i:()=>grid(5),c:['20','16','25','9'],a:1,x:'5 + 5 + 3 + 3 = 16 (les coins ne comptent qu\'une fois). Ou 4 × (5 − 1) = 16.',hint:'Compte le bord rose.'},
+ {q:'Même problème avec un carré 7 × 7 ?',i:()=>grid(7),c:['28','24','49','20'],a:1,x:'4 × (7 − 1) = 24.',hint:'Utilise 4(n − 1).'},
+ {q:'Pour n = 5 : 2n + 2(n − 2), 4(n − 1) et n² − (n − 2)². Résultats ?',i:()=>grid(5),c:['16, 16 et 16','16, 20 et 25','10, 16 et 16','12, 16 et 16'],a:0,x:'2×5 + 2×3 = 16 ; 4×4 = 16 ; 25 − 9 = 16. Trois écritures, même résultat.',hint:'Remplace n par 5 dans chacune.'},
+ {q:'🏆 Défi : 156 post-it entourent un carré. Quelle taille ?',i:()=>mathbox('4(n − 1) = 156',30),c:['39 × 39','40 × 40','41 × 41','156 × 156'],a:1,x:'n − 1 = 156 ÷ 4 = 39, donc n = 40 : un carré 40 × 40.',hint:'Divise 156 par 4, puis ajoute 1.'}]},
+{t:'Programmes de calcul et tour de magie',e:'🎩',q:[
+ {q:'🎩 Choisis un nombre, × 2, + 6, puis enlève le double de ton nombre. Résultat ?',i:()=>magic(),c:['Toujours 6','Ton nombre','Le double','Ça dépend'],a:0,x:'2n + 6 − 2n = 6. Le nombre disparaît : toujours 6 !',hint:'Écris avec la lettre n.'},
+ {q:'Choisis n, ajoute 3, multiplie par 2, enlève 6. Résultat ?',i:()=>prog(),c:['Le double du nombre de départ','Toujours 6','Le nombre de départ','Le triple'],a:0,x:'2(n + 3) − 6 = 2n + 6 − 6 = 2n : le double !',hint:'2(n + 3) = 2n + 6.'},
+ {q:'Deux expressions littérales sont égales si…',i:()=>mathbox('4(n−1) = 2n + 2(n−2)',22),c:['elles ont les mêmes lettres','elles donnent toujours le même résultat, quel que soit le nombre','elles donnent le même résultat pour n = 1','elles ont la même longueur'],a:1,x:'Égales = même résultat pour TOUTES les valeurs de la lettre.',hint:'Pas seulement pour un nombre.'}]}
+];
+/* ---------- engine ---------- */
+let cur=0,first=0,total=0,res=[];S.forEach(s=>total+=s.q.length);
+function path(){const p=$('#path');p.innerHTML='';S.forEach((s,i)=>p.append(h('div',{class:'dot '+(i<cur?'ok':i===cur?'cur':'')})))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function intro(){cur=0;first=0;res=[];$('#score').textContent='';path();const m=$('#main');m.innerHTML='';const c=h('div',{class:'card'});
+ c.append(h('h1',{html:'🎓 Apprends le calcul littéral'}),h('div',{class:'say',html:`${S.length} étapes. Pour chaque étape : une <b>mini-leçon animée</b>, puis des questions avec dessins. Si tu te trompes, on t'explique, et la question revient plus tard. Tu avances à ton rythme !`}),
+  h('div',{html:magic()}),h('button',{class:'btn',html:'Commencer 🚀',on:()=>lesson()}));m.append(c)}
+function lesson(){QZ=false;path();const m=$('#main');m.innerHTML='';const s=S[cur],c=h('div',{class:'card'});
+ c.append(h('div',{class:'small',html:`Étape ${cur+1} / ${S.length}`}),h('h2',{html:s.e+' '+s.t}));lessons[cur+1](c);
+ c.append(h('button',{class:'btn',html:'J\'ai compris, aux questions ➜',on:()=>quiz()}));m.append(c);scrollTo(0,0)}
+function quiz(){const s=S[cur];let queue=s.q.map((q,i)=>({q,i,tries:0})),done=0,ok1=0;const n=queue.length;
+ function show(){const m=$('#main');m.innerHTML='';if(!queue.length)return end();const it=queue.shift(),q=it.q,c=h('div',{class:'card'}),ill=h('div');const setIll=z=>{QZ=z;try{ill.innerHTML=q.i()}finally{QZ=false}};setIll(true);
+  c.append(h('div',{class:'small',html:`${s.e} ${s.t} — question ${done+1} / ${n}`+(it.tries?' (on réessaie)':'')}),ill,h('div',{html:'<b>'+q.q+'</b>'}));
+  const idx=shuffle(q.c.map((_,k)=>k));let answered=false;const fb=h('div');
+  idx.forEach(k=>{const b=h('button',{class:'choice',html:q.c[k],on:()=>{if(answered)return;
+   if(k===q.a){answered=true;b.classList.add('good');if(!it.tries)ok1++,first++;done++;$('#score').textContent='⭐ '+first;
+    setIll(false);fb.innerHTML=`<div class="fb good">✅ <b>Bravo !</b> ${q.x}</div>`;c.append(h('button',{class:'btn',html:'Suite ➜',on:show}));[...c.querySelectorAll('.choice')].forEach(x=>x.disabled=true);fb.scrollIntoView({block:'center',behavior:'smooth'})}
+   else{b.classList.add('bad');b.disabled=true;if(!it.tries){it.tries=1;queue.push(it)}
+    fb.innerHTML=`<div class="fb bad">🤔 Pas tout à fait. <div class="hint">💡 ${q.hint}</div></div>`}}});c.append(b)});
+  c.append(fb);m.append(c);scrollTo(0,0)}
+ function end(){res[cur]=ok1;const m=$('#main');m.innerHTML='';const st=ok1===n?3:ok1>=n*.7?2:1;const c=h('div',{class:'card'});
+  c.append(h('h2',{html:`Étape ${cur+1} terminée !`}),h('div',{class:'stars pulse',html:'⭐'.repeat(st)+'☆'.repeat(3-st)}),h('div',{class:'big',html:`${ok1} / ${n} du premier coup`}),
+   h('div',{class:'say',html:st===3?'Parfait, tu maîtrises cette étape ! 🎉':'Tu as terminé toutes les questions. Tu peux revoir la mini-leçon pour être au top.'}));
+  if(st<3)c.append(h('button',{class:'btn alt',html:'🔁 Revoir la mini-leçon',on:()=>lesson()}));
+  c.append(h('button',{class:'btn',html:cur<S.length-1?'Étape suivante ➜':'Voir mon résultat 🏆',on:()=>{cur++;cur<S.length?lesson():final()}}));m.append(c);scrollTo(0,0)}
+ show()}
+function final(){QZ=false;path();const m=$('#main');m.innerHTML='';const c=h('div',{class:'card'});const pc=Math.round(100*first/total);
+ c.append(h('h1',{html:'🏆 Bravo !'}),h('div',{class:'big',html:`${first} / ${total} du premier coup (${pc} %)`}),
+  h('div',{class:'say',html:pc>=90?'Tu connais ton cours parfaitement 🎉':pc>=70?'Très bien ! Recommence les étapes en 1 ou 2 étoiles.':'Recommence : à chaque tour, tu retiens mieux !'}));
+ S.forEach((s,i)=>c.append(h('div',{html:`${s.e} ${s.t} : ${'⭐'.repeat(res[i]===s.q.length?3:res[i]>=s.q.length*.7?2:1)}`})));
+ c.append(h('button',{class:'btn',html:'Recommencer 🔁',on:intro}));m.append(c)}
+intro();
+</script>
+</body>
+</html>
