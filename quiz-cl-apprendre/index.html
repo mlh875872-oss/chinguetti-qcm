@@ -32,7 +32,7 @@ button{font:inherit;cursor:pointer}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .fb{font-size:26px;border-radius:14px;padding:14px;margin-top:10px;animation:pop .3s}
 .fb.good{background:#d9f7e5}.fb.bad{background:#fff0d6}
-.hint{font-size:24px;color:#555;margin-top:6px}
+.frame{animation:pop .4s;margin:12px 0}.keep{background:#e8fbef;border:4px solid #2fb86b;border-radius:16px;padding:14px;margin:14px 0}.trap{background:#fff0f0;border:4px solid #e04848;border-radius:16px;padding:14px;margin:14px 0}input[type=range]{width:100%;height:44px}.hint{font-size:24px;color:#555;margin-top:6px}
 .small{font-size:21px;color:#4a5a78}
 .stars{font-size:56px;text-align:center}
 .pulse{animation:pulse 1.6s infinite}@keyframes pulse{50%{transform:scale(1.08)}}
@@ -92,41 +92,110 @@ function magic(){return chain(['Choisis n','× 2','+ 6','− 2n','Résultat : 6 
 function prog(){return chain(['Choisis n','+ 3','× 2','− 6','= 2n'])}
 function distrib(k,x,n){const a=QZ?'?':k+'x',b=QZ?'?':k*n;return svg(`<rect x="40" y="40" width="190" height="110" fill="#d7ecff" stroke="${BLUE}" stroke-width="4"/><rect x="230" y="40" width="110" height="110" fill="#fff4d6" stroke="${GOLD}" stroke-width="4"/>`+T(135,102,a,{s:28,c:BLUE})+T(285,102,b,{s:28,c:GOLD})+T(135,30,'x',{s:22})+T(285,30,n,{s:22})+T(24,102,k,{s:22})+T(200,185,`${k}(x + ${n})  =  ${QZ?'… + …':k+'x + '+k*n}`,{s:24}))}
 function mathbox(t,s=34){return svg(T(200,115,t,{s,c:BLUE}))}
-/* ---------- lessons (interactive) ---------- */
+/* ---------- lessons v3 : pas à pas (Suite ▶), une idée par écran ---------- */
+function mbox(t,col){col=col||GOLD;return svg(`<rect x="130" y="30" width="140" height="120" rx="16" fill="#fff4d6" stroke="${col}" stroke-width="6"/><rect x="120" y="22" width="160" height="26" rx="8" fill="${col}"/>`+T(200,122,t,{s:64,c:col}),'0 0 400 170')}
+function dots(n,odd){let b='';const tot=2*n+(odd?1:0);for(let i=0;i<tot;i++){const p=Math.floor(i/2),x=40+p*(320/Math.max(n+(odd?1:0),1)),y=i%2?95:55,lone=odd&&i===tot-1;b+=`<circle cx="${x}" cy="${lone?75:y}" r="14" fill="${lone?'#e04848':GOLD}"/>`}return svg(b+T(200,150,odd?`${tot} = ${n} paires + 1 qui reste`:`${tot} = ${n} paires, rien ne reste`,{s:22,c:BLUE}),'0 0 400 170')}
+function steps(c,qb,frames,keep,trap){
+ const box=h('div');c.append(box);qb.style.display='none';let i=0;
+ const btn=h('button',{class:'btn alt',on:()=>next()});c.append(btn);
+ function label(){btn.textContent='Suite ▶  ('+(i+1)+'/'+(frames.length+1)+')'}
+ function next(){
+  if(i<frames.length){let f=frames[i++];const el=h('div',{class:'frame'});let r=typeof f==='function'?f(el):f;if(typeof r==='string')el.innerHTML=r;box.append(el);if(i<frames.length)label();else if(keep)label();else done();
+   if(i===frames.length&&keep)btn.textContent='🔑 Voir l\'essentiel ▶';el.scrollIntoView({block:'center',behavior:'smooth'})}
+  else{const k=h('div',{class:'keep',html:'<b>🔑 À retenir</b><br>'+keep});box.append(k);if(trap)box.append(h('div',{class:'trap',html:'<b>⚠️ Piège</b><br>'+trap}));k.scrollIntoView({block:'center',behavior:'smooth'});done()}}
+ function done(){btn.style.display='none';qb.style.display='block'}
+ label();next()}
+function chips(el,list,fn,def){const out=h('div'),row=h('div',{class:'row'});list.forEach(([lab,v])=>row.append(h('button',{class:'chip','data-v':v,html:lab,on:()=>upd(v)})));
+ function upd(v){out.innerHTML=fn(v);[...row.children].forEach(x=>x.classList.toggle('on',x.dataset.v==String(v)))}el.append(row,out);upd(def);}
+const say=t=>`<div class="say">${t}</div>`;
 const lessons={
- 1(c){c.append(h('div',{class:'say',html:`Une lettre est un ${N('nombre déguisé')}. Elle peut prendre plusieurs valeurs. Touche un nombre pour voir le carré changer !`}));
-  const box=h('div'),row=h('div',{class:'row'});const upd=v=>{box.innerHTML=square(v);[...row.children].forEach(x=>x.classList.toggle('on',+x.dataset.v===v))};
-  [2,5,7].forEach(v=>{const b=h('button',{class:'chip','data-v':v,html:'c = '+v,on:()=>upd(v)});row.append(b)});c.append(row,box);upd(2);
-  c.append(h('div',{class:'say',html:`La formule ${L('P')} = 4 × ${L('c')} marche pour <b>tous</b> les carrés. Le ${N('4')} ne change jamais, la lettre ${L('c')} change.`}))},
- 2(c){c.append(h('div',{class:'say',html:`Avec une lettre on écrit : le <b>double</b> de ${L('x')} = 2 × ${L('x')} ; le <b>triple</b> = 3 × ${L('x')}. Touche pour voir :`}));
-  const box=h('div'),row=h('div',{class:'row'});const upd=k=>{box.innerHTML=bars(k,'x');[...row.children].forEach(x=>x.classList.toggle('on',+x.dataset.v===k))};
-  [1,2,3].forEach(k=>row.append(h('button',{class:'chip','data-v':k,html:['x','double','triple'][k-1],on:()=>upd(k)})));c.append(row,box);upd(2);
-  c.append(h('div',{class:'say',html:`Le nombre juste <b>après</b> n s'écrit ${L('n + 1')}. Le nombre juste <b>avant</b> s'écrit ${L('n − 1')}.`}),h('div',{html:numline()}))},
- 3(c){c.append(h('div',{class:'say',html:`Pour écrire plus court, le signe <b>×</b> disparaît devant une lettre ou une parenthèse. Regarde :`}),
-  h('div',{html:svg(`<text x="200" y="85" font-size="54" font-weight="800" text-anchor="middle"><tspan fill="${BLUE}">3</tspan><tspan class="fade1" fill="#e04848"> × </tspan><tspan fill="${GOLD}">a</tspan></text><text x="200" y="165" font-size="54" font-weight="800" text-anchor="middle" class="fade2"><tspan fill="${BLUE}">3</tspan><tspan fill="${GOLD}">a</tspan></text>`)}),
-  h('div',{class:'say',html:`${N('Règles')} : 1) le × disparaît ; 2) le nombre passe <b>devant</b> (b × 4 = 4b) ; 3) le ${N('1')} devient invisible (1 × a = a). Les lettres en <span class=L>or</span>, les nombres en <span class=N>bleu</span>.`}),h('div',{class:'say',html:`${N('Carré et cube')} : a × a = a² et a × a × a = a³. Et 3 × x × 4 × x = 12x² (les nombres d\'abord).`}))},
- dev(c){c.append(h('div',{class:'say',html:`Un rectangle de hauteur ${N('3')} est coupé en deux : largeur ${L('x')} et largeur ${N('5')}. Son aire peut s\'écrire de <b>deux façons</b> :`}),h('div',{html:distrib(3,'x',5)}),
-  h('div',{class:'say',html:`${N('Distributivité')} : k(a + b) = ka + kb et k(a − b) = ka − kb. On multiplie le nombre devant par <b>chaque terme</b> de la parenthèse : 3(x + 5) = 3x + 15. Développer, c\'est passer du produit à la somme. Pour calculer vite : 7 × 102 = 7 × (100 + 2) = 700 + 14 = 714.`}))},
- pr(c){c.append(h('div',{class:'say',html:`Une lettre peut représenter <b>n\'importe quel entier</b>. On peut alors écrire des propriétés <b>pour tous les nombres</b> :`}),
-  h('div',{class:'say',html:`${N('pair')} : 2n &nbsp; ${N('impair')} : 2n + 1 &nbsp; ${N('multiple de 3')} : 3n<br>Deux consécutifs : n et n + 1. Leur somme : n + (n + 1) = 2n + 1, <b>toujours impaire</b>.`}),
-  h('div',{class:'say',html:`Un seul exemple ne prouve pas une propriété, mais un seul <b>contre-exemple</b> suffit pour montrer qu\'une égalité est fausse : 4 + 3x ≠ 7x car pour x = 2 on trouve 10 et 14.`}))},
- 4(c){c.append(h('div',{class:'say',html:`On peut <b>réduire</b> quand les lettres sont les mêmes : c'est comme compter des pommes.`}),h('div',{html:fruits(5,2,'same')}),
-  h('div',{class:'say',html:`Mais ${L('x')} (pomme) et ${L('y')} (poire) sont différentes : 3x + 2y ne se réduit pas.`}),h('div',{html:fruits(3,2,'mix')}),h('div',{class:'say',html:`Avec des décimaux aussi : 5,2x + 3,4x = (5,2 + 3,4)x = 8,6x.`}))},
- 5(c){c.append(h('div',{class:'say',html:`<b>Évaluer</b>, c'est remplacer la lettre par un nombre. Exemple avec a = 5 :`}),h('div',{html:ladder()}),
-  h('div',{class:'say',html:`Attention : ${L('3a')} veut dire 3 × a. Avec a = 5 on ne lit pas « 35 », on calcule 3 × 5 = 15.`}))},
- 6(c){c.append(h('div',{class:'say',html:`Une <b>égalité</b> est comme une balance : si les deux côtés (<b>membres</b>) sont égaux, elle est ${N('vraie')}. Sinon elle est ${L('fausse')}.`}),
-  h('div',{html:scale(7,7,'3 + 4','7')}),h('div',{html:scale(7,8,'3 + 4','8')}),
-  h('div',{class:'say',html:`Une <b>équation</b> est une égalité avec une lettre, l'<b>inconnue</b>. Elle est vraie ou fausse selon la valeur de la lettre.`}))},
- 7(c){c.append(h('div',{class:'say',html:`Testons l'équation <b>x + 2 = 2x − 3</b>. Glisse pour choisir x et regarde la balance :`}));
-  const box=h('div'),lab=h('div',{class:'big'}),r=h('input',{type:'range',min:0,max:8,value:2});
-  const upd=()=>{const x=+r.value;lab.innerHTML='x = '+x;box.innerHTML=scale(x+2,2*x-3,'x + 2 = '+(x+2),'2x − 3 = '+(2*x-3))};r.oninput=upd;c.append(lab,r,box);upd();
-  c.append(h('div',{class:'say',html:`Quand la balance est en équilibre, ce nombre est une ${N('solution')}. Ici : x = 5 ! En 5ème, on <b>teste</b> un nombre dans chaque membre.`}))},
- 8(c){c.append(h('div',{class:'say',html:`On entoure un carré <b>n × n</b> avec des post-it. Choisis n :`}));
-  const box=h('div'),row=h('div',{class:'row'});const upd=n=>{box.innerHTML=grid(n);[...row.children].forEach(x=>x.classList.toggle('on',+x.dataset.v===n))};
-  [3,5,7,9].forEach(n=>row.append(h('button',{class:'chip','data-v':n,html:'n = '+n,on:()=>upd(n)})));c.append(row,box);upd(5);
-  c.append(h('div',{class:'say',html:`Trois écritures, <b>même résultat</b> : 2n + 2(n − 2) ; 4(n − 1) ; n² − (n − 2)². Deux expressions sont égales si elles donnent <b>toujours</b> le même résultat.`}))},
- 9(c){c.append(h('div',{class:'say',html:`Un <b>programme de calcul</b> : la lettre n permet de voir le secret du tour de magie.`}),h('div',{html:prog()}),
-  h('div',{class:'say',html:`2(n + 3) − 6 = 2n + 6 − 6 = ${N('2n')}. Le résultat est toujours le <b>double</b> du nombre choisi !`}))}
+ 1(c,qb){steps(c,qb,[
+  say(`Imagine une ${N('boîte mystère')} 📦. Dedans, il y a un nombre. Mais tu ne sais pas lequel.`)+`<div>${mbox('?')}</div>`,
+  say(`En maths, une boîte mystère s'appelle une ${L('lettre')} : x, n, c, a…<br>Une lettre, c'est un ${N('nombre déguisé')}.`)+`<div>${mbox('c')}</div>`,
+  e=>{e.innerHTML=say(`Exemple : un carré. Son côté peut valoir 2, 5, 7… On l'appelle ${L('c')}. Touche pour changer le côté :`);chips(e,[['c = 2',2],['c = 5',5],['c = 7',7]],v=>square(v),2)},
+  say(`Un carré a ${N('4')} côtés égaux. Le tour du carré (le ${N('périmètre')}) est donc :<div class="big">P = 4 × ${L('c')}</div>`),
+  say(`Regarde bien : le ${N('4')} <b>ne change jamais</b>. Seule la lettre ${L('c')} change.<br>Une seule formule marche pour <b>tous</b> les carrés. 🎉`)],
+  `Une lettre est une boîte mystère qui cache un nombre. Ce nombre peut changer. Les vrais nombres (comme le 4) ne changent pas.`)},
+ 2(c,qb){steps(c,qb,[
+  say(`Pour passer des <b>mots</b> aux <b>maths</b>, on traduit, comme dans une langue.`),
+  e=>{e.innerHTML=say(`${N('double')} = 2 fois. ${N('triple')} = 3 fois. Touche :`);chips(e,[['x',1],['double',2],['triple',3]],k=>bars(k,'x'),2)},
+  say(`Le double de ${L('x')} → ${N('2 × x')}<br>Le triple de ${L('x')} → ${N('3 × x')}`),
+  say(`Les voisins d'un nombre ${L('n')} : le suivant est ${N('n + 1')}, le précédent est ${N('n − 1')}. (Après 7 : 8 = 7 + 1.)`)+`<div>${numline()}</div>`,
+  say(`Un rectangle de longueur ${L('x')} et de largeur ${L('y')} :<br>aire = ${N('x × y')} (on multiplie)<br>tour = ${N('2x + 2y')} (2 longueurs + 2 largeurs)`)+`<div>${rect()}</div>`],
+  `double → 2 × x &nbsp;|&nbsp; triple → 3 × x &nbsp;|&nbsp; suivant → n + 1 &nbsp;|&nbsp; précédent → n − 1 &nbsp;|&nbsp; aire → x × y &nbsp;|&nbsp; tour → 2x + 2y`)},
+ 3(c,qb){steps(c,qb,[
+  say(`Les mathématiciens sont paresseux 😄 : ils n'écrivent pas ce qu'on peut deviner. Regarde, le signe × disparaît :`)+`<div>${svg(`<text x="200" y="85" font-size="54" font-weight="800" text-anchor="middle"><tspan fill="${BLUE}">3</tspan><tspan class="fade1" fill="#e04848"> × </tspan><tspan fill="${GOLD}">a</tspan></text><text x="200" y="165" font-size="54" font-weight="800" text-anchor="middle" class="fade2"><tspan fill="${BLUE}">3</tspan><tspan fill="${GOLD}">a</tspan></text>`)}</div>`,
+  say(`${N('Règle 1')} : devant une lettre ou une parenthèse, on enlève le ×.<br>3 × a = 3a &nbsp; 4 × (y + 6) = 4(y + 6)`),
+  say(`${N('Règle 2')} : le nombre se met ${N('devant')}.<br>b × 4 = 4b`),
+  say(`${N('Règle 3')} : le ${N('1')} est invisible.<br>1 × a = a`),
+  say(`${N('Règle 4')} : même lettre qui se répète ?<br>a × a = a² (« a au carré ») &nbsp; a × a × a = a³ (« a au cube »)<br>⚠️ a² ≠ 2a : a² = a × a, mais 2a = a + a.`),
+  say(`${N('Exemple pas à pas')} : 3 × x × 4 × x<br>① les nombres : 3 × 4 = ${N('12')}<br>② les lettres : x × x = ${L('x²')}<br>③ résultat : <b>12x²</b>`)],
+  `On enlève le × devant une lettre ou une parenthèse. Le nombre va devant. 1 × a = a. a × a = a². a × a × a = a³.`,
+  `3a veut dire <b>3 × a</b>. Si a = 5 : 3a = 3 × 5 = <b>15</b>, pas « 35 » !`)},
+ 4(c,qb){steps(c,qb,[
+  say(`${N('Réduire')}, c'est écrire plus court en regroupant. C'est comme <b>compter des fruits</b> 🍎.`),
+  say(`5 pommes + 2 pommes = 7 pommes.<br>De même : ${N('5x + 2x = 7x')}. On additionne les nombres devant, et on <b>garde la lettre</b>.`)+`<div>${fruits(5,2,'same')}</div>`,
+  say(`Mais des pommes et des poires, ça ne se regroupe pas !<br>${L('3x + 2y')} reste ${L('3x + 2y')} : x et y sont des fruits différents.`)+`<div>${fruits(3,2,'mix')}</div>`,
+  say(`Avec des décimaux, c'est pareil : 5,2x + 3,4x = (5,2 + 3,4)x = <b>8,6x</b>.<br>Et x + x = 1x + 1x = <b>2x</b>.`),
+  say(`${N('Méthode en 3 temps')} pour x − 7yz + 3x + 2yz :<br>① je range les « x » ensemble : x + 3x = 4x<br>② je range les « yz » ensemble : −7yz + 2yz = −5yz<br>③ j'écris : <b>4x − 5yz</b>`)],
+  `On regroupe les termes qui ont la <b>même lettre</b> et on additionne les nombres devant. On garde la lettre. Lettres différentes : on ne regroupe pas.`,
+  `5x + 2x = 7x, pas 7x². La lettre ne se multiplie pas : on la <b>compte</b>.`)},
+ dev(c,qb){steps(c,qb,[
+  say(`Un rectangle a une hauteur de ${N('3')}. Sa largeur est coupée en deux morceaux : ${L('x')} et ${N('5')}.`)+`<div>${distrib(3,'x',5)}</div>`,
+  say(`${N('Première façon')} : j'attends et je calcule tout le rectangle d'un coup.<br>aire = 3 × (x + 5)`),
+  say(`${N('Deuxième façon')} : je calcule chaque morceau, puis j'additionne.<br>bleu : 3 × x = 3x &nbsp; or : 3 × 5 = 15<br>aire = ${N('3x + 15')}`),
+  say(`Les deux façons donnent la <b>même aire</b> :<div class="big">3(x + 5) = 3x + 15</div>On a ${N('développé')} : on distribue le 3 aux <b>deux</b> termes. 🍫`),
+  say(`Avec un moins, c'est pareil : 4(a − 2) = 4 × a − 4 × 2 = <b>4a − 8</b>.<br>Avec un nombre devant la lettre : 2(3x + 4) = 6x + 8.`),
+  say(`${N('Astuce de calcul mental')} : 7 × 102 = 7 × (100 + 2) = 700 + 14 = <b>714</b>.`)],
+  `k(a + b) = ka + kb &nbsp; et &nbsp; k(a − b) = ka − kb. Le nombre devant multiplie <b>chaque</b> terme de la parenthèse.`,
+  `3(x + 5) ≠ 3x + 5 ! Il ne faut pas oublier le 5 : 3(x + 5) = 3x + <b>15</b>. Test avec x = 1 : 3 × 6 = 18 et 3 + 5 = 8, donc c'est faux.`)},
+ 5(c,qb){steps(c,qb,[
+  say(`${N('Évaluer')}, c'est <b>ouvrir la boîte mystère</b> : on remplace la lettre par un nombre qu'on nous donne, puis on calcule.`),
+  say(`Exemple : calcule ${L('3a + 2')} quand ${L('a = 5')}.`)+`<div>${ladder()}</div>`,
+  say(`① je remets le × caché : 3a + 2 = 3 × a + 2<br>② je remplace a par 5 : 3 × 5 + 2<br>③ je calcule, la multiplication d'abord : 15 + 2 = <b>17</b>`),
+  say(`Autre exemple : 2a + 5 avec a = 4.<br>2 × 4 + 5 = 8 + 5 = <b>13</b>.`),
+  say(`Avec deux lettres : x = 2 et y = 4.<br>6x + 3 × (x × y − 2) = 6 × 2 + 3 × (2 × 4 − 2)<br>= 12 + 3 × 6 = 12 + 18 = <b>30</b>.<br>On calcule d'abord la parenthèse, puis ×, puis +.`)],
+  `Remettre le ×, remplacer la lettre par le nombre, calculer dans l'ordre : parenthèses, puis × et ÷, puis + et −.`,
+  `3a avec a = 5 : ce n'est pas 35, c'est 3 × 5 = 15.`)},
+ 6(c,qb){steps(c,qb,[
+  say(`Une ${N('égalité')} est comme une <b>balance</b> ⚖️. Si les deux côtés pèsent pareil, elle est en équilibre.`)+`<div>${scale(7,7,'3 + 4','7')}</div>`,
+  say(`3 + 4 = 7 : les deux côtés sont égaux, l'égalité est ${N('vraie')}.`),
+  say(`3 + 4 = 8 ? La balance penche. L'égalité est ${L('fausse')}.`)+`<div>${scale(7,8,'3 + 4','8')}</div>`,
+  say(`Chaque côté du signe = s'appelle un ${N('membre')}. Dans 3 + 4 = 8, le membre de gauche est « 3 + 4 ».`),
+  say(`Maintenant, mets une boîte mystère dans l'égalité : <div class="big">x + 2 = 7</div>C'est une ${N('équation')}. La lettre qu'on cherche s'appelle l'${N('inconnue')}.`)],
+  `Une égalité est vraie si les deux membres donnent le même nombre. Une équation est une égalité avec une lettre : l'inconnue.`)},
+ 7(c,qb){steps(c,qb,[
+  say(`Une équation est vraie ou fausse <b>selon le nombre</b> qu'on met à la place de la lettre. Un nombre qui la rend vraie s'appelle une ${N('solution')}.`),
+  e=>{e.innerHTML=say(`Équation : <b>x + 2 = 2x − 3</b>. Glisse pour choisir x et regarde la balance :`);const box=h('div'),lab=h('div',{class:'big'}),r=h('input',{type:'range',min:0,max:8,value:2});
+   const upd=()=>{const x=+r.value;lab.innerHTML='x = '+x;box.innerHTML=scale(x+2,2*x-3,'x + 2 = '+(x+2),'2x − 3 = '+(2*x-3))};r.oninput=upd;e.append(lab,r,box);upd()},
+  say(`${N('Méthode pour tester')} x = 5 :<br>① côté gauche : 5 + 2 = 7<br>② côté droit : 2 × 5 − 3 = 7<br>③ 7 = 7 : l'équilibre ! ${N('5 est solution')}. ✅`),
+  say(`Teste x = 2 : gauche 2 + 2 = 4, droite 2 × 2 − 3 = 1. Comme 4 ≠ 1, ${L('2 n\'est pas solution')}. ❌`),
+  say(`Une équation peut avoir <b>plusieurs solutions</b> : x² − 3x + 2 = 0 est vraie pour x = 1 et x = 2.`)],
+  `Pour tester un nombre : je le mets à la place de la lettre des deux côtés, je calcule, je compare. S'ils sont égaux, c'est une solution.`)},
+ 8(c,qb){steps(c,qb,[
+  say(`Problème : on colle des post-it 🟪 <b>seulement sur le bord</b> d'un carré de n × n cases. Combien en faut-il ?`),
+  e=>{e.innerHTML=say(`Touche une taille et compte le bord rose :`);chips(e,[['n = 3',3],['n = 5',5],['n = 7',7],['n = 9',9]],n=>grid(n),5)},
+  say(`${N('Façon 1')} : 4 côtés, mais chaque coin est compté 2 fois. Je compte 4 côtés de (n − 1) cases :<div class="big">4(n − 1)</div>Pour n = 5 : 4 × 4 = 16.`),
+  say(`${N('Façon 2')} : 2 lignes du haut et du bas (n chacune) et 2 colonnes sans les coins (n − 2 chacune) :<div class="big">2n + 2(n − 2)</div>Pour n = 5 : 10 + 6 = 16.`),
+  say(`${N('Façon 3')} : tout le carré, moins l'intérieur :<div class="big">n² − (n − 2)²</div>Pour n = 5 : 25 − 9 = 16.`),
+  say(`Trois écritures différentes, ${N('toujours le même résultat')}. On dit que ces expressions sont <b>égales</b>.`)],
+  `Deux expressions sont égales si elles donnent <b>toujours</b> le même résultat, quelle que soit la valeur de la lettre.`)},
+ pr(c,qb){steps(c,qb,[
+  say(`Une lettre peut être <b>n'importe quel entier</b>. Donc elle permet de parler de <b>tous les nombres</b> d'un coup.`),
+  e=>{e.innerHTML=say(`Un nombre ${N('pair')} se range en paires, sans reste : ${N('2n')}.`)+`<div>${dots(3,false)}</div>`},
+  say(`Un nombre ${N('impair')} se range en paires, et ${L('1')} reste : ${N('2n + 1')}.`)+`<div>${dots(3,true)}</div>`,
+  say(`${N('multiple de 3')} : 3n. &nbsp; Deux entiers qui se suivent : ${N('n')} et ${N('n + 1')}.`),
+  say(`${N('Preuve')} : la somme de deux entiers consécutifs.<br>n + (n + 1) = 2n + 1.<br>C'est de la forme 2n + 1, donc <b>toujours impaire</b>. Prouvé pour tous les entiers ! 🎉`),
+  say(`Trois consécutifs : n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1). C'est donc toujours un <b>multiple de 3</b>.`),
+  say(`${N('Contre-exemple')} : pour montrer que 4 + 3x = 7x est <b>faux</b>, un seul exemple qui échoue suffit : x = 2 donne 10 et 14.<br>⚠️ x = 1 donne 7 et 7 : un exemple qui marche ne prouve rien.`)],
+  `pair : 2n &nbsp;|&nbsp; impair : 2n + 1 &nbsp;|&nbsp; multiple de 3 : 3n &nbsp;|&nbsp; consécutifs : n et n + 1. Un exemple ne prouve pas, un contre-exemple réfute.`)},
+ 9(c,qb){steps(c,qb,[
+  say(`Un ${N('programme de calcul')} 🎩 : une suite d'étapes qu'on applique à un nombre.`),
+  say(`Choisis un nombre ${L('n')} → ajoute 3 → multiplie par 2 → enlève 6.`)+`<div>${prog()}</div>`,
+  say(`Essaie avec 5 : 5 + 3 = 8 ; 8 × 2 = 16 ; 16 − 6 = 10. Avec 7 : 10 × 2 = 20 ; 20 − 6 = 14. On dirait que le résultat est le double !`),
+  say(`${N('Le secret avec la lettre')} :<br>(n + 3) × 2 − 6 = 2(n + 3) − 6<br>= 2n + 6 − 6 = ${N('2n')}`),
+  say(`Le résultat est toujours le <b>double</b> du nombre choisi, pour <b>tous</b> les nombres. La lettre a dévoilé le tour de magie ! 🎩✨`)],
+  `Pour comprendre un programme de calcul : j'écris chaque étape avec la lettre n, je développe, je réduis. Le résultat dit ce qui se passe pour tous les nombres.`)}
 };
 /* ---------- steps & questions ---------- */
 const S=[
@@ -212,11 +281,10 @@ let cur=0,first=0,total=0,res=[];S.forEach(s=>total+=s.q.length);
 function path(){const p=$('#path');p.innerHTML='';S.forEach((s,i)=>p.append(h('div',{class:'dot '+(i<cur?'ok':i===cur?'cur':'')})))}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function intro(){cur=0;first=0;res=[];$('#score').textContent='';path();const m=$('#main');m.innerHTML='';const c=h('div',{class:'card'});
- c.append(h('h1',{html:'🎓 Apprends le calcul littéral'}),h('div',{class:'say',html:`${S.length} étapes. Pour chaque étape : une <b>mini-leçon animée</b>, puis des questions avec dessins. Si tu te trompes, on t'explique, et la question revient plus tard. Tu avances à ton rythme !`}),
+ c.append(h('h1',{html:'🎓 Apprends le calcul littéral'}),h('div',{class:'say',html:`${S.length} étapes. Pour chaque étape : une <b>mini-leçon pas à pas</b> (touche « Suite ▶ »), puis des questions avec dessins. Si tu te trompes, on t'explique, et la question revient plus tard. Tu avances à ton rythme !`}),
   h('div',{html:magic()}),h('button',{class:'btn',html:'Commencer 🚀',on:()=>lesson()}));m.append(c)}
 function lesson(){QZ=false;path();const m=$('#main');m.innerHTML='';const s=S[cur],c=h('div',{class:'card'});
- c.append(h('div',{class:'small',html:`Étape ${cur+1} / ${S.length}`}),h('h2',{html:s.e+' '+s.t}));lessons[s.k||cur+1](c);
- c.append(h('button',{class:'btn',html:'J\'ai compris, aux questions ➜',on:()=>quiz()}));m.append(c);scrollTo(0,0)}
+ c.append(h('div',{class:'small',html:`Étape ${cur+1} / ${S.length}`}),h('h2',{html:s.e+' '+s.t}));const qb=h('button',{class:'btn',html:'J\'ai compris, aux questions ➜',on:()=>quiz()});lessons[s.k||cur+1](c,qb);c.append(qb);m.append(c);scrollTo(0,0)}
 function quiz(){const s=S[cur];let queue=shuffle(s.q).map((q,i)=>({q,i,tries:0})),done=0,ok1=0;const n=queue.length;
  function show(){const m=$('#main');m.innerHTML='';if(!queue.length)return end();const it=queue.shift(),q=it.q,c=h('div',{class:'card'}),ill=h('div');const setIll=z=>{QZ=z;try{ill.innerHTML=q.i()}finally{QZ=false}};setIll(true);
   c.append(h('div',{class:'small',html:`${s.e} ${s.t} — question ${done+1} / ${n}`+(it.tries?' (on réessaie)':'')}),ill,h('div',{html:'<b>'+q.q+'</b>'}));
