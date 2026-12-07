@@ -6,41 +6,41 @@
 <title>Apprendre le calcul littéral (5ème) en jouant</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f6ff;color:#17233b;font-size:20px;line-height:1.45}
-.wrap{max-width:720px;margin:0 auto;padding:12px 12px 60px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin-bottom:8px}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f6ff;color:#17233b;font-size:26px;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:8px 8px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:22px;margin-bottom:8px}
 .top a{color:#1e6fd9;text-decoration:none}
 .path{display:flex;gap:6px;margin:6px 0 14px}
 .dot{flex:1;height:10px;border-radius:6px;background:#cfdcf5;transition:.4s}
 .dot.cur{background:#ffb703}.dot.ok{background:#2fb86b}
-.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 18px rgba(30,70,140,.12);animation:pop .4s}
+.card{background:#fff;border-radius:20px;padding:14px;box-shadow:0 4px 18px rgba(30,70,140,.12);animation:pop .4s}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-h1{font-size:26px;margin:4px 0 8px}h2{font-size:24px;margin:0 0 8px}
+h1{font-size:36px;margin:4px 0 10px}h2{font-size:32px;margin:0 0 8px}
 .L{color:#d98a00;font-weight:800}.N{color:#1e6fd9;font-weight:800}
-.big{font-size:30px;font-weight:800;text-align:center;margin:8px 0}
-svg{width:100%;height:auto;display:block;margin:8px auto;max-height:300px}
+.big{font-size:38px;font-weight:800;text-align:center;margin:8px 0}
+svg{width:100%;height:auto;display:block;margin:8px auto;max-height:none}
 button{font:inherit;cursor:pointer}
-.btn{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:#1e6fd9;color:#fff;font-weight:700;font-size:21px;margin-top:12px}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:#1e6fd9;color:#fff;font-weight:700;font-size:28px;margin-top:16px;min-height:72px}
 .btn.alt{background:#e4ecfb;color:#1e4fa0}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
-.chip{padding:12px 18px;border-radius:14px;border:3px solid #cfdcf5;background:#fff;font-weight:800;font-size:22px}
+.chip{padding:16px 24px;min-height:64px;border-radius:16px;border:3px solid #cfdcf5;background:#fff;font-weight:800;font-size:28px}
 .chip.on{border-color:#ffb703;background:#fff4d6}
-.say{background:#eef5ff;border-left:6px solid #1e6fd9;border-radius:10px;padding:10px 12px;margin:10px 0}
-.choice{display:block;width:100%;text-align:left;padding:14px 16px;margin:10px 0;border-radius:14px;border:3px solid #cfdcf5;background:#fff;font-size:21px}
+.say{font-size:26px;background:#eef5ff;border-left:6px solid #1e6fd9;border-radius:10px;padding:10px 12px;margin:10px 0}
+.choice{display:block;width:100%;text-align:left;padding:20px 18px;min-height:76px;margin:14px 0;border-radius:16px;border:3px solid #cfdcf5;background:#fff;font-size:28px}
 .choice.good{background:#d9f7e5;border-color:#2fb86b}.choice.bad{background:#ffe0e0;border-color:#e04848;animation:shake .4s}
 .choice[disabled]{cursor:default}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.fb{border-radius:14px;padding:12px;margin-top:10px;animation:pop .3s}
+.fb{font-size:26px;border-radius:14px;padding:14px;margin-top:10px;animation:pop .3s}
 .fb.good{background:#d9f7e5}.fb.bad{background:#fff0d6}
-.hint{font-size:17px;color:#555;margin-top:6px}
-.small{font-size:16px;color:#4a5a78}
-.stars{font-size:40px;text-align:center}
+.hint{font-size:24px;color:#555;margin-top:6px}
+.small{font-size:21px;color:#4a5a78}
+.stars{font-size:56px;text-align:center}
 .pulse{animation:pulse 1.6s infinite}@keyframes pulse{50%{transform:scale(1.08)}}
 .fade1{animation:fadeout 2.4s ease-in-out infinite}@keyframes fadeout{0%,30%{opacity:1}60%,100%{opacity:0}}
 .fade2{animation:fadein 2.4s ease-in-out infinite}@keyframes fadein{0%,30%{opacity:0}60%,100%{opacity:1}}
 .beam{transition:transform .7s cubic-bezier(.3,1.6,.5,1);transform-box:view-box;transform-origin:200px 120px}
 .bounce{animation:bnc 1.2s infinite}@keyframes bnc{50%{transform:translateY(-8px)}}
-input[type=range]{width:100%;height:40px}
+input[type=range]{width:100%;height:56px}
 </style>
 </head>
 <body>
@@ -90,6 +90,7 @@ function grid(n){const s=Math.min(220/n,34),x0=200-s*n/2;let b='';for(let i=0;i<
 function chain(a){return svg(a.map((t,i)=>`<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".4s" begin="${i*.9}s" fill="freeze"/><rect x="${10+i*(380/a.length)}" y="70" width="${380/a.length-14}" height="64" rx="12" fill="${i%2?'#fff4d6':'#d7ecff'}" stroke="${i%2?GOLD:BLUE}" stroke-width="3"/><text x="${10+i*(380/a.length)+(380/a.length-14)/2}" y="109" text-anchor="middle" font-size="${a.length>4?15:18}" font-weight="800">${t}</text></g>`).join(''))}
 function magic(){return chain(['Choisis n','× 2','+ 6','− 2n','Résultat : 6 !'])}
 function prog(){return chain(['Choisis n','+ 3','× 2','− 6','= 2n'])}
+function distrib(k,x,n){const a=QZ?'?':k+'x',b=QZ?'?':k*n;return svg(`<rect x="40" y="40" width="190" height="110" fill="#d7ecff" stroke="${BLUE}" stroke-width="4"/><rect x="230" y="40" width="110" height="110" fill="#fff4d6" stroke="${GOLD}" stroke-width="4"/>`+T(135,102,a,{s:28,c:BLUE})+T(285,102,b,{s:28,c:GOLD})+T(135,30,'x',{s:22})+T(285,30,n,{s:22})+T(24,102,k,{s:22})+T(200,185,`${k}(x + ${n})  =  ${QZ?'… + …':k+'x + '+k*n}`,{s:24}))}
 function mathbox(t,s=34){return svg(T(200,115,t,{s,c:BLUE}))}
 /* ---------- lessons (interactive) ---------- */
 const lessons={
@@ -103,9 +104,14 @@ const lessons={
   c.append(h('div',{class:'say',html:`Le nombre juste <b>après</b> n s'écrit ${L('n + 1')}. Le nombre juste <b>avant</b> s'écrit ${L('n − 1')}.`}),h('div',{html:numline()}))},
  3(c){c.append(h('div',{class:'say',html:`Pour écrire plus court, le signe <b>×</b> disparaît devant une lettre ou une parenthèse. Regarde :`}),
   h('div',{html:svg(`<text x="200" y="85" font-size="54" font-weight="800" text-anchor="middle"><tspan fill="${BLUE}">3</tspan><tspan class="fade1" fill="#e04848"> × </tspan><tspan fill="${GOLD}">a</tspan></text><text x="200" y="165" font-size="54" font-weight="800" text-anchor="middle" class="fade2"><tspan fill="${BLUE}">3</tspan><tspan fill="${GOLD}">a</tspan></text>`)}),
-  h('div',{class:'say',html:`${N('Règles')} : 1) le × disparaît ; 2) le nombre passe <b>devant</b> (b × 4 = 4b) ; 3) le ${N('1')} devient invisible (1 × a = a). Les lettres en <span class=L>or</span>, les nombres en <span class=N>bleu</span>.`}))},
+  h('div',{class:'say',html:`${N('Règles')} : 1) le × disparaît ; 2) le nombre passe <b>devant</b> (b × 4 = 4b) ; 3) le ${N('1')} devient invisible (1 × a = a). Les lettres en <span class=L>or</span>, les nombres en <span class=N>bleu</span>.`}),h('div',{class:'say',html:`${N('Carré et cube')} : a × a = a² et a × a × a = a³. Et 3 × x × 4 × x = 12x² (les nombres d\'abord).`}))},
+ dev(c){c.append(h('div',{class:'say',html:`Un rectangle de hauteur ${N('3')} est coupé en deux : largeur ${L('x')} et largeur ${N('5')}. Son aire peut s\'écrire de <b>deux façons</b> :`}),h('div',{html:distrib(3,'x',5)}),
+  h('div',{class:'say',html:`${N('Distributivité')} : k(a + b) = ka + kb et k(a − b) = ka − kb. On multiplie le nombre devant par <b>chaque terme</b> de la parenthèse : 3(x + 5) = 3x + 15. Développer, c\'est passer du produit à la somme. Pour calculer vite : 7 × 102 = 7 × (100 + 2) = 700 + 14 = 714.`}))},
+ pr(c){c.append(h('div',{class:'say',html:`Une lettre peut représenter <b>n\'importe quel entier</b>. On peut alors écrire des propriétés <b>pour tous les nombres</b> :`}),
+  h('div',{class:'say',html:`${N('pair')} : 2n &nbsp; ${N('impair')} : 2n + 1 &nbsp; ${N('multiple de 3')} : 3n<br>Deux consécutifs : n et n + 1. Leur somme : n + (n + 1) = 2n + 1, <b>toujours impaire</b>.`}),
+  h('div',{class:'say',html:`Un seul exemple ne prouve pas une propriété, mais un seul <b>contre-exemple</b> suffit pour montrer qu\'une égalité est fausse : 4 + 3x ≠ 7x car pour x = 2 on trouve 10 et 14.`}))},
  4(c){c.append(h('div',{class:'say',html:`On peut <b>réduire</b> quand les lettres sont les mêmes : c'est comme compter des pommes.`}),h('div',{html:fruits(5,2,'same')}),
-  h('div',{class:'say',html:`Mais ${L('x')} (pomme) et ${L('y')} (poire) sont différentes : 3x + 2y ne se réduit pas.`}),h('div',{html:fruits(3,2,'mix')}))},
+  h('div',{class:'say',html:`Mais ${L('x')} (pomme) et ${L('y')} (poire) sont différentes : 3x + 2y ne se réduit pas.`}),h('div',{html:fruits(3,2,'mix')}),h('div',{class:'say',html:`Avec des décimaux aussi : 5,2x + 3,4x = (5,2 + 3,4)x = 8,6x.`}))},
  5(c){c.append(h('div',{class:'say',html:`<b>Évaluer</b>, c'est remplacer la lettre par un nombre. Exemple avec a = 5 :`}),h('div',{html:ladder()}),
   h('div',{class:'say',html:`Attention : ${L('3a')} veut dire 3 × a. Avec a = 5 on ne lit pas « 35 », on calcule 3 × 5 = 15.`}))},
  6(c){c.append(h('div',{class:'say',html:`Une <b>égalité</b> est comme une balance : si les deux côtés (<b>membres</b>) sont égaux, elle est ${N('vraie')}. Sinon elle est ${L('fausse')}.`}),
@@ -141,24 +147,38 @@ const S=[
  {q:'Comment écrit-on b × 4 ?',i:()=>mathbox('b × 4 = ?'),c:['b4','4b','b + 4','b4b'],a:1,x:'Le nombre passe devant : b × 4 = 4b.',hint:'On met toujours le nombre devant.'},
  {q:'Comment écrit-on 4 × (y + 6) ?',i:()=>mathbox('4 × (y + 6)',30),c:['4(y + 6)','4y + 6','(y + 6)4 + 4','46y'],a:0,x:'Devant une parenthèse aussi, le × disparaît : 4(y + 6).',hint:'Même règle que pour une lettre.'},
  {q:'Que vaut 1 × a ?',i:()=>mathbox('1 × a = ?'),c:['1a','a','a + 1','11a'],a:1,x:'Multiplier par 1 ne change rien. Le 1 est invisible : a.',hint:'1 fois un nombre, c\'est le nombre lui-même.'},
+ {q:'Comment écrit-on a × a ?',i:()=>mathbox('a × a = ?'),c:['2a','a²','aa²','a + a'],a:1,x:'a × a = a² (a au carré). Et 2a, c\'est a + a.',hint:'Même nombre multiplié deux fois : un carré.'},
+ {q:'Comment écrit-on a × a × a ?',i:()=>mathbox('a × a × a = ?'),c:['3a','a³','a²','a + 3'],a:1,x:'Trois fois a en produit : a³ (a au cube).',hint:'Trois facteurs égaux : un cube.'},
+ {q:'Si a = 5, combien vaut a² ?',i:()=>mathbox('a² avec a = 5',30),c:['10','25','52','7'],a:1,x:'a² = a × a = 5 × 5 = 25 (et non 5 × 2).',hint:'a² veut dire a × a.'},
+ {q:'Écris plus court : 3 × x × 4 × x',i:()=>mathbox('3 × x × 4 × x',30),c:['12x²','7x²','12x','34x'],a:0,x:'Nombres : 3 × 4 = 12. Lettres : x × x = x². Donc 12x².',hint:'Multiplie les nombres entre eux, puis les lettres.'},
+ {q:'Comment écrit-on le périmètre 2 × l + 2 × L en plus court ?',i:()=>rect(),c:['2l + 2L','2l2L','l + L','4lL'],a:0,x:'Le × disparaît devant une lettre : 2l + 2L.',hint:'Même règle que 3 × a = 3a.'},
  {q:'⚠️ Piège : si a = 5, combien vaut 3a ?',i:()=>coins(3,5),c:['35','8','15','53'],a:2,x:'3a = 3 × a = 3 × 5 = 15. Ce n\'est pas « 3 collé à 5 » !',hint:'3a veut dire 3 × a.'}]},
 {t:'Réduire une expression',e:'🍎',q:[
  {q:'Réduis : 5x + 2x',i:()=>fruits(5,2,'same'),c:['7x','10x','7x²','52x'],a:0,x:'Même lettre : 5 + 2 = 7, on garde x : 7x.',hint:'5 pommes + 2 pommes = ?'},
  {q:'Réduis : x + x',i:()=>fruits(1,1,'same'),c:['x²','2x','x2','1'],a:1,x:'x + x = 1x + 1x = 2x.',hint:'Une pomme + une pomme.'},
  {q:'Peut-on réduire 3x + 2y ?',i:()=>fruits(3,2,'mix'),c:['Oui : 5xy','Oui : 5x','Non','Oui : 6xy'],a:2,x:'x et y sont des lettres différentes : on ne les regroupe pas.',hint:'Peut-on additionner des pommes et des poires ?'},
+ {q:'Réduis : 5,2x + 3,4x',i:()=>mathbox('5,2x + 3,4x',30),c:['8,6x','8,6x²','8,6','17,68x'],a:0,x:'(5,2 + 3,4)x = 8,6x. Les x ne se multiplient pas, on les compte.',hint:'Additionne 5,2 et 3,4.'},
+ {q:'Réduis : 2,4x − 2,1x',i:()=>mathbox('2,4x − 2,1x',30),c:['0,3x','0,3','4,5x','0,3x²'],a:0,x:'(2,4 − 2,1)x = 0,3x.',hint:'Soustrais 2,1 de 2,4.'},
  {q:'Réduis : x − 7yz + 3x + 2yz',i:()=>mathbox('x − 7yz + 3x + 2yz',26),c:['4x − 5yz','4x + 5yz','−3xyz','4x − 9yz'],a:0,x:'x + 3x = 4x ; −7yz + 2yz = −5yz. Résultat : 4x − 5yz.',hint:'Regroupe d\'abord les x, puis les yz.'}]},
-{t:'Évaluer : remplacer la lettre',e:'🔢',q:[
+{t:'Développer : la distributivité',e:'🍫',k:'dev',q:[
+ {q:'Développe : 3(x + 5)',i:()=>distrib(3,'x',5),c:['3x + 5','3x + 15','x + 15','8x'],a:1,x:'3 × x + 3 × 5 = 3x + 15. Le 3 multiplie les deux termes.',hint:'Multiplie le 3 par x ET par 5.'},
+ {q:'Développe : 4(a − 2)',i:()=>mathbox('4(a − 2)',32),c:['4a − 2','4a − 8','a − 8','2a'],a:1,x:'4 × a − 4 × 2 = 4a − 8.',hint:'Multiplie les deux termes par 4.'},
+ {q:'Développe : 2(3x + 4)',i:()=>mathbox('2(3x + 4)',32),c:['6x + 4','6x + 8','5x + 6','6x + 8x'],a:1,x:'2 × 3x = 6x et 2 × 4 = 8. Résultat : 6x + 8.',hint:'2 × 3x = 6x.'},
+ {q:'Jules écrit 3(x + 5) = 3x + 5. Que lui dis-tu ?',i:()=>distrib(3,'x',5),c:['Il faut aussi multiplier le 5 par 3','C\'est juste','Il faut ajouter 3','Il faut enlever x'],a:0,x:'Le 3 multiplie chaque terme : 3x + 15. Test : pour x = 1, 3 × 6 = 18 et 3 + 5 = 8, donc c\'est faux.',hint:'Teste avec x = 1 des deux côtés.'},
+ {q:'Calcul malin : 7 × 102 = 7 × (100 + 2) = ?',i:()=>mathbox('7 × (100 + 2)',30),c:['702','714','704','7 002'],a:1,x:'7 × 100 + 7 × 2 = 700 + 14 = 714.',hint:'7 × 100, puis 7 × 2.'},
+ {q:'Développe puis réduis : 2(x + 3) + 5x',i:()=>mathbox('2(x + 3) + 5x',30),c:['7x + 6','7x + 3','2x + 8','10x'],a:0,x:'2x + 6 + 5x = 7x + 6.',hint:'Développe d\'abord, puis regroupe les x.'}]},
+{t:'Évaluer : remplacer la lettre',e:'🔢',k:5,q:[
  {q:'Pour évaluer 3a + 2, quelle est la première étape ?',i:()=>ladder(),c:['Calculer 3 + 2','Remettre les × cachés','Effacer la lettre','Doubler a'],a:1,x:'1. Remettre les × cachés ; 2. remplacer ; 3. calculer.',hint:'3a cache un signe.'},
  {q:'Si a = 5, combien vaut 3a + 2 ?',i:()=>ladder(),c:['17','10','352','27'],a:0,x:'3 × 5 + 2 = 15 + 2 = 17.',hint:'3 × 5 d\'abord, puis + 2.'},
  {q:'Si a = 4, combien vaut 2a + 5 ?',i:()=>mathbox('2a + 5, a = 4',30),c:['13','65','11','45'],a:0,x:'2 × 4 + 5 = 8 + 5 = 13.',hint:'2 × 4 = 8.'},
  {q:'Si x = 2 et y = 4, combien vaut 6x + 3 × (x × y − 2) ?',i:()=>mathbox('6x + 3 × (x × y − 2)',26),c:['30','24','36','18'],a:0,x:'6 × 2 + 3 × (2 × 4 − 2) = 12 + 3 × 6 = 12 + 18 = 30.',hint:'D\'abord la parenthèse, puis × , puis +.'}]},
-{t:'Égalités et équations',e:'⚖️',q:[
+{t:'Égalités et équations',e:'⚖️',k:6,q:[
  {q:'L\'égalité 3 + 4 = 7 est…',i:()=>scale(7,7,'3 + 4','7'),c:['vraie','fausse'],a:0,x:'Les deux membres sont égaux (7 = 7) : vraie.',hint:'Calcule 3 + 4.'},
  {q:'L\'égalité 3 + 4 = 8 est…',i:()=>scale(7,8,'3 + 4','8'),c:['vraie','fausse'],a:1,x:'3 + 4 = 7, pas 8 : fausse.',hint:'Compare les deux côtés.'},
  {q:'Dans 3 + 4 = 8, le membre de gauche est…',i:()=>scale(7,8,'3 + 4','8'),c:['8','3 + 4','=','7'],a:1,x:'Le membre de gauche est ce qui est à gauche du signe =.',hint:'Gauche du signe = .'},
  {q:'Une équation, c\'est…',i:()=>mathbox('x + 2 = 7'),c:['un calcul sans lettre','une égalité avec une lettre (l\'inconnue)','un nombre','une figure'],a:1,x:'Une équation est une égalité qui contient une lettre.',hint:'Regarde l\'exemple : il y a une lettre.'},
  {q:'Dans x + 2 = 2x − 3, l\'inconnue est…',i:()=>mathbox('x + 2 = 2x − 3',28),c:['2','3','x','='],a:2,x:'L\'inconnue est la lettre dont on cherche la valeur : x.',hint:'Cherche la lettre.'}]},
-{t:'Tester une solution',e:'🧪',q:[
+{t:'Tester une solution',e:'🧪',k:7,q:[
  {q:'Teste x = 2 dans x + 2 = 2x − 3. Membre de gauche ?',i:()=>scale(4,1,'x + 2','2x − 3'),c:['4','1','7','2'],a:0,x:'2 + 2 = 4.',hint:'Remplace x par 2 dans x + 2.'},
  {q:'Toujours x = 2. Membre de droite 2x − 3 ?',i:()=>scale(4,1,'x + 2','2x − 3'),c:['1','4','7','−1'],a:0,x:'2 × 2 − 3 = 4 − 3 = 1. Comme 4 ≠ 1, 2 n\'est pas solution.',hint:'2 × 2 d\'abord.'},
  {q:'Teste x = 5 dans x + 2 = 2x − 3. Que constates-tu ?',i:()=>scale(7,7,'x + 2','2x − 3'),c:['Gauche = 7, droite = 7','Gauche = 7, droite = 10','Gauche = 5, droite = 7','Gauche = 2, droite = 3'],a:0,x:'5 + 2 = 7 et 2 × 5 − 3 = 7. 7 = 7 : 5 est solution !',hint:'Calcule les deux côtés.'},
@@ -166,14 +186,25 @@ const S=[
  {q:'Teste x = 3 dans x² − 3x + 2 = 0. Résultat à gauche ?',i:()=>mathbox('3² − 3×3 + 2 = ?',28),c:['0, donc vrai','2, donc faux','5, donc vrai','−2'],a:1,x:'9 − 9 + 2 = 2, et 2 ≠ 0 : faux. 3 n\'est pas solution.',hint:'3² = 9.'},
  {q:'Une équation peut avoir…',i:()=>mathbox('x² − 3x + 2 = 0',28),c:['une seule solution toujours','plusieurs solutions','jamais de solution','toujours 3 solutions'],a:1,x:'x² − 3x + 2 = 0 a deux solutions : 1 et 2.',hint:'Teste x = 1 et x = 2.'},
  {q:'3 est-il solution de 2x + 1 = x + 4 ?',i:()=>scale(7,7,'2x + 1','x + 4'),c:['Oui : les deux membres valent 7','Non : 7 et 8','Non : 6 et 4','On ne peut pas savoir'],a:0,x:'2 × 3 + 1 = 7 et 3 + 4 = 7. Oui !',hint:'Remplace x par 3 des deux côtés.'}]},
-{t:'Le problème des post-it',e:'🟪',q:[
+{t:'Le problème des post-it',e:'🟪',k:8,q:[
  {q:'Un carré 5 × 5 entouré de post-it (seulement le bord). Combien ?',i:()=>grid(5),c:['20','16','25','9'],a:1,x:'5 + 5 + 3 + 3 = 16 (les coins ne comptent qu\'une fois). Ou 4 × (5 − 1) = 16.',hint:'Compte le bord rose.'},
  {q:'Même problème avec un carré 7 × 7 ?',i:()=>grid(7),c:['28','24','49','20'],a:1,x:'4 × (7 − 1) = 24.',hint:'Utilise 4(n − 1).'},
  {q:'Pour n = 5 : 2n + 2(n − 2), 4(n − 1) et n² − (n − 2)². Résultats ?',i:()=>grid(5),c:['16, 16 et 16','16, 20 et 25','10, 16 et 16','12, 16 et 16'],a:0,x:'2×5 + 2×3 = 16 ; 4×4 = 16 ; 25 − 9 = 16. Trois écritures, même résultat.',hint:'Remplace n par 5 dans chacune.'},
  {q:'🏆 Défi : 156 post-it entourent un carré. Quelle taille ?',i:()=>mathbox('4(n − 1) = 156',30),c:['39 × 39','40 × 40','41 × 41','156 × 156'],a:1,x:'n − 1 = 156 ÷ 4 = 39, donc n = 40 : un carré 40 × 40.',hint:'Divise 156 par 4, puis ajoute 1.'}]},
-{t:'Programmes de calcul et tour de magie',e:'🎩',q:[
+{t:'Les lettres pour prouver',e:'🧩',k:'pr',q:[
+ {q:'Un nombre entier pair s\'écrit (n est un entier)…',i:()=>numline(),c:['2n','2n + 1','n + 2','n²'],a:0,x:'Pair = multiple de 2 : 2n (0, 2, 4, 6…).',hint:'Pair = 2 fois un entier.'},
+ {q:'Un nombre entier impair s\'écrit…',i:()=>numline(),c:['2n','2n + 1','n + 1','3n'],a:1,x:'Impair = un pair + 1 : 2n + 1 (1, 3, 5…).',hint:'C\'est le suivant d\'un pair.'},
+ {q:'Un multiple de 3 s\'écrit…',i:()=>numline(),c:['n + 3','3n','n³','3 + n'],a:1,x:'3 fois un entier : 3n (0, 3, 6, 9…).',hint:'Multiple de 3 = 3 fois un entier.'},
+ {q:'La somme de deux entiers consécutifs n et n + 1 vaut…',i:()=>numline(),c:['2n + 1','2n','n² + 1','2n + 2'],a:0,x:'n + (n + 1) = 2n + 1.',hint:'Réduis n + n + 1.'},
+ {q:'Donc la somme de deux entiers consécutifs est toujours…',i:()=>mathbox('n + (n + 1) = 2n + 1',26),c:['paire','impaire','multiple de 3','multiple de 5'],a:1,x:'2n + 1 est de la forme impair. C\'est vrai pour tous les entiers : on l\'a démontré.',hint:'Regarde la forme 2n + 1.'},
+ {q:'La somme de trois consécutifs n, n + 1, n + 2 vaut…',i:()=>mathbox('n + (n+1) + (n+2)',26),c:['3n + 3','3n + 2','3n','n + 3'],a:0,x:'n + n + 1 + n + 2 = 3n + 3 = 3(n + 1).',hint:'Regroupe les n puis les nombres : 1 + 2.'},
+ {q:'Donc cette somme est toujours un multiple de…',i:()=>mathbox('3n + 3 = 3(n + 1)',28),c:['3','2','5','4'],a:0,x:'3(n + 1) est 3 fois un entier : multiple de 3.',hint:'Cherche le nombre devant la parenthèse.'},
+ {q:'Pour montrer que 4 + 3x et 7x ne sont pas égales, il suffit de…',i:()=>mathbox('4 + 3x  ≟  7x',30),c:['trouver une valeur de x qui donne deux résultats différents (x = 2 : 10 et 14)','tester x = 1 (7 et 7)','tester 100 valeurs qui marchent','les écrire autrement'],a:0,x:'Un seul contre-exemple suffit : pour x = 2, 4 + 6 = 10 mais 7 × 2 = 14. (Attention : pour x = 1 les deux valent 7, ça ne prouve rien.)',hint:'Cherche une valeur pour laquelle les deux côtés diffèrent.'}]},
+{t:'Programmes de calcul et tour de magie',e:'🎩',k:9,q:[
  {q:'🎩 Choisis un nombre, × 2, + 6, puis enlève le double de ton nombre. Résultat ?',i:()=>magic(),c:['Toujours 6','Ton nombre','Le double','Ça dépend'],a:0,x:'2n + 6 − 2n = 6. Le nombre disparaît : toujours 6 !',hint:'Écris avec la lettre n.'},
  {q:'Choisis n, ajoute 3, multiplie par 2, enlève 6. Résultat ?',i:()=>prog(),c:['Le double du nombre de départ','Toujours 6','Le nombre de départ','Le triple'],a:0,x:'2(n + 3) − 6 = 2n + 6 − 6 = 2n : le double !',hint:'2(n + 3) = 2n + 6.'},
+ {q:'Choisir un nombre n ; ajouter 2 ; multiplier par 3 ; enlever 6. Quelle expression ?',i:()=>chain(['Choisis n','+ 2','× 3','− 6']),c:['3(n + 2) − 6','3n + 2 − 6','n + 2 × 3 − 6','3n − 6'],a:0,x:'Après « ajouter 2 » : n + 2. Puis × 3 : 3(n + 2). Puis − 6 : 3(n + 2) − 6.',hint:'Mets des parenthèses pour « ajouter 2 puis multiplier par 3 ».'},
+ {q:'Simplifie 3(n + 2) − 6',i:()=>mathbox('3(n + 2) − 6',30),c:['3n','3n + 12','n','n + 6'],a:0,x:'3n + 6 − 6 = 3n : le résultat est le triple du nombre choisi.',hint:'Développe puis réduis.'},
  {q:'Deux expressions littérales sont égales si…',i:()=>mathbox('4(n−1) = 2n + 2(n−2)',22),c:['elles ont les mêmes lettres','elles donnent toujours le même résultat, quel que soit le nombre','elles donnent le même résultat pour n = 1','elles ont la même longueur'],a:1,x:'Égales = même résultat pour TOUTES les valeurs de la lettre.',hint:'Pas seulement pour un nombre.'}]}
 ];
 /* ---------- engine ---------- */
@@ -184,7 +215,7 @@ function intro(){cur=0;first=0;res=[];$('#score').textContent='';path();const m=
  c.append(h('h1',{html:'🎓 Apprends le calcul littéral'}),h('div',{class:'say',html:`${S.length} étapes. Pour chaque étape : une <b>mini-leçon animée</b>, puis des questions avec dessins. Si tu te trompes, on t'explique, et la question revient plus tard. Tu avances à ton rythme !`}),
   h('div',{html:magic()}),h('button',{class:'btn',html:'Commencer 🚀',on:()=>lesson()}));m.append(c)}
 function lesson(){QZ=false;path();const m=$('#main');m.innerHTML='';const s=S[cur],c=h('div',{class:'card'});
- c.append(h('div',{class:'small',html:`Étape ${cur+1} / ${S.length}`}),h('h2',{html:s.e+' '+s.t}));lessons[cur+1](c);
+ c.append(h('div',{class:'small',html:`Étape ${cur+1} / ${S.length}`}),h('h2',{html:s.e+' '+s.t}));lessons[s.k||cur+1](c);
  c.append(h('button',{class:'btn',html:'J\'ai compris, aux questions ➜',on:()=>quiz()}));m.append(c);scrollTo(0,0)}
 function quiz(){const s=S[cur];let queue=s.q.map((q,i)=>({q,i,tries:0})),done=0,ok1=0;const n=queue.length;
  function show(){const m=$('#main');m.innerHTML='';if(!queue.length)return end();const it=queue.shift(),q=it.q,c=h('div',{class:'card'}),ill=h('div');const setIll=z=>{QZ=z;try{ill.innerHTML=q.i()}finally{QZ=false}};setIll(true);
@@ -203,7 +234,7 @@ function quiz(){const s=S[cur];let queue=s.q.map((q,i)=>({q,i,tries:0})),done=0,
   c.append(h('button',{class:'btn',html:cur<S.length-1?'Étape suivante ➜':'Voir mon résultat 🏆',on:()=>{cur++;cur<S.length?lesson():final()}}));m.append(c);scrollTo(0,0)}
  show()}
 function final(){QZ=false;path();const m=$('#main');m.innerHTML='';const c=h('div',{class:'card'});const pc=Math.round(100*first/total);
- c.append(h('h1',{html:'🏆 Bravo !'}),h('div',{class:'big',html:`${first} / ${total} du premier coup (${pc} %)`}),
+ c.append(h('h1',{html:'🏆 Bravo !'}),h('div',{class:'big',style:'font-size:38px',html:`❌ ${total-first} faute${total-first>1?'s':''} sur ${total}`}),h('div',{class:'big',html:`${first} / ${total} du premier coup (${pc} %)`}),
   h('div',{class:'say',html:pc>=90?'Tu connais ton cours parfaitement 🎉':pc>=70?'Très bien ! Recommence les étapes en 1 ou 2 étoiles.':'Recommence : à chaque tour, tu retiens mieux !'}));
  S.forEach((s,i)=>c.append(h('div',{html:`${s.e} ${s.t} : ${'⭐'.repeat(res[i]===s.q.length?3:res[i]>=s.q.length*.7?2:1)}`})));
  c.append(h('button',{class:'btn',html:'Recommencer 🔁',on:intro}));m.append(c)}
