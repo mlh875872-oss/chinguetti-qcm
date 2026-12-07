@@ -217,7 +217,7 @@ function intro(){cur=0;first=0;res=[];$('#score').textContent='';path();const m=
 function lesson(){QZ=false;path();const m=$('#main');m.innerHTML='';const s=S[cur],c=h('div',{class:'card'});
  c.append(h('div',{class:'small',html:`Étape ${cur+1} / ${S.length}`}),h('h2',{html:s.e+' '+s.t}));lessons[s.k||cur+1](c);
  c.append(h('button',{class:'btn',html:'J\'ai compris, aux questions ➜',on:()=>quiz()}));m.append(c);scrollTo(0,0)}
-function quiz(){const s=S[cur];let queue=s.q.map((q,i)=>({q,i,tries:0})),done=0,ok1=0;const n=queue.length;
+function quiz(){const s=S[cur];let queue=shuffle(s.q).map((q,i)=>({q,i,tries:0})),done=0,ok1=0;const n=queue.length;
  function show(){const m=$('#main');m.innerHTML='';if(!queue.length)return end();const it=queue.shift(),q=it.q,c=h('div',{class:'card'}),ill=h('div');const setIll=z=>{QZ=z;try{ill.innerHTML=q.i()}finally{QZ=false}};setIll(true);
   c.append(h('div',{class:'small',html:`${s.e} ${s.t} — question ${done+1} / ${n}`+(it.tries?' (on réessaie)':'')}),ill,h('div',{html:'<b>'+q.q+'</b>'}));
   const idx=shuffle(q.c.map((_,k)=>k));let answered=false;const fb=h('div');
