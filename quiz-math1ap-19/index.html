@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>القياس | الرياضيات للسنة الأولى الابتدائية | الدرس 19 | اختبر نفسك</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<link rel="stylesheet" href="../assets/style-big.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">اختبر نفسك في درس القياس: مقارنة الأطوال</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ أحسنت! إجابة صحيحة",
+    "bad": "✘ إجابة خاطئة، لا بأس!",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز يا بطل! أتقنت الدرس كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس يا صديقي، أعد مشاهدة الدرس ثم حاول من جديد.",
+    "m4": "راجع الدرس مع معلمك ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت يا بطل! 🎉",
+      "رائع! إجابة صحيحة 🌟",
+      "ممتاز! 👏",
+      "صحيح! أنت ذكي ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "لا بأس! ستنجح في المرة القادمة 💪",
+      "قريب! تذكر الدرس جيدا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صح",
+    "tfFalse": "❌ خطأ",
+    "tapHint": "اضغط على المكان الصحيح في الصورة 👆",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+        "q": "انظر إلى الأقلام: ما لون أطول قلم؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"77\" y=\"68\" width=\"26\" height=\"66\" rx=\"5\" fill=\"#e85555\"/><polygon points=\"77,68 103,68 90,50\" fill=\"#f2c9a0\"/><polygon points=\"86,57 94,57 90,50\" fill=\"#23283d\"/><rect x=\"157\" y=\"30\" width=\"26\" height=\"104\" rx=\"5\" fill=\"#4ecb71\"/><polygon points=\"157,30 183,30 170,12\" fill=\"#f2c9a0\"/><polygon points=\"166,19 174,19 170,12\" fill=\"#23283d\"/><rect x=\"237\" y=\"86\" width=\"26\" height=\"48\" rx=\"5\" fill=\"#5b8def\"/><polygon points=\"237,86 263,86 250,68\" fill=\"#f2c9a0\"/><polygon points=\"246,75 254,75 250,68\" fill=\"#23283d\"/></svg>",
+        "choices": [
+            "الأخضر",
+            "الأحمر",
+            "الأزرق",
+            "كلها بنفس الطول"
+        ],
+        "answer": 0,
+        "explanation": "القلم الأخضر يصل أعلى من غيره: هو الأطول."
+    },
+    {
+        "q": "انظر إلى الأقلام: ما لون أقصر قلم؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"77\" y=\"68\" width=\"26\" height=\"66\" rx=\"5\" fill=\"#e85555\"/><polygon points=\"77,68 103,68 90,50\" fill=\"#f2c9a0\"/><polygon points=\"86,57 94,57 90,50\" fill=\"#23283d\"/><rect x=\"157\" y=\"30\" width=\"26\" height=\"104\" rx=\"5\" fill=\"#4ecb71\"/><polygon points=\"157,30 183,30 170,12\" fill=\"#f2c9a0\"/><polygon points=\"166,19 174,19 170,12\" fill=\"#23283d\"/><rect x=\"237\" y=\"86\" width=\"26\" height=\"48\" rx=\"5\" fill=\"#5b8def\"/><polygon points=\"237,86 263,86 250,68\" fill=\"#f2c9a0\"/><polygon points=\"246,75 254,75 250,68\" fill=\"#23283d\"/></svg>",
+        "choices": [
+            "الأحمر",
+            "الأخضر",
+            "الأزرق",
+            "كلها بنفس الطول"
+        ],
+        "answer": 2,
+        "explanation": "القلم الأزرق هو الأقصر."
+    },
+    {
+        "q": "انظر إلى الشرائط: ما لون أطول شريط؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"56\" y=\"88\" width=\"28\" height=\"62\" rx=\"14\" fill=\"#e8558f\"/><rect x=\"56\" y=\"88\" width=\"9\" height=\"62\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"126\" y=\"32\" width=\"28\" height=\"118\" rx=\"14\" fill=\"#a06cd5\"/><rect x=\"126\" y=\"32\" width=\"9\" height=\"118\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"196\" y=\"104\" width=\"28\" height=\"46\" rx=\"14\" fill=\"#3ec6c6\"/><rect x=\"196\" y=\"104\" width=\"9\" height=\"46\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"266\" y=\"60\" width=\"28\" height=\"90\" rx=\"14\" fill=\"#f5a623\"/><rect x=\"266\" y=\"60\" width=\"9\" height=\"90\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/></svg>",
+        "choices": [
+            "الوردي",
+            "البنفسجي",
+            "الفيروزي",
+            "البرتقالي"
+        ],
+        "answer": 1,
+        "explanation": "الشريط البنفسجي هو الأطول."
+    },
+    {
+        "q": "انظر إلى الشرائط: ما لون أقصر شريط؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"56\" y=\"88\" width=\"28\" height=\"62\" rx=\"14\" fill=\"#e8558f\"/><rect x=\"56\" y=\"88\" width=\"9\" height=\"62\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"126\" y=\"32\" width=\"28\" height=\"118\" rx=\"14\" fill=\"#a06cd5\"/><rect x=\"126\" y=\"32\" width=\"9\" height=\"118\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"196\" y=\"104\" width=\"28\" height=\"46\" rx=\"14\" fill=\"#3ec6c6\"/><rect x=\"196\" y=\"104\" width=\"9\" height=\"46\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"266\" y=\"60\" width=\"28\" height=\"90\" rx=\"14\" fill=\"#f5a623\"/><rect x=\"266\" y=\"60\" width=\"9\" height=\"90\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/></svg>",
+        "choices": [
+            "الوردي",
+            "البنفسجي",
+            "البرتقالي",
+            "الفيروزي"
+        ],
+        "answer": 3,
+        "explanation": "الشريط الفيروزي هو الأقصر."
+    },
+    {
+        "q": "أكمل: القلم الأحمر ___ القلم الأزرق",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"107\" y=\"50\" width=\"26\" height=\"84\" rx=\"5\" fill=\"#e85555\"/><polygon points=\"107,50 133,50 120,32\" fill=\"#f2c9a0\"/><polygon points=\"116,39 124,39 120,32\" fill=\"#23283d\"/><rect x=\"207\" y=\"90\" width=\"26\" height=\"44\" rx=\"5\" fill=\"#5b8def\"/><polygon points=\"207,90 233,90 220,72\" fill=\"#f2c9a0\"/><polygon points=\"216,79 224,79 220,72\" fill=\"#23283d\"/></svg>",
+        "choices": [
+            "أطول من",
+            "أقصر من",
+            "مثل",
+            "أصغر من"
+        ],
+        "answer": 0,
+        "explanation": "الأحمر أطول من الأزرق."
+    },
+    {
+        "q": "أكمل: الشريط الفيروزي ___ الشريط الوردي",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"106\" y=\"100\" width=\"28\" height=\"50\" rx=\"14\" fill=\"#3ec6c6\"/><rect x=\"106\" y=\"100\" width=\"9\" height=\"50\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"206\" y=\"55\" width=\"28\" height=\"95\" rx=\"14\" fill=\"#e8558f\"/><rect x=\"206\" y=\"55\" width=\"9\" height=\"95\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/></svg>",
+        "choices": [
+            "أطول من",
+            "مثل",
+            "أقصر من",
+            "أكبر من"
+        ],
+        "answer": 2,
+        "explanation": "الفيروزي أقصر من الوردي."
+    },
+    {
+        "q": "انظر إلى الأشجار: أي شجرة هي الأطول؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"85\" y=\"136\" width=\"10\" height=\"14\" fill=\"#8d5a2e\"/><circle cx=\"90\" cy=\"94\" r=\"25.2\" fill=\"#4ecb71\"/><rect x=\"165\" y=\"136\" width=\"10\" height=\"14\" fill=\"#8d5a2e\"/><circle cx=\"170\" cy=\"49\" r=\"44.1\" fill=\"#2f9e55\"/><rect x=\"245\" y=\"136\" width=\"10\" height=\"14\" fill=\"#8d5a2e\"/><circle cx=\"250\" cy=\"79\" r=\"31.5\" fill=\"#4ecb71\"/></svg>",
+        "choices": [
+            "الشجرة اليمنى",
+            "الشجرة الوسطى",
+            "الشجرة اليسرى",
+            "كلها بنفس الطول"
+        ],
+        "answer": 1,
+        "explanation": "الشجرة الوسطى هي الأطول."
+    },
+    {
+        "q": "انظر إلى الأبراج: أي برج هو الأقصر؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"70\" y=\"126\" width=\"40\" height=\"22\" rx=\"4\" fill=\"#f5a623\"/><rect x=\"70\" y=\"102\" width=\"40\" height=\"22\" rx=\"4\" fill=\"#f5a623\"/><rect x=\"150\" y=\"126\" width=\"40\" height=\"22\" rx=\"4\" fill=\"#e85555\"/><rect x=\"150\" y=\"102\" width=\"40\" height=\"22\" rx=\"4\" fill=\"#e85555\"/><rect x=\"150\" y=\"78\" width=\"40\" height=\"22\" rx=\"4\" fill=\"#e85555\"/><rect x=\"230\" y=\"126\" width=\"40\" height=\"22\" rx=\"4\" fill=\"#5b8def\"/><rect x=\"230\" y=\"102\" width=\"40\" height=\"22\" rx=\"4\" fill=\"#5b8def\"/></svg>",
+        "choices": [
+            "البرج الأيمن",
+            "البرج الأوسط",
+            "كلها بنفس الطول",
+            "البرج الأيسر"
+        ],
+        "answer": 3,
+        "explanation": "البرج الأيسر هو الأقصر."
+    },
+    {
+        "q": "كم قلما ترى في الصورة؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"77\" y=\"55\" width=\"26\" height=\"79\" rx=\"5\" fill=\"#e85555\"/><polygon points=\"77,55 103,55 90,37\" fill=\"#f2c9a0\"/><polygon points=\"86,44 94,44 90,37\" fill=\"#23283d\"/><rect x=\"157\" y=\"80\" width=\"26\" height=\"54\" rx=\"5\" fill=\"#4ecb71\"/><polygon points=\"157,80 183,80 170,62\" fill=\"#f2c9a0\"/><polygon points=\"166,69 174,69 170,62\" fill=\"#23283d\"/><rect x=\"237\" y=\"40\" width=\"26\" height=\"94\" rx=\"5\" fill=\"#5b8def\"/><polygon points=\"237,40 263,40 250,22\" fill=\"#f2c9a0\"/><polygon points=\"246,29 254,29 250,22\" fill=\"#23283d\"/></svg>",
+        "choices": [
+            "ثلاثة",
+            "اثنان",
+            "أربعة",
+            "خمسة"
+        ],
+        "answer": 0,
+        "explanation": "نعد: واحد، اثنان، ثلاثة أقلام."
+    },
+    {
+        "q": "كم شريطا ترى في الصورة؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"56\" y=\"80\" width=\"28\" height=\"70\" rx=\"14\" fill=\"#e8558f\"/><rect x=\"56\" y=\"80\" width=\"9\" height=\"70\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"126\" y=\"50\" width=\"28\" height=\"100\" rx=\"14\" fill=\"#a06cd5\"/><rect x=\"126\" y=\"50\" width=\"9\" height=\"100\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"196\" y=\"95\" width=\"28\" height=\"55\" rx=\"14\" fill=\"#3ec6c6\"/><rect x=\"196\" y=\"95\" width=\"9\" height=\"55\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"266\" y=\"65\" width=\"28\" height=\"85\" rx=\"14\" fill=\"#f5a623\"/><rect x=\"266\" y=\"65\" width=\"9\" height=\"85\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/></svg>",
+        "choices": [
+            "ثلاثة",
+            "خمسة",
+            "أربعة",
+            "ستة"
+        ],
+        "answer": 2,
+        "explanation": "نعد: واحد، اثنان، ثلاثة، أربعة شرائط."
+    },
+    {
+        "q": "الأقلام واقفة على نفس الخط. ما لون أطول قلم؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"77\" y=\"80\" width=\"26\" height=\"54\" rx=\"5\" fill=\"#e85555\"/><polygon points=\"77,80 103,80 90,62\" fill=\"#f2c9a0\"/><polygon points=\"86,69 94,69 90,62\" fill=\"#23283d\"/><rect x=\"157\" y=\"42\" width=\"26\" height=\"92\" rx=\"5\" fill=\"#ffd34d\"/><polygon points=\"157,42 183,42 170,24\" fill=\"#f2c9a0\"/><polygon points=\"166,31 174,31 170,24\" fill=\"#23283d\"/><rect x=\"237\" y=\"62\" width=\"26\" height=\"72\" rx=\"5\" fill=\"#5b8def\"/><polygon points=\"237,62 263,62 250,44\" fill=\"#f2c9a0\"/><polygon points=\"246,51 254,51 250,44\" fill=\"#23283d\"/></svg>",
+        "choices": [
+            "الأحمر",
+            "الأصفر",
+            "الأزرق",
+            "كلها بنفس الطول"
+        ],
+        "answer": 1,
+        "explanation": "من نفس البداية نرى أن القلم الأصفر هو الأطول."
+    },
+    {
+        "q": "القلم الأحمر أطول من القلم الأزرق. أي قلم هو الأقصر؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"107\" y=\"45\" width=\"26\" height=\"89\" rx=\"5\" fill=\"#e85555\"/><polygon points=\"107,45 133,45 120,27\" fill=\"#f2c9a0\"/><polygon points=\"116,34 124,34 120,27\" fill=\"#23283d\"/><rect x=\"207\" y=\"92\" width=\"26\" height=\"42\" rx=\"5\" fill=\"#5b8def\"/><polygon points=\"207,92 233,92 220,74\" fill=\"#f2c9a0\"/><polygon points=\"216,81 224,81 220,74\" fill=\"#23283d\"/></svg>",
+        "choices": [
+            "القلم الأحمر",
+            "كلاهما بنفس الطول",
+            "لا نستطيع أن نعرف",
+            "القلم الأزرق"
+        ],
+        "answer": 3,
+        "explanation": "إذا كان الأحمر أطول من الأزرق، فالأزرق هو الأقصر."
+    },
+    {
+        "q": "أكمل: الشريط البرتقالي ___ الشريط البنفسجي",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"106\" y=\"45\" width=\"28\" height=\"105\" rx=\"14\" fill=\"#f5a623\"/><rect x=\"106\" y=\"45\" width=\"9\" height=\"105\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"206\" y=\"84\" width=\"28\" height=\"66\" rx=\"14\" fill=\"#a06cd5\"/><rect x=\"206\" y=\"84\" width=\"9\" height=\"66\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/></svg>",
+        "choices": [
+            "أطول من",
+            "أقصر من",
+            "مثل",
+            "أصغر من"
+        ],
+        "answer": 0,
+        "explanation": "البرتقالي أطول من البنفسجي."
+    },
+    {
+        "q": "البرج الأيسر أقصر من البرج الأيمن. أي برج هو الأطول؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"100\" y=\"126\" width=\"40\" height=\"22\" rx=\"4\" fill=\"#3ec6c6\"/><rect x=\"100\" y=\"102\" width=\"40\" height=\"22\" rx=\"4\" fill=\"#3ec6c6\"/><rect x=\"200\" y=\"126\" width=\"40\" height=\"22\" rx=\"4\" fill=\"#f5a623\"/><rect x=\"200\" y=\"102\" width=\"40\" height=\"22\" rx=\"4\" fill=\"#f5a623\"/><rect x=\"200\" y=\"78\" width=\"40\" height=\"22\" rx=\"4\" fill=\"#f5a623\"/></svg>",
+        "choices": [
+            "البرج الأيسر",
+            "كلاهما بنفس الطول",
+            "البرج الأيمن",
+            "لا نستطيع أن نعرف"
+        ],
+        "answer": 2,
+        "explanation": "إذا كان الأيسر أقصر، فالأيمن هو الأطول."
+    },
+    {
+        "q": "انظر إلى الشرائط الخمسة: ما لون أطول شريط؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"36\" y=\"95\" width=\"28\" height=\"55\" rx=\"14\" fill=\"#e8558f\"/><rect x=\"36\" y=\"95\" width=\"9\" height=\"55\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"96\" y=\"70\" width=\"28\" height=\"80\" rx=\"14\" fill=\"#a06cd5\"/><rect x=\"96\" y=\"70\" width=\"9\" height=\"80\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"156\" y=\"35\" width=\"28\" height=\"115\" rx=\"14\" fill=\"#5b8def\"/><rect x=\"156\" y=\"35\" width=\"9\" height=\"115\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"216\" y=\"105\" width=\"28\" height=\"45\" rx=\"14\" fill=\"#3ec6c6\"/><rect x=\"216\" y=\"105\" width=\"9\" height=\"45\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"276\" y=\"80\" width=\"28\" height=\"70\" rx=\"14\" fill=\"#f5a623\"/><rect x=\"276\" y=\"80\" width=\"9\" height=\"70\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/></svg>",
+        "choices": [
+            "الوردي",
+            "الأزرق",
+            "الفيروزي",
+            "البرتقالي"
+        ],
+        "answer": 1,
+        "explanation": "الشريط الأزرق هو الأطول."
+    },
+    {
+        "q": "انظر إلى الشرائط الخمسة: ما لون أقصر شريط؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"36\" y=\"95\" width=\"28\" height=\"55\" rx=\"14\" fill=\"#e8558f\"/><rect x=\"36\" y=\"95\" width=\"9\" height=\"55\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"96\" y=\"70\" width=\"28\" height=\"80\" rx=\"14\" fill=\"#a06cd5\"/><rect x=\"96\" y=\"70\" width=\"9\" height=\"80\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"156\" y=\"35\" width=\"28\" height=\"115\" rx=\"14\" fill=\"#5b8def\"/><rect x=\"156\" y=\"35\" width=\"9\" height=\"115\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"216\" y=\"105\" width=\"28\" height=\"45\" rx=\"14\" fill=\"#3ec6c6\"/><rect x=\"216\" y=\"105\" width=\"9\" height=\"45\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"276\" y=\"80\" width=\"28\" height=\"70\" rx=\"14\" fill=\"#f5a623\"/><rect x=\"276\" y=\"80\" width=\"9\" height=\"70\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/></svg>",
+        "choices": [
+            "الوردي",
+            "البنفسجي",
+            "الأزرق",
+            "الفيروزي"
+        ],
+        "answer": 3,
+        "explanation": "الشريط الفيروزي هو الأقصر."
+    },
+    {
+        "q": "أي شريط أطول من الفيروزي وأقصر من البنفسجي؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"56\" y=\"116\" width=\"28\" height=\"34\" rx=\"14\" fill=\"#e8558f\"/><rect x=\"56\" y=\"116\" width=\"9\" height=\"34\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"126\" y=\"40\" width=\"28\" height=\"110\" rx=\"14\" fill=\"#a06cd5\"/><rect x=\"126\" y=\"40\" width=\"9\" height=\"110\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"196\" y=\"110\" width=\"28\" height=\"40\" rx=\"14\" fill=\"#3ec6c6\"/><rect x=\"196\" y=\"110\" width=\"9\" height=\"40\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"266\" y=\"75\" width=\"28\" height=\"75\" rx=\"14\" fill=\"#f5a623\"/><rect x=\"266\" y=\"75\" width=\"9\" height=\"75\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.35\"/></svg>",
+        "choices": [
+            "البرتقالي",
+            "الوردي",
+            "الفيروزي نفسه",
+            "لا يوجد"
+        ],
+        "answer": 0,
+        "explanation": "البرتقالي أطول من الفيروزي وأقصر من البنفسجي."
+    },
+    {
+        "q": "كم شجرة أطول من الشجرة الصغيرة؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"65\" y=\"136\" width=\"10\" height=\"14\" fill=\"#8d5a2e\"/><circle cx=\"70\" cy=\"54\" r=\"42.0\" fill=\"#4ecb71\"/><rect x=\"165\" y=\"136\" width=\"10\" height=\"14\" fill=\"#8d5a2e\"/><circle cx=\"170\" cy=\"114\" r=\"16.8\" fill=\"#2f9e55\"/><rect x=\"265\" y=\"136\" width=\"10\" height=\"14\" fill=\"#8d5a2e\"/><circle cx=\"270\" cy=\"66\" r=\"36.96\" fill=\"#4ecb71\"/></svg>",
+        "choices": [
+            "واحدة",
+            "ثلاث",
+            "اثنتان",
+            "صفر"
+        ],
+        "answer": 2,
+        "explanation": "شجرتان أطول من الشجرة الصغيرة."
+    },
+    {
+        "q": "انظر إلى القلمين: ماذا نقول عن طولهما؟",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"107\" y=\"65\" width=\"26\" height=\"69\" rx=\"5\" fill=\"#e85555\"/><polygon points=\"107,65 133,65 120,47\" fill=\"#f2c9a0\"/><polygon points=\"116,54 124,54 120,47\" fill=\"#23283d\"/><rect x=\"207\" y=\"65\" width=\"26\" height=\"69\" rx=\"5\" fill=\"#5b8def\"/><polygon points=\"207,65 233,65 220,47\" fill=\"#f2c9a0\"/><polygon points=\"216,54 224,54 220,47\" fill=\"#23283d\"/></svg>",
+        "choices": [
+            "الأحمر أطول",
+            "هما بنفس الطول",
+            "الأزرق أطول",
+            "الأحمر أقصر"
+        ],
+        "answer": 1,
+        "explanation": "القلمان يصلان إلى نفس الارتفاع: هما بنفس الطول."
+    },
+    {
+        "q": "لنقارن أطوال الأشياء جيدا، نضعها...",
+        "svg": "<svg viewBox=\"0 0 340 170\" width=\"330\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"310\" y2=\"150\" stroke=\"#f2f4fa\" stroke-width=\"3\" opacity=\"0.55\"/><rect x=\"97\" y=\"55\" width=\"26\" height=\"79\" rx=\"5\" fill=\"#e85555\"/><polygon points=\"97,55 123,55 110,37\" fill=\"#f2c9a0\"/><polygon points=\"106,44 114,44 110,37\" fill=\"#23283d\"/><rect x=\"217\" y=\"80\" width=\"26\" height=\"54\" rx=\"5\" fill=\"#5b8def\"/><polygon points=\"217,80 243,80 230,62\" fill=\"#f2c9a0\"/><polygon points=\"226,69 234,69 230,62\" fill=\"#23283d\"/></svg>",
+        "choices": [
+            "في أماكن مختلفة",
+            "الواحد فوق الآخر",
+            "بعيدة عن بعضها",
+            "من نفس البداية"
+        ],
+        "answer": 3,
+        "explanation": "القاعدة: نضع الأشياء من نفس البداية ثم نقارن."
+    }
+]
+};
+</script>
+<script src="../assets/quiz2.js?v=9"></script>
+</body>
+</html>
