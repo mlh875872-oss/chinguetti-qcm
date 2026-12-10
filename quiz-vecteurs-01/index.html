@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: المتجهات — كيف نرسم حركة برقمين؟ (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<link rel="stylesheet" href="../assets/style-big.css?v=1">
+<style>.score-mistakes{font-size:1.4rem;font-weight:700;margin:8px 0 2px}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — الرياضيات: الفصل 1، المتجهات</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ إجابة صحيحة",
+    "bad": "✘ إجابة غير صحيحة",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز! أتقنت هذا الفصل كاملًا 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس. أعد مشاهدة الفيديو ثم حاول من جديد.",
+    "m4": "راجع الدرس ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت! إجابة صحيحة 🎉",
+      "رائع! 🌟",
+      "صحيح! 👏",
+      "ممتاز! ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "ليست كذلك، لا بأس! 💪",
+      "قريب! تذكّر الدرس جيدًا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صحيح",
+    "tfFalse": "❌ خطأ",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "q": "🛒 انطلقت العربة من البلاطة البيضاء فسارت ثلاث بلاطات يمينًا ثم بلاطتين نحو أعلى الخريطة. لو سارت بلاطتين نحو أعلى الخريطة أولًا ثم ثلاث بلاطات يمينًا، فأين تنتهي؟",
+      "choices": [
+        "في المكان نفسه",
+        "أبعد عن نقطة البداية",
+        "في بلاطة مختلفة تمامًا",
+        "لا يمكن معرفة ذلك"
+      ],
+      "answer": 0,
+      "explain": "جرّبنا الطريقين في الفيديو ووصلت العربة إلى النقطة نفسها: ترتيب السير لا يغيّر نهاية الحركة."
+    },
+    {
+      "q": "ماذا يخبرنا السهم الواحد المرسوم من نقطة البداية إلى نقطة النهاية؟",
+      "choices": [
+        "كيف تغيّر مكان العربة",
+        "أين انعطفت العربة في طريقها",
+        "كم بلاطة داستها العربة",
+        "الوقت الذي استغرقته الحركة"
+      ],
+      "answer": 0,
+      "explain": "السهم الواحد لا يخبرنا أين انعطفت العربة؛ إنه يخبرنا كيف تغيّر مكانها."
+    },
+    {
+      "q": "نقلنا نقطة بداية السهم إلى بلاطة أخرى وأعدنا الحركة نفسها. ماذا بقي ثابتًا؟",
+      "choices": [
+        "طول السهم واتجاهه",
+        "مكان السهم على الخريطة",
+        "إحداثيا نقطة البداية",
+        "لا شيء مما سبق"
+      ],
+      "answer": 0,
+      "explain": "اختلف المكان، لكن طول السهم واتجاهه لم يتغيرا؛ لو زحزحنا السهم الأول فوق الثاني دون أن نديره أو نمده لتطابقا. يتغير مكان السهم، لكن المتجه يبقى نفسه."
+    },
+    {
+      "type": "tf",
+      "q": "المتجه يصف مكان الجسم لا انتقاله.",
+      "answer": false,
+      "explain": "العكس: المتجه وصف للانتقال، أي كيف تغيّر المكان. وصف المكان نفسه هو دور إحداثيي النقطة."
+    },
+    {
+      "q": "اتفقنا على خطين: واحد لليمين واليسار وآخر من أسفل الخريطة إلى أعلاها. ماذا نسمي نقطة تقاطعهما؟",
+      "choices": [
+        "نقطة الأصل",
+        "رأس السهم",
+        "نقطة النهاية",
+        "منتصف البلاطة"
+      ],
+      "answer": 0,
+      "explain": "تقاطع الخطين هو «نقطة الأصل»، والمسافة بين كل علامتين تساوي بلاطة واحدة."
+    },
+    {
+      "q": "ماذا نسجّل في السطر الأول من إحداثيي المتجه؟",
+      "choices": [
+        "الحركة يمينًا أو يسارًا: اليمين بعدد موجب واليسار بعدد سالب",
+        "الحركة نحو أعلى الخريطة أو أسفلها",
+        "الصعود والهبوط عن الأرض",
+        "ما نشاء دون اتفاق مسبق"
+      ],
+      "answer": 0,
+      "explain": "السطر الأول لليمين واليسار: اليمين موجب واليسار سالب. أما الحركة نحو أعلى الخريطة وأسفلها فتسجَّل في السطر الثاني."
+    },
+    {
+      "q": "سهم يمثّل ثلاث بلاطات يمينًا وبلاطتين نحو أعلى الخريطة. كيف نكتب إحداثييه؟",
+      "choices": [
+        "3 في السطر الأول و2 في السطر الثاني",
+        "2 في السطر الأول و3 في السطر الثاني",
+        "5 في السطر الأول فقط",
+        "3 في السطر الثاني و2 في السطر الأول"
+      ],
+      "answer": 0,
+      "explain": "نكتب 3 في السطر الأول لبلاطات اليمين الثلاث، و2 في السطر الثاني للبلاطتين نحو أعلى الخريطة. هذان هما إحداثيا المتجه."
+    },
+    {
+      "type": "tf",
+      "q": "ترتيب كتابة العددين هو ترتيب سير العربة: يجب أن تسير يمينًا قبل أن تتجه نحو أعلى الخريطة.",
+      "answer": false,
+      "explain": "هذا ترتيب الكتابة لا ترتيب السير؛ جرّبنا الطريقين ووصلنا إلى النقطة نفسها. موضع العدد يخبرنا عما يقيسه."
+    },
+    {
+      "q": "هذه المرة لن أعطيك سهمًا بل عددين فقط: سالب اثنين في السطر الأول وصفر في السطر الثاني. أين ينتهي السهم؟",
+      "choices": [
+        "على بعد بلاطتين يسارًا من الأصل، على الخط نفسه",
+        "على بعد بلاطتين يمينًا من الأصل",
+        "على بعد بلاطتين نحو أعلى الخريطة",
+        "عند نقطة الأصل"
+      ],
+      "answer": 0,
+      "explain": "السالب في السطر الأول يعني اليسار، والصفر في السطر الثاني يعني أننا لا نتحرك نحو أعلى الخريطة أو أسفلها."
+    },
+    {
+      "type": "match",
+      "q": "صل كل مفهوم بما يصفه:",
+      "pairs": [
+        {"a": "إحداثيا النقطة", "b": "مكان النقطة بالنسبة إلى الأصل"},
+        {"a": "إحداثيا المتجه", "b": "الانتقال من بداية السهم إلى رأسه"},
+        {"a": "المتجه الصفري", "b": "البداية والنهاية في المكان نفسه"}
+      ],
+      "explain": "إحداثيا النقطة يصفان مكانها بالنسبة إلى الأصل، وإحداثيا المتجه يصفان الانتقال من بدايته إلى رأسه، والمتجه الصفري بدايته ونهايته في المكان نفسه."
+    },
+    {
+      "q": "✈️ طائرتان صغيرتان انطلقتا من المكان نفسه وانتهتا فوق البلاطة نفسها، لكن إحداهما ارتفعت وحدة واحدة والأخرى ثلاث وحدات. لو نظرنا من أعلى، ماذا نرى؟",
+      "choices": [
+        "البلاطة نفسها، فلا نعرف الفرق في الارتفاع",
+        "الطائرتين في بلاطتين مختلفتين",
+        "الطائرة الأعلى فقط",
+        "الفرق في الارتفاع واضحًا"
+      ],
+      "answer": 0,
+      "explain": "من أعلى نرى البلاطة ولما عرفنا الفرق في الارتفاع؛ لهذا نضيف محورًا عموديًا على الأرض يسجّل الصعود أو الهبوط."
+    },
+    {
+      "q": "بعد إضافة المحور العمودي على الأرض، كم عددًا نحتاج لوصف الحركة؟",
+      "choices": [
+        "ثلاثة أعداد: عددًا لكل محور",
+        "عددان كما في الخريطة المسطحة",
+        "أربعة أعداد",
+        "عدد واحد يكفي"
+      ],
+      "answer": 0,
+      "explain": "المحوران الأولان يبقيان على البلاط: واحد لليمين واليسار وآخر للأمام والخلف، والمحور الجديد يسجّل الصعود أو الهبوط: ثلاثة أعداد بدلًا من اثنين."
+    },
+    {
+      "type": "tf",
+      "q": "💧 سجلّنا استهلاك الماء: ثلاثة أمتار مكعبة صباحًا ومترين مساءً، ورسمنا سهمًا في المخطط من الأصل إلى النقطة (3 صباحًا، 2 مساءً). هذا السهم يعني أن الماء تحرّك يمينًا أو صعد.",
+      "answer": false,
+      "explain": "سيبدو السهم مثل سهم العربة، لكنه لا يعني أن الماء تحرّك؛ الرسم طريقة لرؤية الأعداد معًا، وما تعنيه الأعداد يأتي من السؤال الذي نسأله، لا من شكل السهم."
+    },
+    {
+      "q": "سارت العربة ثلاث بلاطات يمينًا وبلاطتين نحو أعلى الخريطة، ثم جاءت حركة ثانية: بلاطتان إلى اليسار وبلاطة واحدة نحو أعلى الخريطة. ما مجموع الحركتين؟",
+      "choices": [
+        "بلاطة واحدة يمينًا وثلاث بلاطات نحو أعلى الخريطة",
+        "خمس بلاطات يمينًا وثلاث بلاطات نحو أعلى الخريطة",
+        "بلاطة واحدة يمينًا وبلاطة واحدة نحو أعلى الخريطة",
+        "بلاطة واحدة يسارًا وثلاث بلاطات نحو أسفل الخريطة"
+      ],
+      "answer": 0,
+      "explain": "أفقيًا: ثلاث بلاطات يمينًا ثم بلاطتان يسارًا فتبقى بلاطة واحدة يمينًا. وعلى الخط الثاني: بلاطتان ثم بلاطة في الوجهة نفسها فيصبح المجموع ثلاثًا. نرسم السهم الثاني من رأس الأول، ونجمع كل سطر مع السطر الذي يقابله."
+    },
+    {
+      "type": "tf",
+      "q": "لجمع سهمين نجمع عددي السهم الأول بعضهما مع بعض.",
+      "answer": false,
+      "explain": "لا نجمع العددين داخل السهم نفسه، فهما لا يقيسان الحركة على الخط نفسه؛ نجمع السطر الأول مع الأول، والثاني مع الثاني."
+    },
+    {
+      "q": "العربة عند رأس السهم: ثلاث بلاطات يمينًا وبلاطتان نحو أعلى الخريطة. أي حركة تعيدها إلى الأصل؟",
+      "choices": [
+        "ثلاث بلاطات يسارًا وبلاطتان نحو أسفل الخريطة",
+        "ثلاث بلاطات يمينًا وبلاطتان نحو أعلى الخريطة",
+        "بلاطتان يسارًا وثلاث بلاطات نحو أسفل الخريطة",
+        "بلاطة واحدة يسارًا فقط"
+      ],
+      "answer": 0,
+      "explain": "ثلاثة زائد سالب ثلاثة يساوي صفرًا، واثنان زائد سالب اثنين يساوي صفرًا أيضًا، فنكتب صفرًا في كل سطر: هذا هو «المتجه الصفري»."
+    },
+    {
+      "type": "tf",
+      "q": "للمتجه الصفري رأس يشير إلى اتجاه ما.",
+      "answer": false,
+      "explain": "لا رأس له يشير إلى اتجاه ما، لأن البداية والنهاية في المكان نفسه؛ لقد تحركت العربة، لكنها انتهت حيث بدأت."
+    },
+    {
+      "q": "كررت العربة الحركة نفسها مرتين: ثلاث بلاطات يمينًا وبلاطتان نحو أعلى الخريطة في كل مرة. إلى أين تصل؟",
+      "choices": [
+        "ست بلاطات يمينًا وأربع نحو أعلى الخريطة",
+        "ثلاث بلاطات يمينًا وبلاطتين نحو أعلى الخريطة",
+        "تسع بلاطات يمينًا وأربع نحو أعلى الخريطة",
+        "ست بلاطات يسارًا وأربع نحو أسفل الخريطة"
+      ],
+      "answer": 0,
+      "explain": "تكرار الحركة مرتين يعني ضرب المتجه في 2: نضرب كل إحداثي في العدد نفسه، فيتضاعف الطول ولا يتغير الاتجاه."
+    },
+    {
+      "type": "match",
+      "q": "ماذا يفعل ضرب المتجه في عدد؟ صل كل عملية بنتيجتها:",
+      "pairs": [
+        {"a": "الضرب في 2", "b": "يتضاعف الطول ويبقى الاتجاه"},
+        {"a": "الضرب في سالب 2", "b": "ينقلب الاتجاه ويتضاعف الطول"},
+        {"a": "الضرب في 0", "b": "يعطي المتجه الصفري"}
+      ],
+      "explain": "القاعدة العددية واحدة: نضرب كل إحداثي في العدد نفسه. علامة السالب تقلب اتجاه السهم، والعدد يغيّر طوله، والضرب في صفر يعطي المتجه الصفري. ونفعل الشيء نفسه مع قوائم الأعداد كسجل الماء: نجمع كل عدد مع العدد الذي يقابله أو نضربها كلها في العدد نفسه."
+    },
+    {
+      "q": "لو سجلنا بعد الرحلة أن العربة تحركت ثلاث بلاطات يمينًا أولًا ثم ثلاثًا يسارًا لاحقًا، فهل نعرف يقينًا أنها عادت إلى البداية؟",
+      "choices": [
+        "لا؛ نعرف فقط أن موقعها بين اليمين واليسار لم يتغير، ونحتاج العدد الثاني",
+        "نعم بالتأكيد، لأن ثلاثة ناقص ثلاثة يساوي صفرًا",
+        "نعم، فهي تعود إلى البداية دائمًا",
+        "لا، لأن العربة لا يمكنها العودة أبدًا"
+      ],
+      "answer": 0,
+      "explain": "ربما انتهت عند نقطة البداية، وربما انتهت على خط يمر بتلك النقطة من أسفل الخريطة إلى أعلاها؛ نحتاج العدد الثاني لنعرف."
+    }
+  ]
+};
+</script>
+<script>
+/* visit counter: no cookies, no personal data, fails silently */
+(function(){try{var p=location.pathname.split('/').filter(Boolean),s=p[p.length-1]||'index';
+if(!/^[a-z0-9-]+$/i.test(s))return;
+var k='v_'+s;if(window.sessionStorage&&sessionStorage.getItem(k))return;if(window.sessionStorage)sessionStorage.setItem(k,'1');
+var d=new Date().toISOString().slice(0,10),b='https://abacus.jasoncameron.dev/hit/cq-e668ee3c/';
+new Image().src=b+s+'_'+d;new Image().src=b+s+'_total';}catch(e){}})();
+(function () {
+  var data = window.QUIZ_DATA;
+  var qs = [], i = 0, score = 0;
+  var root = document.getElementById('quiz');
+  var L = data.labels;
+
+  var GOOD = L.praises || ['أحسنت! 🎉'];
+  var BAD = L.encourages || ['لا بأس! 💪'];
+  var CONFETTI = ['🎉', '⭐', '✨', '🌟', '👏'];
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function shuffle(a) {
+    for (var s = a.length - 1; s > 0; s--) {
+      var r = Math.floor(Math.random() * (s + 1));
+      var t = a[s]; a[s] = a[r]; a[r] = t;
+    }
+    return a;
+  }
+
+  /* new run: shuffle question order and, for choice questions, the answers too */
+  function prepare() {
+    qs = shuffle(data.questions.map(function (q) {
+      var c = JSON.parse(JSON.stringify(q));
+      if (!c.type || c.type === 'choice') {
+        var idxs = shuffle(c.choices.map(function (_, j) { return j; }));
+        c.choices = idxs.map(function (j) { return q.choices[j]; });
+        c.answer = idxs.indexOf(q.answer);
+      }
+      return c;
+    }));
+  }
+
+  function renderProgress() {
+    var pct = (i / qs.length) * 100;
+    document.getElementById('bar').style.width = pct + '%';
+    document.getElementById('count').textContent =
+      L.question + ' ' + Math.min(i + 1, qs.length) + ' / ' + qs.length;
+  }
+
+  function confetti(card) {
+    for (var k = 0; k < 14; k++) {
+      var s = document.createElement('span');
+      s.className = 'confetti';
+      s.textContent = pick(CONFETTI);
+      s.style.right = (10 + Math.random() * 80) + '%';
+      s.style.top = (20 + Math.random() * 40) + '%';
+      s.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+      s.style.setProperty('--dy', (-(60 + Math.random() * 120)) + 'px');
+      card.appendChild(s);
+      (function (el) { setTimeout(function () { el.remove(); }, 1200); })(s);
+    }
+  }
+
+  function newCard(q) {
+    var html = '<div class="card">' +
+      (q.emoji ? '<div class="emoji-banner"></div>' : '') +
+      '<div class="question"></div>' +
+      '<div class="hint"></div>' +
+      '<div class="body"></div>' +
+      '<div class="explain"></div>' +
+      '<button class="next-btn" style="display:none"></button>' +
+      '</div>';
+    root.innerHTML = html;
+    var card = root.querySelector('.card');
+    if (q.emoji) card.querySelector('.emoji-banner').textContent = q.emoji;
+    card.querySelector('.question').textContent = q.q;
+    return card;
+  }
+
+  function showFeedback(card, q, good) {
+    if (good) { score++; confetti(card); }
+    var ex = card.querySelector('.explain');
+    ex.innerHTML = '';
+    var v = document.createElement('div');
+    v.className = 'verdict ' + (good ? 'ok' : 'ko');
+    v.textContent = good ? pick(GOOD) : pick(BAD);
+    var t = document.createElement('div');
+    t.textContent = q.explain;
+    ex.appendChild(v); ex.appendChild(t);
+    ex.classList.add('show');
+    var next = card.querySelector('.next-btn');
+    next.style.display = 'block';
+    next.textContent = (i + 1 < qs.length) ? L.next : L.result;
+    next.addEventListener('click', function () {
+      i++;
+      if (i < qs.length) renderQuestion(); else renderScore();
+    });
+  }
+
+  function lockButtons(list, answerIdx) {
+    list.forEach(function (b, j) {
+      b.disabled = true;
+      if (j === answerIdx) b.classList.add('correct');
+    });
+  }
+
+  function renderChoice(card, q) {
+    var box = card.querySelector('.body');
+    var wrap = document.createElement('div');
+    wrap.className = 'choices';
+    var buttons = [];
+    q.choices.forEach(function (c, idx) {
+      var b = document.createElement('button');
+      b.className = 'choice';
+      b.textContent = c;
+      b.addEventListener('click', function () {
+        lockButtons(buttons, q.answer);
+        if (idx !== q.answer) b.classList.add('wrong');
+        showFeedback(card, q, idx === q.answer);
+      });
+      buttons.push(b);
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+  }
+
+  function renderTF(card, q) {
+    var box = card.querySelector('.body');
+    var row = document.createElement('div');
+    row.className = 'tf-row';
+    var buttons = [];
+    [[true, L.tfTrue], [false, L.tfFalse]].forEach(function (pair) {
+      var b = document.createElement('button');
+      b.className = 'tf-btn';
+      b.textContent = pair[1];
+      b.addEventListener('click', function () {
+        var good = pair[0] === q.answer;
+        buttons.forEach(function (x) {
+          x.disabled = true;
+          if ((x === buttons[0]) === q.answer) x.classList.add('correct');
+        });
+        if (!good) b.classList.add('wrong');
+        showFeedback(card, q, good);
+      });
+      buttons.push(b);
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+  }
+
+  function renderMatch(card, q) {
+    card.querySelector('.hint').textContent = L.matchHint;
+    var box = card.querySelector('.body');
+    var wrap = document.createElement('div');
+    wrap.className = 'match-wrap';
+    var colA = document.createElement('div');
+    var colB = document.createElement('div');
+    colA.className = 'match-col';
+    colB.className = 'match-col';
+    var mistake = false;
+    var matched = 0;
+    var selA = null;
+    var aEls = {};
+    shuffle(q.pairs.map(function (_, j) { return j; })).forEach(function (j) {
+      var a = document.createElement('button');
+      a.className = 'match-item';
+      a.textContent = q.pairs[j].a;
+      a.addEventListener('click', function () {
+        if (a.classList.contains('matched')) return;
+        colA.querySelectorAll('.match-item').forEach(function (x) { x.classList.remove('sel'); });
+        a.classList.add('sel');
+        selA = j;
+      });
+      colA.appendChild(a);
+      aEls[j] = a;
+    });
+    shuffle(q.pairs.map(function (_, j) { return j; })).forEach(function (j) {
+      var b = document.createElement('button');
+      b.className = 'match-item';
+      b.textContent = q.pairs[j].b;
+      b.addEventListener('click', function () {
+        if (b.classList.contains('matched') || selA === null) return;
+        var aEl = aEls[selA];
+        if (selA === j) {
+          aEl.classList.add('matched'); aEl.classList.remove('sel');
+          b.classList.add('matched');
+          selA = null;
+          matched++;
+          if (matched === q.pairs.length) showFeedback(card, q, !mistake);
+        } else {
+          mistake = true;
+          b.classList.add('shake');
+          aEl.classList.add('shake');
+          setTimeout(function () {
+            b.classList.remove('shake');
+            aEl.classList.remove('shake');
+            aEl.classList.remove('sel');
+          }, 400);
+          selA = null;
+        }
+      });
+      colB.appendChild(b);
+    });
+    wrap.appendChild(colA); wrap.appendChild(colB);
+    box.appendChild(wrap);
+  }
+
+  function renderQuestion() {
+    renderProgress();
+    var q = qs[i];
+    var card = newCard(q);
+    var type = q.type || 'choice';
+    if (type === 'tf') renderTF(card, q);
+    else if (type === 'match') renderMatch(card, q);
+    else renderChoice(card, q);
+  }
+
+  function renderScore() {
+    document.getElementById('bar').style.width = '100%';
+    document.getElementById('count').textContent = '';
+    var total = qs.length;
+    var wrong = total - score;
+    var msg = score === total ? L.m1 : (score >= total * 0.7 ? L.m2 : (score >= total * 0.4 ? L.m3 : L.m4));
+    var n = Math.max(1, Math.round((score / total) * 5));
+    var stars = '★'.repeat(n) + '☆'.repeat(5 - n);
+    root.innerHTML = '<div class="card score-box">' +
+      '<div class="stars">' + stars + '</div>' +
+      '<div class="score-num">' + score + ' / ' + total + '</div>' +
+      '<div class="score-mistakes">❌ عدد الأخطاء: ' + wrong + ' من ' + total + '</div>' +
+      '<div class="score-msg"></div>' +
+      '<button class="restart-btn"></button>' +
+      '</div>';
+    root.querySelector('.score-msg').textContent = msg;
+    if (score === total) confetti(root.querySelector('.card'));
+    var rb = root.querySelector('.restart-btn');
+    rb.textContent = L.restart;
+    rb.addEventListener('click', function () { i = 0; score = 0; prepare(); renderQuestion(); });
+  }
+
+  prepare();
+  renderQuestion();
+})();
+
+/* LTR isolation for numbers/equations inside RTL pages */
+(function () {
+  if ((document.documentElement.dir || '').toLowerCase() !== 'rtl') return;
+  var RE = /[0-9A-Za-z\[(][0-9A-Za-z\s.,:°%\/·\[\]()…²³⁴⁵⁶⁷⁸⁹¹⁰^]*(?:[0-9A-Za-z°%=\])…²³⁴⁵⁶⁷⁸⁹¹⁰]|\.\.\.)|[0-9A-Za-z]/g;
+  var busy = false;
+  function fix(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode;
+      if (!p || p.nodeName === 'BDI' || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE') continue;
+      if (p.classList && p.classList.contains('emoji-banner')) continue;
+      RE.lastIndex = 0;
+      if (RE.test(n.nodeValue)) list.push(n);
+    }
+    list.forEach(function (t) {
+      var s = t.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+      RE.lastIndex = 0;
+      while ((m = RE.exec(s))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+        var b = document.createElement('bdi');
+        b.setAttribute('dir', 'ltr');
+        b.style.unicodeBidi = 'isolate';
+        b.textContent = m[0].replace(/([0-9]) (?=[0-9])/g, '$1\u00a0');
+        frag.appendChild(b);
+        last = m.index + m[0].length;
+      }
+      if (last < s.length) { var tail = s.slice(last); if (/^[؟?!،؛:.,)]/.test(tail)) tail = '\u2060' + tail; frag.appendChild(document.createTextNode(tail)); }
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+
+  var AR=/[؀-ۿݐ-ݿﭐ-﻿]/;
+  function dirFix(){
+    document.querySelectorAll('.question,.choice,.explain,[class*=explain]').forEach(function(el){
+      var t=(el.textContent||'').trim();
+      if(t && !AR.test(t)) el.setAttribute('dir','ltr');
+    });
+  }
+  function run() {
+    if (busy) return; busy = true;
+    try { fix(document.body); dirFix(); } finally { busy = false; }
+  }
+  new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  run();
+})();
+</script>
+</body>
+</html>
