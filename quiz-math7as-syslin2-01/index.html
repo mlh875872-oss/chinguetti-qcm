@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار: الأنظمة الخطية — الدرس 1: فهم النظام الخطي (20 سؤالًا)</title>
+<script>(function(){var d=document.documentElement;if(Math.min(screen.width,screen.height)<=820){d.classList.add("ph");var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width=device-width, initial-scale=1, minimum-scale=1");if(window.innerWidth>500){d.style.fontSize=(16*window.innerWidth/400)+"px"}}})();</script>
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<link rel="stylesheet" href="../assets/style-big.css?v=1">
+<style>.score-mistakes{font-size:1.4rem;font-weight:700;margin:8px 0 2px}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../">→ كل الاختبارات</a>
+    <span class="qcount" id="count"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quiz"></div>
+  <p class="footer">أكاديمية لكويسي — رياضيات السنة السابعة C: الأنظمة الخطية، الدرس 1</p>
+</div>
+<script>
+window.QUIZ_DATA = {
+  "labels": {
+    "question": "السؤال",
+    "good": "✔ إجابة صحيحة",
+    "bad": "✘ إجابة غير صحيحة",
+    "next": "السؤال التالي",
+    "result": "عرض النتيجة",
+    "restart": "إعادة الاختبار",
+    "m1": "ممتاز! أتقنت درس فهم النظام الخطي 🎉",
+    "m2": "جيد جدًا! راجع الأسئلة التي أخطأت فيها.",
+    "m3": "لا بأس. أعد مشاهدة الفيديو ثم حاول من جديد.",
+    "m4": "راجع الدرس ثم أعد المحاولة.",
+    "praises": [
+      "أحسنت! إجابة صحيحة 🎉",
+      "رائع! 🌟",
+      "صحيح! 👏",
+      "ممتاز! ✨",
+      "برافو عليك! 🎈"
+    ],
+    "encourages": [
+      "ليست كذلك، لا بأس! 💪",
+      "قريب! تذكّر الدرس جيدًا 🤗",
+      "محاولة جيدة! راجع التفسير 🌈"
+    ],
+    "tfTrue": "✅ صحيح",
+    "tfFalse": "❌ خطأ",
+    "matchHint": "اضغط على عنصر من عمود ثم على ما يناسبه من العمود الآخر"
+  },
+  "questions": [
+    {
+      "q": "🧾 اشترينا من البائع نفسه مرتين. ماذا أخذنا في المرة الأولى مقابل مائة أوقية؟",
+      "choices": [
+        "ثلاث قارورات حليب وعلبة تمر واحدة",
+        "قارورة حليب واحدة وعلبة تمر واحدة",
+        "ثلاث قارورات حليب وثلاث علب تمر",
+        "قارورتا حليب وعلبتا تمر"
+      ],
+      "answer": 0,
+      "explain": "في المرة الأولى أخذنا ثلاث قارورات حليب وعلبة تمر واحدة فدفعنا 100 أوقية، وفي المرة الثانية قارورة واحدة وعلبة واحدة فدفعنا 40."
+    },
+    {
+      "q": "🖊️ اشترى تلميذ دفترين وقلمًا بخمسين أوقية، واشترى زميله دفترًا وقلمين بأربعين أوقية من المتجر نفسه وبالأسعار نفسها. أيّ نظام يعبّر عن ذلك؟",
+      "choices": [
+        "2x + y = 50 و x + 2y = 40",
+        "x + 2y = 50 و 2x + y = 40",
+        "2x + y = 40 و x + 2y = 50",
+        "x + y = 50 و 2x + 2y = 40"
+      ],
+      "answer": 0,
+      "explain": "نضع x لثمن الدفتر و y لثمن القلم. من الشراء الأول: 2x + y = 50، ومن الشراء الثاني: x + 2y = 40."
+    },
+    {
+      "q": "🥛 ماذا يدلّ الحرف x طوال هذا الدرس؟",
+      "choices": [
+        "ثمن قارورة حليب واحدة، دائمًا",
+        "عدد قارورات الحليب التي اشتريناها",
+        "ثمن علبة التمر الواحدة",
+        "كل ما دفعناه في الإيصالين"
+      ],
+      "answer": 0,
+      "explain": "الحرف x يدلّ على ثمن قارورة واحدة دائمًا، لا على عدد القارورات؛ و y يدلّ على ثمن علبة تمر واحدة."
+    },
+    {
+      "q": "✍️ كيف نكتب الإيصال الأول معادلة (équation)؟",
+      "choices": [
+        "3x + y = 100",
+        "x + 3y = 100",
+        "3x + 3y = 100",
+        "x + y = 100"
+      ],
+      "answer": 0,
+      "explain": "ثلاث قارورات يعني ثلاثة في x، ثم نضيف ثمن علبة التمر: 3x + y = 100."
+    },
+    {
+      "q": "✍️ وكيف نكتب الإيصال الثاني؟",
+      "choices": [
+        "x + y = 40",
+        "3x + y = 40",
+        "x + y = 100",
+        "x + 2y = 40"
+      ],
+      "answer": 0,
+      "explain": "قارورة واحدة وعلبة واحدة بأربعين أوقية: x + y = 40."
+    },
+    {
+      "type": "match",
+      "q": "🧩 صل كل مصطلح بمعناه:",
+      "pairs": [
+        {
+          "a": "مجهولة",
+          "b": "قيمة لا نعرفها ونبحث عنها"
+        },
+        {
+          "a": "المعامل",
+          "b": "العدد الذي نضرب فيه الحرف"
+        },
+        {
+          "a": "الطرف الثاني",
+          "b": "ما يمين علامة المساواة"
+        },
+        {
+          "a": "زوج مرتب",
+          "b": "قيمتان مكتوبتان بالترتيب"
+        }
+      ],
+      "explain": "المجهولة قيمة نبحث عنها، والمعامل هو العدد المضروب في الحرف، والطرف الثاني ما يمين علامة المساواة، والزوج المرتب قيمتان مكتوبتان بالترتيب: الأولى لـ x والثانية لـ y."
+    },
+    {
+      "type": "tf",
+      "q": "حين نكتب y وحده في معادلة، فمعامله صفر.",
+      "answer": false,
+      "explain": "خطأ: حين نكتب y وحده فعدده المخفي هو 1؛ كتابة y تعني واحدًا في y."
+    },
+    {
+      "q": "🎯 ما الطرف الثاني في المعادلة 3x + y = 100؟",
+      "choices": [
+        "100",
+        "3x",
+        "3x + y",
+        "y"
+      ],
+      "answer": 0,
+      "explain": "الطرف الثاني هو ما نكتبه على يمين علامة المساواة: 100 في السطر الأول و40 في السطر الثاني."
+    },
+    {
+      "q": "📐 لماذا نضع قوسًا معقوفًا أمام السطرين؟",
+      "choices": [
+        "لأننا نريد أن يصدق السطران بالسعرين نفسيهما؛ هذا نظام معادلات",
+        "للزينة وتجميل الصفحة فقط",
+        "لأن السطر الثاني أهم من السطر الأول",
+        "لأننا سنرسم المستقيمين بعده مباشرة"
+      ],
+      "answer": 0,
+      "explain": "القوس المعقوف يعني أن السطرين يصدقان معًا بالقيمتين نفسيهما؛ هذا هو نظام المعادلات."
+    },
+    {
+      "q": "⚖️ أيّ معادلة لا تصلح سطرًا في نظام خطي (système linéaire)؟",
+      "choices": [
+        "xy = 100",
+        "2x + 3y = 70",
+        "x + y = 40",
+        "y = 100 − 3x"
+      ],
+      "answer": 0,
+      "explain": "في النظام الخطي نجمع أجزاء بسيطة: عدد في x وعدد في y. لا نضرب x في y ولا نكتب x مرفوعًا للقوة اثنتين."
+    },
+    {
+      "q": "📏 ما الشكل العام لسطر خطي بمجهولتين؟",
+      "choices": [
+        "ax + by = c حيث a و b و c أعداد معلومة",
+        "x² + y² = c",
+        "x × y = c",
+        "a ÷ x + b ÷ y = c"
+      ],
+      "answer": 0,
+      "explain": "كل سطر خطي على الشكل ax + by = c، و a و b و c أعداد نعرفها، وقد يكون بعضها صفرًا. والفكرة نفسها تصلح مع ثلاثة حروف أو أكثر."
+    },
+    {
+      "type": "tf",
+      "q": "في كل نظام خطي يجب أن يساوي عدد السطور عدد المجهولات.",
+      "answer": false,
+      "explain": "خطأ: لا يلزم أن يتساوى العددان؛ في درسنا سطران ومجهولتان، لكن قد يختلف العددان في أنظمة أخرى."
+    },
+    {
+      "q": "🧪 جرّبنا 20 أوقية لثمن الحليب و40 لثمن التمر. ماذا كانت النتيجة؟",
+      "choices": [
+        "نجحت في السطر الأول وفشلت في الثاني: 20 + 40 = 60 لا 40",
+        "نجحت في السطرين معًا",
+        "فشلت في السطرين معًا",
+        "نجحت في السطر الثاني وفشلت في الأول"
+      ],
+      "answer": 0,
+      "explain": "في السطر الأول: 3 × 20 + 40 = 100 ✓. لكن في الثاني: 20 + 40 = 60 لا 40 ✗. النجاح في سطر واحد لا يكفي."
+    },
+    {
+      "q": "✅ ما حلّ نظام الإيصالين؟",
+      "choices": [
+        "(30, 10): ثلاثون للحليب وعشر للتمر",
+        "(20, 40): عشرون للحليب وأربعون للتمر",
+        "(10, 30): عشر للحليب وثلاثون للتمر",
+        "(40, 100): أربعون للحليب ومائة للتمر"
+      ],
+      "answer": 0,
+      "explain": "3 × 30 + 10 = 100 ✓ و 30 + 10 = 40 ✓. نجح الاختيار في السطرين بالقيم نفسها: قارورة الحليب بثلاثين أوقية وعلبة التمر بعشر."
+    },
+    {
+      "type": "tf",
+      "q": "الزوجان (30, 10) و (10, 30) يعطيان المعنى نفسه في هذا النظام.",
+      "answer": false,
+      "explain": "خطأ: هذا زوج مرتب، 30 لـ x ثم 10 لـ y؛ لو عكسنا الترتيب لغيّرنا ثمن كل شيء."
+    },
+    {
+      "q": "🔎 ماذا يعني «حلّ النظام»؟",
+      "choices": [
+        "أن نجد كل ما يصلح من قيم، لا جوابًا واحدًا صادفناه",
+        "أن نخمّن جوابًا واحدًا ونكتفي به",
+        "أن نرسم مستقيمًا واحدًا فقط",
+        "أن نكتب المعادلات بالحروف بدل الأعداد"
+      ],
+      "answer": 0,
+      "explain": "وجدنا حلًّا، لكن حل النظام يعني أن نجد كل ما يصلح؛ لهذا نظرنا إلى الرسم لنرى هل يوجد جواب آخر."
+    },
+    {
+      "q": "📈 لرسم الإيصال الأول نكتبه بشكل يُسهّل القراءة. أيّ شكل نكتب؟",
+      "choices": [
+        "y = 100 − 3x",
+        "y = 3x − 100",
+        "x = 100 − 3y",
+        "y = 100 + 3x"
+      ],
+      "answer": 0,
+      "explain": "ثمن التمر هو ما يبقى من المائة بعد حساب ثمن الحليب: y = 100 − 3x. وكلما زاد x بواحد نقص y بثلاثة، وهذا التغير ثابت."
+    },
+    {
+      "q": "📍 على الرسم، أين نجد حل النظام؟",
+      "choices": [
+        "في نقطة التقاطع (point d'intersection) بين المستقيمين",
+        "في أي نقطة على المستقيم الأول",
+        "في أي نقطة على المستقيم الثاني",
+        "عند نقطة الأصل دائمًا"
+      ],
+      "answer": 0,
+      "explain": "نريد نقطة مشتركة بين المستقيمين: نقطة التقاطع. قرأنا 30 على محور الفواصل و10 على محور التراتيب، ولا توجد نقطة مشتركة أخرى في الرسم."
+    },
+    {
+      "q": "🔢 في المصفوفة الكاملة (matrice complète) لنظام الإيصالين، ماذا نكتب في السطر الأول؟",
+      "choices": [
+        "3 ثم 1 ثم 100 بعد الخط",
+        "1 ثم 1 ثم 40 بعد الخط",
+        "100 ثم 3 ثم 1 بعد الخط",
+        "3x ثم y ثم 100 بعد الخط"
+      ],
+      "answer": 0,
+      "explain": "المكان الأول لمعامل x والثاني لمعامل y والثالث للطرف الثاني: من السطر 3x + y = 100 نأخذ 3 ثم 1 ثم 100، والسطر الثاني يعطي 1 ثم 1 ثم 40."
+    },
+    {
+      "q": "🧮 كيف نكتب المعادلة x = 5 في المصفوفة الكاملة؟",
+      "choices": [
+        "1 ثم 0 ثم 5 بعد الخط",
+        "1 ثم 5 فقط دون صفر",
+        "5 ثم 1 ثم 0 بعد الخط",
+        "0 ثم 1 ثم 5 بعد الخط"
+      ],
+      "answer": 0,
+      "explain": "لم يظهر y في السطر، لكننا نكتب صفرًا في مكانه؛ بدونه ينتقل العدد الأخير إلى مكان ليس له: 1 ثم 0 ثم 5 بعد الخط."
+    }
+  ]
+};
+</script>
+<script>
+/* visit counter: no cookies, no personal data, fails silently */
+(function(){try{var p=location.pathname.split('/').filter(Boolean),s=p[p.length-1]||'index';
+if(!/^[a-z0-9-]+$/i.test(s))return;
+var k='v_'+s;if(window.sessionStorage&&sessionStorage.getItem(k))return;if(window.sessionStorage)sessionStorage.setItem(k,'1');
+var d=new Date().toISOString().slice(0,10),b='https://abacus.jasoncameron.dev/hit/cq-e668ee3c/';
+new Image().src=b+s+'_'+d;new Image().src=b+s+'_total';}catch(e){}})();
+(function () {
+  var data = window.QUIZ_DATA;
+  var qs = [], i = 0, score = 0;
+  var root = document.getElementById('quiz');
+  var L = data.labels;
+
+  var GOOD = L.praises || ['أحسنت! 🎉'];
+  var BAD = L.encourages || ['لا بأس! 💪'];
+  var CONFETTI = ['🎉', '⭐', '✨', '🌟', '👏'];
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function shuffle(a) {
+    for (var s = a.length - 1; s > 0; s--) {
+      var r = Math.floor(Math.random() * (s + 1));
+      var t = a[s]; a[s] = a[r]; a[r] = t;
+    }
+    return a;
+  }
+
+  /* new run: shuffle question order and, for choice questions, the answers too */
+  function prepare() {
+    qs = shuffle(data.questions.map(function (q) {
+      var c = JSON.parse(JSON.stringify(q));
+      if (!c.type || c.type === 'choice') {
+        var idxs = shuffle(c.choices.map(function (_, j) { return j; }));
+        c.choices = idxs.map(function (j) { return q.choices[j]; });
+        c.answer = idxs.indexOf(q.answer);
+      }
+      return c;
+    }));
+  }
+
+  function renderProgress() {
+    var pct = (i / qs.length) * 100;
+    document.getElementById('bar').style.width = pct + '%';
+    document.getElementById('count').textContent =
+      L.question + ' ' + Math.min(i + 1, qs.length) + ' / ' + qs.length;
+  }
+
+  function confetti(card) {
+    for (var k = 0; k < 14; k++) {
+      var s = document.createElement('span');
+      s.className = 'confetti';
+      s.textContent = pick(CONFETTI);
+      s.style.right = (10 + Math.random() * 80) + '%';
+      s.style.top = (20 + Math.random() * 40) + '%';
+      s.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+      s.style.setProperty('--dy', (-(60 + Math.random() * 120)) + 'px');
+      card.appendChild(s);
+      (function (el) { setTimeout(function () { el.remove(); }, 1200); })(s);
+    }
+  }
+
+  function newCard(q) {
+    var html = '<div class="card">' +
+      (q.emoji ? '<div class="emoji-banner"></div>' : '') +
+      '<div class="question"></div>' +
+      '<div class="hint"></div>' +
+      '<div class="body"></div>' +
+      '<div class="explain"></div>' +
+      '<button class="next-btn" style="display:none"></button>' +
+      '</div>';
+    root.innerHTML = html;
+    var card = root.querySelector('.card');
+    if (q.emoji) card.querySelector('.emoji-banner').textContent = q.emoji;
+    card.querySelector('.question').textContent = q.q;
+    return card;
+  }
+
+  function showFeedback(card, q, good) {
+    if (good) { score++; confetti(card); }
+    var ex = card.querySelector('.explain');
+    ex.innerHTML = '';
+    var v = document.createElement('div');
+    v.className = 'verdict ' + (good ? 'ok' : 'ko');
+    v.textContent = good ? pick(GOOD) : pick(BAD);
+    var t = document.createElement('div');
+    t.textContent = q.explain;
+    ex.appendChild(v); ex.appendChild(t);
+    ex.classList.add('show');
+    var next = card.querySelector('.next-btn');
+    next.style.display = 'block';
+    next.textContent = (i + 1 < qs.length) ? L.next : L.result;
+    next.addEventListener('click', function () {
+      i++;
+      if (i < qs.length) renderQuestion(); else renderScore();
+    });
+  }
+
+  function lockButtons(list, answerIdx) {
+    list.forEach(function (b, j) {
+      b.disabled = true;
+      if (j === answerIdx) b.classList.add('correct');
+    });
+  }
+
+  function renderChoice(card, q) {
+    var box = card.querySelector('.body');
+    var wrap = document.createElement('div');
+    wrap.className = 'choices';
+    var buttons = [];
+    q.choices.forEach(function (c, idx) {
+      var b = document.createElement('button');
+      b.className = 'choice';
+      b.textContent = c;
+      b.addEventListener('click', function () {
+        lockButtons(buttons, q.answer);
+        if (idx !== q.answer) b.classList.add('wrong');
+        showFeedback(card, q, idx === q.answer);
+      });
+      buttons.push(b);
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+  }
+
+  function renderTF(card, q) {
+    var box = card.querySelector('.body');
+    var row = document.createElement('div');
+    row.className = 'tf-row';
+    var buttons = [];
+    [[true, L.tfTrue], [false, L.tfFalse]].forEach(function (pair) {
+      var b = document.createElement('button');
+      b.className = 'tf-btn';
+      b.textContent = pair[1];
+      b.addEventListener('click', function () {
+        var good = pair[0] === q.answer;
+        buttons.forEach(function (x) {
+          x.disabled = true;
+          if ((x === buttons[0]) === q.answer) x.classList.add('correct');
+        });
+        if (!good) b.classList.add('wrong');
+        showFeedback(card, q, good);
+      });
+      buttons.push(b);
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+  }
+
+  function renderMatch(card, q) {
+    card.querySelector('.hint').textContent = L.matchHint;
+    var box = card.querySelector('.body');
+    var wrap = document.createElement('div');
+    wrap.className = 'match-wrap';
+    var colA = document.createElement('div');
+    var colB = document.createElement('div');
+    colA.className = 'match-col';
+    colB.className = 'match-col';
+    var mistake = false;
+    var matched = 0;
+    var selA = null;
+    var aEls = {};
+    shuffle(q.pairs.map(function (_, j) { return j; })).forEach(function (j) {
+      var a = document.createElement('button');
+      a.className = 'match-item';
+      a.textContent = q.pairs[j].a;
+      a.addEventListener('click', function () {
+        if (a.classList.contains('matched')) return;
+        colA.querySelectorAll('.match-item').forEach(function (x) { x.classList.remove('sel'); });
+        a.classList.add('sel');
+        selA = j;
+      });
+      colA.appendChild(a);
+      aEls[j] = a;
+    });
+    shuffle(q.pairs.map(function (_, j) { return j; })).forEach(function (j) {
+      var b = document.createElement('button');
+      b.className = 'match-item';
+      b.textContent = q.pairs[j].b;
+      b.addEventListener('click', function () {
+        if (b.classList.contains('matched') || selA === null) return;
+        var aEl = aEls[selA];
+        if (selA === j) {
+          aEl.classList.add('matched'); aEl.classList.remove('sel');
+          b.classList.add('matched');
+          selA = null;
+          matched++;
+          if (matched === q.pairs.length) showFeedback(card, q, !mistake);
+        } else {
+          mistake = true;
+          b.classList.add('shake');
+          aEl.classList.add('shake');
+          setTimeout(function () {
+            b.classList.remove('shake');
+            aEl.classList.remove('shake');
+            aEl.classList.remove('sel');
+          }, 400);
+          selA = null;
+        }
+      });
+      colB.appendChild(b);
+    });
+    wrap.appendChild(colA); wrap.appendChild(colB);
+    box.appendChild(wrap);
+  }
+
+  function renderQuestion() {
+    renderProgress();
+    var q = qs[i];
+    var card = newCard(q);
+    var type = q.type || 'choice';
+    if (type === 'tf') renderTF(card, q);
+    else if (type === 'match') renderMatch(card, q);
+    else renderChoice(card, q);
+  }
+
+  function renderScore() {
+    document.getElementById('bar').style.width = '100%';
+    document.getElementById('count').textContent = '';
+    var total = qs.length;
+    var wrong = total - score;
+    var msg = score === total ? L.m1 : (score >= total * 0.7 ? L.m2 : (score >= total * 0.4 ? L.m3 : L.m4));
+    var n = Math.max(1, Math.round((score / total) * 5));
+    var stars = '★'.repeat(n) + '☆'.repeat(5 - n);
+    root.innerHTML = '<div class="card score-box">' +
+      '<div class="stars">' + stars + '</div>' +
+      '<div class="score-num">' + score + ' / ' + total + '</div>' +
+      '<div class="score-mistakes">❌ عدد الأخطاء: ' + wrong + ' من ' + total + '</div>' +
+      '<div class="score-msg"></div>' +
+      '<button class="restart-btn"></button>' +
+      '</div>';
+    root.querySelector('.score-msg').textContent = msg;
+    if (score === total) confetti(root.querySelector('.card'));
+    var rb = root.querySelector('.restart-btn');
+    rb.textContent = L.restart;
+    rb.addEventListener('click', function () { i = 0; score = 0; prepare(); renderQuestion(); });
+  }
+
+  prepare();
+  renderQuestion();
+})();
+
+/* LTR isolation for numbers/equations inside RTL pages */
+(function () {
+  if ((document.documentElement.dir || '').toLowerCase() !== 'rtl') return;
+  var RE = /[0-9A-Za-z\[(][0-9A-Za-z\s.,:°%\/·\[\]()…²³⁴⁵⁶⁷⁸⁹¹⁰^]*(?:[0-9A-Za-z°%=\])…²³⁴⁵⁶⁷⁸⁹¹⁰]|\.\.\.)|[0-9A-Za-z]/g;
+  var busy = false;
+  function fix(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode;
+      if (!p || p.nodeName === 'BDI' || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE') continue;
+      if (p.classList && p.classList.contains('emoji-banner')) continue;
+      RE.lastIndex = 0;
+      if (RE.test(n.nodeValue)) list.push(n);
+    }
+    list.forEach(function (t) {
+      var s = t.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+      RE.lastIndex = 0;
+      while ((m = RE.exec(s))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+        var b = document.createElement('bdi');
+        b.setAttribute('dir', 'ltr');
+        b.style.unicodeBidi = 'isolate';
+        b.textContent = m[0].replace(/([0-9]) (?=[0-9])/g, '$1\u00a0');
+        frag.appendChild(b);
+        last = m.index + m[0].length;
+      }
+      if (last < s.length) { var tail = s.slice(last); if (/^[؟?!،؛:.,)]/.test(tail)) tail = '\u2060' + tail; frag.appendChild(document.createTextNode(tail)); }
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+
+  var AR=/[؀-ۿݐ-ݿﭐ-﻿]/;
+  function dirFix(){
+    document.querySelectorAll('.question,.choice,.explain,[class*=explain]').forEach(function(el){
+      var t=(el.textContent||'').trim();
+      if(t && !AR.test(t)) el.setAttribute('dir','ltr');
+    });
+  }
+  function run() {
+    if (busy) return; busy = true;
+    try { fix(document.body); dirFix(); } finally { busy = false; }
+  }
+  new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  run();
+})();
+</script>
+</body>
+</html>
