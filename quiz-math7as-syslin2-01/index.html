@@ -513,7 +513,7 @@ new Image().src=b+s+'_'+d;new Image().src=b+s+'_total';}catch(e){}})();
 /* LTR isolation for numbers/equations inside RTL pages */
 (function () {
   if ((document.documentElement.dir || '').toLowerCase() !== 'rtl') return;
-  var RE = /[0-9A-Za-z\[(][0-9A-Za-z\s.,:°%\/·\[\]()…²³⁴⁵⁶⁷⁸⁹¹⁰^]*(?:[0-9A-Za-z°%=\])…²³⁴⁵⁶⁷⁸⁹¹⁰]|\.\.\.)|[0-9A-Za-z]/g;
+  var RE = /[0-9A-Za-z\u00C0-\u00FF\[(][0-9A-Za-z\u00C0-\u00FF\s.,:°%\/·\[\]()…²³⁴⁵⁶⁷⁸⁹¹⁰^'’]*(?:[0-9A-Za-z\u00C0-\u00FF°%=\])…²³⁴⁵⁶⁷⁸⁹¹⁰’']|\.\.\.)|[0-9A-Za-z\u00C0-\u00FF]/g;
   var busy = false;
   function fix(root) {
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
