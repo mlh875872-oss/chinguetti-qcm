@@ -5,7 +5,14 @@
 @media(min-width:670px){.ch-page{padding:20px}.ch-toolbar{grid-template-columns:340px 1fr}.ch-pickers{grid-column:2;grid-row:1/3}.ch-card{padding:20px;display:grid;grid-template-columns:minmax(280px,1fr) minmax(240px,.84fr);gap:0 24px;align-items:start}.ch-hdr{grid-column:1/-1}.ch-side{padding-top:12px}.ch-answer{margin-top:0}.ch-nav{max-width:520px}.ch-top{padding-top:30px;padding-bottom:29px}}
 .ch-hintbar{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:0 0 6px}
 .ch-hintbar .ch-caption{flex:1 1 135px;margin:0;padding:4px 0}
-#moveHints{padding:7px 10px;font-size:.87rem;white-space:nowrap}
+.ch-hinttoggles{display:flex;flex-wrap:wrap;gap:5px}
+.ch-hinttoggles button{padding:7px 9px;font-size:.84rem;white-space:nowrap}
+.ch-exampleline{display:inline-block;width:1.15em;border-top:2px dashed #4d2f71;margin:0 .25em 0 .10em;vertical-align:.22em}
+.ch-exampleline.ch-pawn-capture{border-color:#8f4209;margin-left:.55em}
+.ch-ref-line{stroke:#4d2f71;stroke-width:2.9;stroke-dasharray:7 5}
+.ch-ref-capture{stroke:#8f4209;stroke-width:3;stroke-dasharray:3 4}
+.ch-ref-halo{stroke:#fffbee;stroke-width:5.2;opacity:.91}
+.ch-ref-line,.ch-ref-capture,.ch-ref-halo{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .ch-hintlegend{margin:2px 0 5px;color:var(--muted);font-size:.82rem}
 .ch-hintlegend span{white-space:nowrap}
 .ch-dot,.ch-ring{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin:0 .25em 0 .10em;vertical-align:.04em}
@@ -22,12 +29,12 @@
 </section>
 <article class="ch-card" aria-labelledby="motif">
 <div class="ch-hdr"><div class="ch-meta"><span id="where"></span><span id="room"></span></div><h2 id="motif" tabindex="-1"></h2><p id="quizhint" class="ch-quizhint" hidden></p></div>
-<div><div class="ch-hintbar"><p class="ch-caption" id="position"></p><button type="button" class="ch-btn" id="moveHints" aria-pressed="false" aria-controls="board hintInfo">Déplacements</button></div><div id="hintInfo" hidden><p class="ch-hintlegend" aria-hidden="true"><span><i class="ch-dot"></i>Case libre</span><span><i class="ch-ring"></i>Capture</span></p><p class="ch-hintstatus" id="hintStatus" role="status"></p></div><svg id="board" class="ch-board" viewBox="0 0 412 412" role="img"></svg><div id="steps" class="ch-steps"><button type="button" class="ch-btn" id="backStep" aria-label="Coup précédent">‹</button><span class="ch-steptext" id="stepText" aria-live="polite"></span><button type="button" class="ch-btn" id="nextStep" aria-label="Coup suivant">›</button></div><div class="ch-moves" id="moves" aria-label="Aller à un coup"></div><button type="button" class="ch-btn ch-primary ch-first" id="firstMove">Jouer le premier coup</button><p class="ch-note" id="legend"></p></div>
+<div><div class="ch-hintbar"><p class="ch-caption" id="position"></p><div class="ch-hinttoggles"><button type="button" class="ch-btn" id="moveHints" aria-pressed="false" aria-controls="board hintInfo">Déplacements</button><button type="button" class="ch-btn" id="geometryHints" aria-pressed="false" aria-controls="board hintInfo">Formes</button></div></div><div id="hintInfo" hidden><p class="ch-hintlegend" id="moveLegend" aria-hidden="true"><span><i class="ch-dot"></i>Case libre</span><span><i class="ch-ring"></i>Capture</span></p><p class="ch-hintlegend" id="refLegend" hidden><span><i class="ch-exampleline"></i>Forme de référence</span><span id="pawnLegend" hidden><i class="ch-exampleline ch-pawn-capture"></i>Diagonales de prise</span></p><p class="ch-hintstatus" id="hintStatus" role="status"></p></div><svg id="board" class="ch-board" viewBox="0 0 412 412" role="img"></svg><div id="steps" class="ch-steps"><button type="button" class="ch-btn" id="backStep" aria-label="Coup précédent">‹</button><span class="ch-steptext" id="stepText" aria-live="polite"></span><button type="button" class="ch-btn" id="nextStep" aria-label="Coup suivant">›</button></div><div class="ch-moves" id="moves" aria-label="Aller à un coup"></div><button type="button" class="ch-btn ch-primary ch-first" id="firstMove">Jouer le premier coup</button><p class="ch-note" id="legend"></p></div>
 <div class="ch-side"><button type="button" class="ch-btn ch-primary ch-out" id="reveal" aria-expanded="false" aria-controls="answer" hidden>Voir le motif et le coup</button><div id="answer" class="ch-answer"><div class="ch-box"><strong>Ce qu’il faut voir</strong><p id="explain"></p></div><div class="ch-box ch-memory"><strong>Image mentale</strong><p id="story"></p></div><div id="grade" class="ch-rate" hidden><button type="button" class="ch-btn ch-alt" id="retry">À revoir</button><button type="button" class="ch-btn ch-primary" id="known">Retrouvé</button></div></div></div>
 </article>
 <nav class="ch-nav" aria-label="Changer de fiche"><button type="button" class="ch-btn" id="prev">Précédent</button><button type="button" class="ch-btn" id="shuffle">Au hasard</button><button type="button" class="ch-btn" id="next">Suivant</button></nav>
 <div class="ch-meter" aria-hidden="true"><div id="meter"></div></div>
-<details class="ch-help"><summary>Comment t’entraîner</summary><p>Commence par une salle. Devant chaque fiche, cherche les pièces alignées, les cases de fuite ou les deux cibles. Joue la suite sur le diagramme. Puis ferme les yeux et revois la scène en reliant chaque détail à une case.</p><p>En mode test, annonce le nom, le premier coup s’il y en a un, et pourquoi ça marche. Révèle la réponse. Marque « À revoir » si tu hésites : les fiches à revoir passent en priorité quand tu entres dans le mode test. La progression reste sur ce navigateur.</p><p>Avec « Déplacements », touche une pièce blanche ou noire pour voir où elle peut aller depuis cette position. Les points bleus montrent les cases libres et les anneaux roses les captures. Le diagramme ne bouge pas. Le roque et la prise en passant ne sont pas affichés.</p><p>Les Blancs sont en bas. R = roi, D = dame, T = tour, F = fou, C = cavalier ; « + » = échec et « # » = mat. Les positions sont des exemples d’apprentissage : certaines suites montrent une réponse possible, pas forcément la seule.</p></details>
+<details class="ch-help"><summary>Comment t’entraîner</summary><p>Commence par une salle. Devant chaque fiche, cherche les pièces alignées, les cases de fuite ou les deux cibles. Joue la suite sur le diagramme. Puis ferme les yeux et revois la scène en reliant chaque détail à une case.</p><p>En mode test, annonce le nom, le premier coup s’il y en a un, et pourquoi ça marche. Révèle la réponse. Marque « À revoir » si tu hésites : les fiches à revoir passent en priorité quand tu entres dans le mode test. La progression reste sur ce navigateur.</p><p>Avec « Déplacements », touche une pièce blanche ou noire pour voir où elle peut aller depuis cette position. Les points bleus montrent les cases libres et les anneaux roses les captures. « Formes » montre le tracé de référence même si une pièce, le bord du plateau ou un échec limite les coups. Essaie les deux boutons ensemble ou séparément. Le diagramme ne bouge pas. Le roque et la prise en passant ne sont pas affichés.</p><p>Les Blancs sont en bas. R = roi, D = dame, T = tour, F = fou, C = cavalier ; « + » = échec et « # » = mat. Les positions sont des exemples d’apprentissage : certaines suites montrent une réponse possible, pas forcément la seule.</p></details>
 <noscript>Active JavaScript pour afficher les positions et les fiches.</noscript></main>
 <script>
 'use strict';
@@ -49,7 +56,7 @@ const mini=(s)=>s[0].toUpperCase()+s.slice(1);
 const coords=s=>[14+48*files.indexOf(s[0]),14+48*(8-Number(s[1]))];
 let saved={}; try{saved=JSON.parse(localStorage.getItem('palais-echecs-v1'))||{}}catch{}
 let testing=false,revealed=true,step=0,pos=0,group=-1,queue=CARDS.slice();
-let showHints=false, selectedSquare='', previousFrame=null;
+let showHints=false, showGeometry=false, selectedSquare='', previousFrame=null;
 const kingDirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
 const knightDirs=[[1,2],[1,-2],[-1,2],[-1,-2],[2,1],[2,-1],[-2,1],[-2,-1]];
 const isWhite=p=>p===p.toUpperCase();
@@ -83,27 +90,48 @@ function hintTargets(board, from){
  });
 }
 const nameAt=(p,s)=>`${movesLegalLabel[p.toLowerCase()]} ${isWhite(p)?'blanc':'noir'} en ${s}`;
+const guides={n:'Rayon √5 cases : 2 dans un sens, 1 dans l’autre. Seuls les centres sur le cercle sont visés, pas ceux à l’intérieur.',r:'Croix : lignes et colonnes.',b:'X : diagonales.',q:'Étoile : lignes, colonnes et diagonales.',k:'Carré : une case dans chaque direction.',p:'Tout droit pour avancer ; en diagonale pour prendre.'};
+function geometryMarks(b){
+ if(!showGeometry||!b[selectedSquare])return '';
+ const p=b[selectedSquare], kind=p.toLowerCase(), [sx,sy]=coords(selectedSquare), x=sx+24,y=sy+24;
+ const pair=(tag,params,cls='ch-ref-line')=>`<${tag} ${params} class="ch-ref-halo"/><${tag} ${params} class="${cls}"/>`;
+ const line=(x2,y2,cls)=>pair('line',`x1="${x}" y1="${y}" x2="${x2}" y2="${y2}"`,cls);
+ let marks='';
+ if(kind==='n')marks=pair('circle',`cx="${x}" cy="${y}" r="${48*Math.sqrt(5)}"`);
+ else if(kind==='k')marks=pair('rect',`x="${x-48}" y="${y-48}" width="96" height="96"`);
+ else if(kind==='p'){
+  const dy=isWhite(p)?-48:48, home=selectedSquare[1]===(isWhite(p)?'2':'7');
+  marks=line(x,y+dy*(home?2:1));
+  for(const dx of [-48,48])marks+=line(x+dx,y+dy,'ch-ref-capture');
+ }else for(const [dx,dy] of dirsFor(kind))marks+=line(x+dx*384,y-dy*384);
+ return `<g data-geometry="${kind}" aria-hidden="true" pointer-events="none" clip-path="url(#boardClip)">${marks}</g>`;
+}
 function hintMarks(b){
- const info=$('hintInfo'), control=$('moveHints'), status=$('hintStatus');
- info.hidden=!showHints;control.setAttribute('aria-pressed',showHints);
- if(!showHints){status.textContent='';return '';}
- if(!b[selectedSquare]){status.textContent='Touche une pièce pour voir ses déplacements.';return '';}
- const [sx,sy]=coords(selectedSquare), tos=hintTargets(b,selectedSquare);
+ const active=showHints||showGeometry, selected=b[selectedSquare];
+ const info=$('hintInfo'), status=$('hintStatus');
+ info.hidden=!active;$('moveHints').setAttribute('aria-pressed',showHints);$('geometryHints').setAttribute('aria-pressed',showGeometry);
+ $('moveLegend').hidden=!showHints;$('refLegend').hidden=!showGeometry;$('pawnLegend').hidden=selected?.toLowerCase()!=='p';
+ if(!active){status.textContent='';return '';}
+ if(!selected){status.textContent='Touche une pièce.';return '';}
+ const [sx,sy]=coords(selectedSquare), tos=showHints?hintTargets(b,selectedSquare):[];
  const free=tos.filter(s=>!b[s]), captures=tos.filter(s=>b[s]);
  const parts=[];if(free.length)parts.push(`cases libres : ${free.join(', ')}`);if(captures.length)parts.push(`captures : ${captures.join(', ')}`);
- status.textContent=`${mini(nameAt(b[selectedSquare],selectedSquare))} : ${parts.join(' ; ')||'aucun déplacement possible'}.`;
- let marks=`<rect x="${sx+2}" y="${sy+2}" width="44" height="44" rx="5" fill="none" stroke="#fff" stroke-width="5"/><rect x="${sx+2}" y="${sy+2}" width="44" height="44" rx="5" fill="none" stroke="#00579d" stroke-width="2.5"/>`;
+ const available=showHints?`: ${parts.join(' ; ')||'aucun déplacement possible'}`:'';
+ status.textContent=`${mini(nameAt(selected,selectedSquare))} ${available}. ${showGeometry?guides[selected.toLowerCase()]:''}`.replace(' .','.').trim();
+ let marks=`<rect x="${sx+2}" y="${sy+2}" width="44" height="44" rx="5" fill="none" stroke="#fff" stroke-width="5"/><rect x="${sx+2}" y="${sy+2}" width="44" height="44" rx="5" fill="none" stroke="${showHints?'#00579d':'#4d2f71'}" stroke-width="2.5"/>`;
  for(const sq of tos){const [x,y]=coords(sq);marks+=b[sq]
   ?`<rect data-capture="${sq}" x="${x+3}" y="${y+3}" width="42" height="42" rx="12" fill="none" stroke="#fff" stroke-width="7"/><rect x="${x+3}" y="${y+3}" width="42" height="42" rx="12" fill="none" stroke="#a32048" stroke-width="4"/>`
   :`<circle data-destination="${sq}" cx="${x+24}" cy="${y+24}" r="8" fill="#00579d" stroke="#fff" stroke-width="2.5"/>`;}
  return `<g aria-hidden="true" pointer-events="none">${marks}</g>`;
 }
 function selectSquare(target,keyboard){
- if(!showHints||!target)return;
+ if((!showHints&&!showGeometry)||!target)return;
  const sq=target.dataset.square;selectedSquare=selectedSquare===sq?'':sq;draw(queue[pos]);
  if(keyboard||document.activeElement===document.body)$('board').querySelector(`[data-square="${sq}"]`)?.focus({preventScroll:true});
 }
-$('moveHints').onclick=()=>{showHints=!showHints;selectedSquare='';draw(queue[pos])};
+function redrawHints(){if(!showHints&&!showGeometry)selectedSquare='';draw(queue[pos]);}
+$('moveHints').onclick=()=>{showHints=!showHints;redrawHints()};
+$('geometryHints').onclick=()=>{showGeometry=!showGeometry;redrawHints()};
 $('board').addEventListener('click',e=>selectSquare(e.target.closest('[data-square]'),e.detail===0));
 $('board').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const sq=e.target.closest('[data-square]');if(sq){e.preventDefault();selectSquare(sq,true);}}});
 function opt(value,text){return new Option(text,value)}
@@ -118,17 +146,17 @@ function draw(d){const b=d.frames[step],move=revealed&&step?d.m[step-1]:null;if(
  for(let i=0;i<8;i++){labels+=`<text x="7" y="${43+i*48}">${8-i}</text><text x="${38+i*48}" y="409">${files[i]}</text>`; for(let j=0;j<8;j++){const s=files[j]+(8-i),x=14+48*j,y=14+48*i;cells+=cell(x,y,(i+j)%2?'#629587':'#f0dfb9');if(revealed&&d.h.includes(s))cells+=`<rect x="${x+2}" y="${y+2}" width="44" height="44" rx="5" fill="#f4c26c" stroke="#815015" stroke-width="2.5"/>`;if(move&&(s===move.slice(0,2)||s===move.slice(2,4)))cells+=`<rect x="${x+4}" y="${y+4}" width="40" height="40" rx="4" fill="none" stroke="#104a8e" stroke-width="3"/>`; if(b[s]){const symbol=b[s].toLowerCase(),white=b[s]===b[s].toUpperCase();pieces+=`<g transform="translate(${x+3} ${y+3}) scale(.875)" fill="${white?'#fffaf0':'#20262f'}" stroke="${white?'#20262f':'#f8f1dd'}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${art[symbol]}<rect x="10" y="35" width="28" height="6" rx="2"/></g>`;}}}
  if(move)vectors+=arrow(move.slice(0,2),move.slice(2,4),'movearrow');let geo=revealed&&geometry[d.i];if(geo&&geo[0]===step)for(const seg of geo[1].split(' '))vectors+=arrow(seg.slice(0,2),seg.slice(2,4),'threatarrow');
  const desc=Object.entries(b).map(([s,p])=>`${movesLegalLabel[p.toLowerCase()]} ${p===p.toUpperCase()?'blanc':'noir'} en ${s}`).join(', ');
- $('board').setAttribute('role',showHints?'group':'img');
- $('board').setAttribute('aria-label',showHints?'Échiquier : choisir une pièce':`Échiquier : ${desc}`);
- const hitAreas=showHints?Object.entries(b).sort(([a],[c])=>Number(c[1])-Number(a[1])||a.localeCompare(c)).map(([s,p])=>{
+ const interactive=showHints||showGeometry;$('board').setAttribute('role',interactive?'group':'img');
+ $('board').setAttribute('aria-label',interactive?'Échiquier : choisir une pièce':`Échiquier : ${desc}`);
+ const hitAreas=interactive?Object.entries(b).sort(([a],[c])=>Number(c[1])-Number(a[1])||a.localeCompare(c)).map(([s,p])=>{
  const [x,y]=coords(s);return `<g class="ch-square" role="button" tabindex="0" aria-label="${nameAt(p,s)}" aria-pressed="${s===selectedSquare}" data-square="${s}"><rect class="ch-hit" x="${x+1}" y="${y+1}" width="46" height="46" fill="transparent" rx="4"/></g>`;
- }).join(''):'';$('board').innerHTML=`<defs><marker id="movearrow" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0L4 2L0 4Z" fill="#104a8e"/></marker><marker id="threatarrow" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0L4 2L0 4Z" fill="#7c3a04"/></marker><style>.movearrow{stroke:#104a8e;stroke-width:4;opacity:.84}.threatarrow{stroke:#7c3a04;stroke-width:4;stroke-dasharray:5 3;opacity:.88}</style></defs><g fill="#29473f" font-family="system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle">${labels}</g>${cells}<rect x="14" y="14" width="384" height="384" fill="none" stroke="#365b50" stroke-width="1.5"/>${vectors}<g aria-hidden="true">${pieces}</g>${hintMarks(b)}${hitAreas}`;
+ }).join(''):'';$('board').innerHTML=`<defs><clipPath id="boardClip"><rect x="14" y="14" width="384" height="384"/></clipPath><marker id="movearrow" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0L4 2L0 4Z" fill="#104a8e"/></marker><marker id="threatarrow" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0L4 2L0 4Z" fill="#7c3a04"/></marker><style>.movearrow{stroke:#104a8e;stroke-width:4;opacity:.84}.threatarrow{stroke:#7c3a04;stroke-width:4;stroke-dasharray:5 3;opacity:.88}</style></defs><g fill="#29473f" font-family="system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle">${labels}</g>${cells}<rect x="14" y="14" width="384" height="384" fill="none" stroke="#365b50" stroke-width="1.5"/>${geometryMarks(b)}${vectors}<g aria-hidden="true">${pieces}</g>${hintMarks(b)}${hitAreas}`;
 }
 function render(){const d=queue[pos];if(!d)return;$('lookup').hidden=testing;$('jump').value=d.i;$('where').textContent=testing?`Test ${pos+1} / ${queue.length}`:`Fiche ${d.i} / ${CARDS.length}`;$('room').textContent=testing&&!revealed?'':rooms[d.g];$('motif').textContent=revealed?d.n:'Quel motif vois-tu ?';$('quizhint').hidden=revealed;$('quizhint').textContent=d.m.length?'Cherche le premier coup et dis pourquoi il marche.':'Cherche le lien entre les pièces. Quel motif reconnais-tu ?';$('position').textContent=step?'Position après le coup':d.white?'Position de départ · Trait aux Blancs':'Position de départ · Trait aux Noirs';$('explain').textContent=revealed?d.why:'';$('story').textContent=revealed?d.image:'';$('answer').hidden=!revealed;$('reveal').hidden=revealed;$('reveal').setAttribute('aria-expanded',revealed);$('grade').hidden=!testing;$('firstMove').hidden=!revealed||!d.m.length||step!==0;$('steps').hidden=!revealed||!d.m.length||step===0;$('moves').hidden=!revealed||!d.m.length;$('legend').hidden=!revealed;$('legend').textContent=step?'Cadres bleus : départ et arrivée du coup. Or : cases clés. Pointillés : lignes à regarder.':'Or : cases clés. Pointillés : liens à regarder. Appuie sur un coup pour le voir.';if(!d.m.length)$('legend').textContent='Or : cases clés. Pointillés : liens à regarder.';
  $('backStep').disabled=step===0;$('nextStep').disabled=step>=d.m.length;$('stepText').textContent=step?`${step} / ${d.m.length} · ${mini(movesLegalLabel[d.frames[step-1][d.m[step-1].slice(0,2)].toLowerCase()])} ${d.s[step-1].includes('x')?'prend en':'en'} ${d.m[step-1].slice(2,4)}${d.s[step-1].endsWith('#')?' · mat':d.s[step-1].endsWith('+')?' · échec':''}`:'Position de départ';$('moves').replaceChildren();if(revealed)for(const [i,m] of d.s.entries()){const b=document.createElement('button');b.type='button';b.className='ch-btn';b.textContent=m;b.setAttribute('aria-label',`Voir le coup ${i+1}, ${m}`);b.setAttribute('aria-pressed',step===i+1);b.onclick=()=>{step=i+1;render();$('moves').children[i].focus()};$('moves').append(b)}
  const mastered=Object.values(saved).filter(x=>x==='known').length;$('progress').textContent=`${mastered} / ${CARDS.length} retrouvés en mode test`;$('meter').style.width=100*mastered/CARDS.length+'%';$('prev').disabled=pos===0;$('next').disabled=pos===queue.length-1;$('shuffle').disabled=queue.length<2;draw(d);
 }
-function mode(v){if(testing===v)return;const keep=testing?queue[pos].i:null;testing=v;if(v){showHints=false;selectedSquare='';}$('learn').setAttribute('aria-pressed',!v);$('quiz').setAttribute('aria-pressed',v);load(keep)}
+function mode(v){if(testing===v)return;const keep=testing?queue[pos].i:null;testing=v;if(v){showHints=false;showGeometry=false;selectedSquare='';}$('learn').setAttribute('aria-pressed',!v);$('quiz').setAttribute('aria-pressed',v);load(keep)}
 function go(i){pos=i;reset();$('motif').focus({preventScroll:true});if($('motif').getBoundingClientRect().top<10)$('motif').scrollIntoView({block:'start'});}
 function grade(x){saved[queue[pos].i]=x;try{localStorage.setItem('palais-echecs-v1',JSON.stringify(saved))}catch{} go(pos===queue.length-1?0:pos+1)}
 $('learn').onclick=()=>mode(false);$('quiz').onclick=()=>mode(true);$('group').onchange=e=>{group=Number(e.target.value);load()};$('jump').onchange=e=>go(queue.findIndex(d=>d.i===Number(e.target.value)));$('reveal').onclick=()=>{revealed=true;render();$('motif').focus({preventScroll:true})};$('prev').onclick=()=>go(pos-1);$('next').onclick=()=>go(pos+1);$('shuffle').onclick=()=>go((pos+1+Math.floor(Math.random()*(queue.length-1)))%queue.length);$('firstMove').onclick=()=>{step=1;render();$('backStep').focus({preventScroll:true})};$('backStep').onclick=()=>{step--;render();if(!step)$('firstMove').focus({preventScroll:true})};$('nextStep').onclick=()=>{step++;render()};$('retry').onclick=()=>grade('again');$('known').onclick=()=>grade('known');load();
