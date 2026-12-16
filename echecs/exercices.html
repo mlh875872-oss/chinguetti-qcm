@@ -19,6 +19,45 @@
  .card{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:'board heading' 'board aside';align-items:start;gap:0 clamp(14px,3vw,32px);padding:15px}.card-heading{grid-area:heading;max-width:none;margin:0 0 2px}.board-area{grid-area:board;max-width:100%;margin:0}.aside{grid-area:aside;max-width:none;margin:0}.prompt{font-size:1.04rem}.phase{margin-top:8px}.practice-footer{margin-inline:0}
 }
 @media (min-width:630px) and (orientation:landscape) and (max-height:530px){.hero p{display:none}.board-area{width:min(100%,calc(100svh - 35px))}.wrap{padding:6px 10px}.card{padding:9px}.hero h1{font-size:1.6rem}.tabs,.picker{max-width:none}}
+
+/* A portrait touch screen should not inherit the desktop columns in desktop-site mode. */
+html[data-touch-portrait]{font-size:calc(100% * var(--touch-zoom,1));--hit:2.75rem}
+html[data-touch-portrait] body{font-size:1rem}
+html[data-touch-portrait] :is(.hero,.wrap){max-width:38rem;padding-inline:.5rem}
+html[data-touch-portrait] .hero{padding-block:.45rem}
+html[data-touch-portrait] .hero h1{font-size:1.8rem;margin:0}
+html[data-touch-portrait] .hero .eyebrow{font-size:.69rem}
+html[data-touch-portrait] .hero p{display:none}
+html[data-touch-portrait] .wrap{padding-block:.45rem 1rem}
+html[data-touch-portrait] .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.34rem;margin-bottom:.55rem}
+html[data-touch-portrait] .tabs .tab{font-size:.91rem;min-height:var(--hit);padding:.25rem .2rem}
+html[data-touch-portrait] .picker{grid-template-columns:minmax(0,1fr) minmax(0,auto);padding:.45rem;gap:.12rem .45rem;align-items:center;margin-bottom:.55rem}
+html[data-touch-portrait] .picker .motif-picker{grid-area:1/1/2/3}
+html[data-touch-portrait] .room-picker{grid-area:2/2/3/3}
+html[data-touch-portrait] .room-picker #roomToggle{display:block;font-size:.81rem;padding:.3rem .5rem}
+html[data-touch-portrait] .room-picker #roomField{display:none}
+html[data-touch-portrait] .room-picker:has(button[aria-expanded=true]){grid-area:2/1/3/3}
+html[data-touch-portrait] .room-picker:has(button[aria-expanded=true]) #roomField{display:flex;margin-top:.25rem}
+html[data-touch-portrait] .picker .progress{grid-area:2/1/3/2;min-height:0;font-size:.8rem}
+html[data-touch-portrait] .picker:has(#roomToggle[aria-expanded=true]) .progress{grid-area:3/1/4/3;padding-block:.25rem}
+html[data-touch-portrait] .card{display:block;padding:.55rem}
+html[data-touch-portrait] :is(.board-area,.card-heading,.aside){width:100%;max-width:none;margin-inline:0}
+html[data-touch-portrait] .card-heading h2{font-size:1.5rem;margin:0 0 .35rem}
+html[data-touch-portrait] .paths{grid-template-columns:minmax(0,1fr) var(--hit) var(--hit);gap:.32rem}
+html[data-touch-portrait] :is(.picker,.paths) select{font-size:1rem}
+html[data-touch-portrait] .paths>.arrow{min-width:var(--hit);font-size:1.25rem}
+html[data-touch-portrait] :is(.picker,.paths,.aside,.practice-footer,.progress-dialog) :is(button,select){min-height:var(--hit);padding-block:.32rem}
+html[data-touch-portrait] .prompt{font-size:.97rem}
+html[data-touch-portrait] .board{padding:0 0 1.12rem .82rem;margin:.2rem 0 .32rem}
+html[data-touch-portrait] .rank{width:.75rem;bottom:1.12rem}
+html[data-touch-portrait] .files{left:.82rem}
+html[data-touch-portrait] :is(.files,.rank){font-size:.69rem}
+html[data-touch-portrait] .progress-dialog{max-width:min(calc(100vw - 1rem),30rem);padding:1rem}
+.board-area{display:flex;flex-direction:column}.solution-caption{order:2;min-height:0;margin:0 0 .35rem}.board{flex-shrink:0}
+#promotion:not([hidden]){border:1px solid #ccdace;background:#f2f7ef;border-radius:12px;padding:.65rem;margin:.3rem 0 .5rem}
+#promotion #promoCapture{margin:0 0 .24rem}.promotions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.4rem 0 0}.promotions button{font-size:1rem;min-height:2.85rem}
+@media (min-width:900px) and (pointer:fine){.promotions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html[data-touch-portrait] .promotions{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style></head><body>
 <header><div class="hero"><div class="eyebrow">Palais de mémoire · Échecs</div><h1>S'entraîner</h1><p>Commence par les situations utiles en partie. Joue, repère le motif ou réfute un piège, puis vérifie la réponse.</p></div></header>
 <main class="wrap">
@@ -26,7 +65,7 @@
 <section class="picker" aria-label="Choisir un exercice"><label class="motif-picker">Motif<select id="motif" aria-label="Motif"></select></label><div class="room-picker"><button id="roomToggle" type="button" aria-expanded="false" aria-controls="roomField">Filtrer par salle</button><label id="roomField">Salle<select id="room" aria-label="Salle"></select></label></div><p class="progress" id="progress"></p></section>
 <article class="card" aria-labelledby="title"><div class="card-heading"><h2 id="title" tabindex="-1"></h2><div class="paths" id="levels"><label>Position dans la série<select id="positionSelect" aria-label="Position dans la série"></select></label><button class="arrow" type="button" id="previousPosition" aria-label="Position précédente">‹</button><button class="arrow forward" type="button" id="nextPosition" aria-label="Position suivante">›</button></div><p class="phase"><span id="kind" class="concept"></span> <span id="phase"></span></p><p id="intro" class="question-note" hidden></p><p class="prompt" id="prompt"></p></div>
 <div class="board-area"><p class="board-label" id="boardLabel"></p><p class="solution-caption" id="solutionCaption" role="status"></p><div class="board" id="board"><div class="rank" id="ranks" aria-hidden="true"></div><div class="grid" id="grid" role="group" aria-label="Échiquier interactif"></div><div class="files" id="files" aria-hidden="true"></div></div></div>
-<div class="aside"><div class="choicebox" id="choices" hidden aria-label="Choisir une réponse"></div><div id="promotion" hidden><p id="promoCapture"></p><strong>Ton pion arrive au bout. En quelle pièce veux-tu le transformer ?</strong><div id="promotionButtons" class="promotions"></div></div><div class="actions"><button id="hint" type="button" aria-expanded="false" aria-controls="hintText">Indice</button><button id="solution" type="button">Voir la solution</button><button id="reply" type="button" class="primary" hidden>Jouer la réponse adverse</button><button id="retry" type="button" hidden>Recommencer</button><button id="next" type="button" class="primary" hidden>Exercice suivant</button></div><p id="hintText" class="hint" hidden></p><div id="status" class="feedback" role="status" aria-live="polite" hidden></div><p class="note" id="interaction">Touche la pièce, puis sa case d'arrivée.</p><p id="source" class="source" hidden></p><p class="tip">Essaie d'abord sans indice. Après la solution, rejoue la position et explique le motif à voix haute.</p></div></article>
+<div class="aside"><div class="choicebox" id="choices" hidden aria-label="Choisir une réponse"></div><div id="promotion" hidden><p id="promoCapture"></p><strong>Ton pion arrive au bout. En quelle pièce veux-tu le transformer ?</strong><div id="promotionButtons" class="promotions"></div></div><div id="status" class="feedback" role="status" aria-live="polite" hidden></div><div class="actions"><button id="hint" type="button" aria-expanded="false" aria-controls="hintText">Indice</button><button id="solution" type="button">Voir la solution</button><button id="reply" type="button" class="primary" hidden>Jouer la réponse adverse</button><button id="retry" type="button" hidden>Recommencer</button><button id="next" type="button" class="primary" hidden>Exercice suivant</button></div><p id="hintText" class="hint" hidden></p><p class="note" id="interaction">Touche la pièce, puis sa case d'arrivée.</p><p id="source" class="source" hidden></p><p class="tip">Essaie d'abord sans indice. Après la solution, rejoue la position et explique le motif à voix haute.</p></div></article>
 <section class="practice-footer" aria-label="Gérer la progression"><span>La progression est enregistrée sur ce navigateur.</span><button class="progress-reset" type="button" id="progressReset" aria-haspopup="dialog" aria-controls="resetDialog">Réinitialiser la progression</button><p id="resetNotice" class="reset-notice" role="status" hidden></p></section>
 </main>
 <dialog class="progress-dialog" id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetDescription"><h2 id="resetTitle">Réinitialiser la progression ?</h2><p id="resetDescription">Tu effaceras les exercices marqués comme réussis dans « S'entraîner » sur ce navigateur. Les exercices restent disponibles. « Apprendre » et « Se tester » ne changent pas.</p><div class="actions"><button type="button" id="cancelReset" autofocus>Annuler</button><button type="button" id="confirmReset" class="reset-confirm">Tout remettre à zéro</button></div></dialog>
@@ -44,6 +83,16 @@ const art={
 const ROOMS=['Deux cibles','Clouages et enfilades','Lignes cachées','Défenseurs et cases','Prises et pions','Mats','Combinaisons'];
 const names={p:'pion',n:'cavalier',b:'fou',r:'tour',q:'dame',k:'roi'}, letters='abcdefgh';
 const $=id=>document.getElementById(id), quiz=$('grid');
+function fitTouchPortrait(){
+ const root=document.documentElement,vw=root.clientWidth, portrait=matchMedia('(orientation: portrait)').matches;
+ const touch=matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>0;
+ const on=touch&&portrait&&vw>=760;
+ if(!on){root.removeAttribute('data-touch-portrait');root.style.removeProperty('--touch-zoom');return;}
+ const nativeScale=window.visualViewport?.scale||1;
+ root.setAttribute('data-touch-portrait','');
+ root.style.setProperty('--touch-zoom',String(nativeScale>.27&&nativeScale<.92?Math.min(2.85,1/nativeScale):1));
+}
+fitTouchPortrait();let layoutWidth=document.documentElement.clientWidth;window.addEventListener('resize',()=>{const x=document.documentElement.clientWidth;if(x!==layoutWidth){layoutWidth=x;fitTouchPortrait();}});window.addEventListener('pageshow',fitTouchPortrait,{once:true});
 let room=-1, motif=0, level=0, selected='', marks=[], hintStep=0, finished=false,promotion='',replyPending=false,note='',tone='', ply=0, board={}, practice={};
 let showing=false,revealed=false,replayPly=0,revision=0,caption='',forkFrom='',forkTargets=[];
 const practiceKey='palais-echecs-pratique-v1';
@@ -63,7 +112,7 @@ $('resetDialog').addEventListener('close',()=>$('progressReset').focus({preventS
 window.addEventListener('storage',event=>{if(event.key!==practiceKey||event.storageArea!==localStorage)return;try{practice=JSON.parse(event.newValue)||{};}catch{practice={};}const confirmation=$('resetDialog');if(confirmation.open&&!Object.values(practice).some(Boolean))confirmation.close();render();});
 function option(v,t){const o=document.createElement('option');o.value=v;o.textContent=t;return o;}
 function fillMotifs(){const list=DATA.filter(x=>room<0||x.g===room);$('motif').replaceChildren(...list.map(x=>option(x.i,`${x.i}. ${x.n}`)));$('motif').value=pack().i;}
-function reset(){revision++;showing=false;revealed=false;caption='';forkFrom='';forkTargets=[];selected='';marks=[];hintStep=0;finished=false;promotion='';replyPending=false;note='';tone='';ply=0;board={...exercise().board};render();}
+function reset(){document.querySelector('.card-heading').style.minHeight='';revision++;showing=false;revealed=false;caption='';forkFrom='';forkTargets=[];selected='';marks=[];hintStep=0;finished=false;promotion='';replyPending=false;note='';tone='';ply=0;board={...exercise().board};render();}
 function hint(){const d=exercise();if(hintStep===0){hintStep=1;}else if(hintStep===1){hintStep=2;}render();}
 function color(p){return p&&p===p.toUpperCase();}
 function pieceName(p){const k=p.toLowerCase(),f=k==='q'||k==='r';return (f?'la ':'le ')+names[k]+' '+(color(p)?(f?'blanche':'blanc'):(f?'noire':'noir'));}
@@ -134,7 +183,7 @@ async function glide(u){
 }
 async function show(){
  if(showing||replyPending)return;const ticket=++revision,d=exercise();const current=()=>ticket===revision;const pause=async ms=>{await slow(ms);return current();};
- if(!revealed)replayPly=ply;const start=replayPly;showing=true;revealed=true;finished=false;replyPending=false;selected='';promotion='';note='';tone='';hintStep=0;ply=0;marks=[];forkFrom='';forkTargets=[];caption='';board={...(d.replay?.start||(start?d.frames[start-1].board:d.board))};
+ if(!revealed)replayPly=ply;const start=replayPly;const heading=document.querySelector('.card-heading');heading.style.minHeight=heading.getBoundingClientRect().height+'px';showing=true;revealed=true;finished=false;replyPending=false;selected='';promotion='';note='';tone='';hintStep=0;ply=0;marks=[];forkFrom='';forkTargets=[];caption='';board={...(d.replay?.start||(start?d.frames[start-1].board:d.board))};
  const line=d.replay?[{u:d.replay.u,s:d.replay.s,board:d.board}]:d.moves.map((m,i)=>({...m,board:d.frames[i].board})).slice(start);
  caption=line.length?'Regarde la position avant le coup.':'Regarde comment le motif apparaît.';render();$('boardLabel').scrollIntoView({block:'start',behavior:reduceMotion()?'instant':'smooth'});
  if(!await pause(850))return;
