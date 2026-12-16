@@ -1,0 +1,223 @@
+:root{
+  --bg:#0e1220;
+  --bg2:#151b2e;
+  --card:#1b2340;
+  --card2:#232d4f;
+  --gold:#ffd34d;
+  --gold2:#d4af37;
+  --text:#f2f4fa;
+  --muted:#aab2cc;
+  --ok:#3ddc84;
+  --ko:#ff5d5d;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Naskh Arabic",Arial,sans-serif;
+  background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 60%,#1a1330 100%);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:24px 14px 48px;
+}
+a{color:var(--gold);text-decoration:none}
+.wrap{width:100%;max-width:640px}
+.brand{
+  text-align:center;margin:12px 0 26px;
+}
+.brand .logo{
+  font-size:2rem;font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(90deg,var(--gold),#fff2c0,var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand .sub{color:var(--muted);margin-top:6px;font-size:1.05rem}
+.divider{height:2px;width:90px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:2px}
+.card{
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid rgba(255,211,77,.18);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.quiz-list{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.quiz-link{
+  display:flex;align-items:center;gap:14px;
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid rgba(255,211,77,.18);
+  border-radius:var(--radius);
+  padding:16px 18px;color:var(--text);
+  transition:transform .12s ease,border-color .12s ease;
+}
+.quiz-link:hover,.quiz-link:active{transform:translateY(-2px);border-color:var(--gold)}
+.quiz-link .icon{font-size:1.7rem;line-height:1}
+.quiz-link .meta{flex:1}
+.quiz-link .title{display:block;font-weight:700;font-size:1.08rem;line-height:1.5}
+.quiz-link .desc{display:block;color:var(--muted);font-size:.9rem;margin-top:3px;line-height:1.5}
+.quiz-link .go{color:var(--gold);font-size:1.3rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.topbar a{color:var(--muted);font-size:.92rem}
+.progress{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:99px;transition:width .25s ease}
+.qcount{color:var(--muted);font-size:.92rem;margin-bottom:10px;text-align:center}
+.question{font-size:1.18rem;font-weight:700;line-height:1.6;margin-bottom:18px}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{
+  text-align:start;
+  background:rgba(255,255,255,.05);
+  border:1.5px solid rgba(255,255,255,.14);
+  color:var(--text);
+  border-radius:14px;
+  padding:14px 16px;
+  font-size:1.04rem;line-height:1.5;
+  cursor:pointer;
+  transition:border-color .12s,background .12s;
+  font-family:inherit;
+}
+.choice:hover{border-color:var(--gold)}
+.choice.correct{background:rgba(61,220,132,.14);border-color:var(--ok)}
+.choice.wrong{background:rgba(255,93,93,.14);border-color:var(--ko)}
+.choice:disabled{cursor:default;opacity:.85}
+.explain{
+  display:none;margin-top:16px;padding:14px 16px;border-radius:14px;
+  font-size:.98rem;line-height:1.6;
+  background:rgba(255,211,77,.08);border:1px solid rgba(255,211,77,.35);
+}
+.explain.show{display:block}
+.explain .verdict{font-weight:800;margin-bottom:6px}
+.explain .verdict.ok{color:var(--ok)}
+.explain .verdict.ko{color:var(--ko)}
+.next-btn,.restart-btn{
+  display:block;width:100%;margin-top:16px;
+  background:linear-gradient(90deg,var(--gold2),var(--gold));
+  color:#1a1405;font-weight:800;font-size:1.05rem;
+  border:none;border-radius:14px;padding:14px;cursor:pointer;
+  font-family:inherit;
+}
+.next-btn:hover,.restart-btn:hover{filter:brightness(1.07)}
+.score-box{text-align:center;padding:10px 0}
+.score-num{font-size:3rem;font-weight:800;color:var(--gold);margin:8px 0}
+.score-msg{color:var(--muted);font-size:1.05rem;margin-bottom:6px;line-height:1.6}
+.stars{font-size:1.6rem;letter-spacing:4px}
+.footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.85rem}
+[dir="rtl"] .quiz-link .go{transform:scaleX(-1)}
+.illustration{display:flex;justify-content:center;margin:2px 0 16px}
+.illustration svg{max-width:100%;height:auto;border-radius:12px}
+
+/* ===== interactive quiz v2 ===== */
+.card{position:relative}
+.ill-img{width:100%;max-width:320px;display:block;margin:0 auto 14px;border-radius:14px;border:2px solid rgba(255,211,77,.25)}
+.hint{color:var(--muted);font-size:.92rem;margin-top:6px}
+.img-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.img-choice{background:var(--card2);border:2px solid rgba(255,211,77,.18);border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;color:var(--text);font-size:1.02rem;font-weight:700;transition:transform .12s,border-color .12s}
+.img-choice img{width:100%;border-radius:10px;pointer-events:none}
+.img-choice:hover{transform:scale(1.03);border-color:var(--gold)}
+.img-choice.correct{border-color:var(--ok);box-shadow:0 0 0 3px rgba(61,220,132,.35)}
+.img-choice.wrong{border-color:var(--ko);box-shadow:0 0 0 3px rgba(255,93,93,.35)}
+.tf-row{display:flex;gap:14px;margin-top:14px}
+.tf-btn{flex:1;font-size:1.35rem;font-weight:800;padding:18px 10px;border-radius:16px;border:2px solid rgba(255,211,77,.25);background:var(--card2);color:var(--text);cursor:pointer;transition:transform .12s,border-color .12s}
+.tf-btn:hover{transform:scale(1.04)}
+.tf-btn.correct{border-color:var(--ok);box-shadow:0 0 0 3px rgba(61,220,132,.35)}
+.tf-btn.wrong{border-color:var(--ko);box-shadow:0 0 0 3px rgba(255,93,93,.35)}
+.tapwrap{position:relative;margin-top:14px}
+.tapwrap img{width:100%;border-radius:14px;display:block;border:2px solid rgba(255,211,77,.25)}
+.tapzone{position:absolute;background:rgba(255,211,77,0);border:2px dashed rgba(255,211,77,.45);border-radius:12px;cursor:pointer}
+.tapzone.correct{background:rgba(61,220,132,.35);border:2px solid var(--ok)}
+.tapzone.wrong{background:rgba(255,93,93,.35);border:2px solid var(--ko)}
+.match-wrap{display:flex;gap:12px;margin-top:14px}
+.match-col{flex:1;display:flex;flex-direction:column;gap:10px}
+.match-item{padding:12px;border-radius:12px;border:2px solid rgba(255,211,77,.2);background:var(--card2);color:var(--text);font-size:1.02rem;font-weight:700;cursor:pointer;text-align:center;transition:transform .1s,border-color .1s}
+.match-item.sel{border-color:var(--gold);transform:scale(1.05)}
+.match-item.matched{border-color:var(--ok);background:rgba(61,220,132,.15);cursor:default}
+.match-item.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.confetti{position:absolute;font-size:1.4rem;animation:burst 1.1s ease-out forwards;pointer-events:none;z-index:5}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.6) rotate(40deg)}}
+.score-num{direction:ltr;unicode-bidi:isolate}
+
+.emoji-banner{text-align:center;font-size:3.4rem;line-height:1.2;padding:10px 0 14px;background:radial-gradient(circle,rgba(255,211,77,.18),transparent 70%);border-radius:14px;margin-bottom:10px}
+.emoji-big{font-size:3.2rem;line-height:1.3;padding:8px 0;pointer-events:none}
+
+/* ===== phone-friendly v3: big card, big text, big tap targets, centered ===== */
+@media (max-width:700px){
+  body{padding:12px 10px 28px;min-height:100vh;min-height:100dvh}
+  .wrap{max-width:none;margin:auto 0}
+  .topbar a,.qcount{font-size:1.1rem}
+  .progress{height:12px;margin-bottom:16px}
+  .card{padding:22px 18px;border-radius:22px}
+  .emoji-banner{font-size:6rem;padding:14px 0 18px;margin-bottom:12px}
+  .emoji-big{font-size:5rem}
+  .question{font-size:1.65rem;line-height:1.7;margin-bottom:22px}
+  .hint{font-size:1.1rem}
+  .choices{gap:14px}
+  .choice{font-size:1.45rem;line-height:1.6;padding:20px 18px;min-height:68px;border-radius:18px}
+  .tf-btn{font-size:1.7rem;padding:26px 10px}
+  .img-choice,.match-item{font-size:1.3rem;padding:16px 12px}
+  .explain{font-size:1.25rem;padding:18px;line-height:1.7}
+  .next-btn,.restart-btn{font-size:1.4rem;padding:20px;min-height:68px;border-radius:18px}
+  .score-num{font-size:4.5rem}.score-msg{font-size:1.4rem}.stars{font-size:2.4rem}
+  .footer{font-size:1rem}
+  .brand .logo{font-size:2.6rem}.brand .sub{font-size:1.25rem}
+  .quiz-link{padding:20px 18px}
+  .quiz-link .icon{font-size:2.4rem}
+  .quiz-link .title{font-size:1.35rem}
+  .quiz-link .desc{font-size:1.1rem}
+}
+/* same rules, forced by script on phones */
+html.ph body{padding:12px 10px 28px;min-height:100vh;min-height:100dvh}
+html.ph .wrap{max-width:none;margin:auto 0}
+html.ph .topbar a,html.ph .qcount{font-size:1.1rem}
+html.ph .progress{height:12px;margin-bottom:16px}
+html.ph .card{padding:22px 18px;border-radius:22px}
+html.ph .emoji-banner{font-size:6rem;padding:14px 0 18px;margin-bottom:12px}
+html.ph .emoji-big{font-size:5rem}
+html.ph .question{font-size:1.65rem;line-height:1.7;margin-bottom:22px}
+html.ph .hint{font-size:1.1rem}
+html.ph .choices{gap:14px}
+html.ph .choice{font-size:1.45rem;line-height:1.6;padding:20px 18px;min-height:68px;border-radius:18px}
+html.ph .tf-btn{font-size:1.7rem;padding:26px 10px}
+html.ph .img-choice,html.ph .match-item{font-size:1.3rem;padding:16px 12px}
+html.ph .explain{font-size:1.25rem;padding:18px;line-height:1.7}
+html.ph .next-btn,html.ph .restart-btn{font-size:1.4rem;padding:20px;min-height:68px;border-radius:18px}
+html.ph .score-num{font-size:4.5rem}
+html.ph .score-msg{font-size:1.4rem}
+html.ph .stars{font-size:2.4rem}
+html.ph .footer{font-size:1rem}
+html.ph .brand .logo{font-size:2.6rem}
+html.ph .brand .sub{font-size:1.25rem}
+html.ph .quiz-link{padding:20px 18px}
+html.ph .quiz-link .icon{font-size:2.4rem}
+html.ph .quiz-link .title{font-size:1.35rem}
+html.ph .quiz-link .desc{font-size:1.1rem}
+
+/* v4: numbers never split; card sits at the top (no vertical centering) */
+bdi[dir=ltr]{white-space:nowrap;display:inline-block}
+html.ph .wrap,.wrap{margin:0 auto!important}
+@media (max-width:700px){.wrap{margin:0!important}}
+
+/* Extra-large phone layout (Med, 6 Dec 2026): loaded after style.css on top of its phone rules */
+@media (max-width:700px){
+  html{font-size:20px}
+  body{padding:10px 8px 28px}
+  .card{padding:24px 16px}
+  .question{font-size:1.75rem;line-height:1.55}
+  .choice{font-size:1.5rem;padding:22px 16px;min-height:76px;margin-bottom:14px}
+  .next-btn,.restart-btn{font-size:1.5rem;min-height:76px}
+  .explain{font-size:1.35rem}
+  .topbar a,.qcount{font-size:1.25rem}
+  .footer{font-size:1.1rem}
+}
+html.ph{font-size:20px}
+html.ph body{padding:10px 8px 28px}
+html.ph .card{padding:24px 16px}
+html.ph .question{font-size:1.75rem;line-height:1.55}
+html.ph .choice{font-size:1.5rem;padding:22px 16px;min-height:76px}
+html.ph .next-btn,html.ph .restart-btn{font-size:1.5rem;min-height:76px}
+html.ph .explain{font-size:1.35rem}
+html.ph .topbar a,html.ph .qcount{font-size:1.25rem}
+html.ph .footer{font-size:1.1rem}
+/* long LTR runs inside RTL questions must wrap on phones instead of being clipped */
+@media (max-width:700px){bdi[dir=ltr]{white-space:normal;max-width:100%}}
+html.ph bdi[dir=ltr]{white-space:normal;max-width:100%}
