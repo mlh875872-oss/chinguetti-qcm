@@ -19,11 +19,12 @@
 .ch-dot{background:#00579d}.ch-ring{border:2px solid #a32048;margin-left:.65em}
 .ch-hintstatus{color:var(--ink);font-size:.86rem;margin:3px 0 5px}
 .ch-square{cursor:pointer;outline:none}.ch-square:focus-visible .ch-hit{stroke:#00579d;stroke-width:4;stroke-dasharray:5 2}
+a.ch-practice-link{box-sizing:border-box;min-height:46px;text-decoration:none;display:flex;align-items:center;justify-content:center;color:var(--deep);padding:6px 8px;white-space:nowrap}.ch-tabs:has(.ch-practice-link){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.ch-tabs:has(.ch-practice-link) .ch-btn{padding-inline:4px;font-size:clamp(.79rem,3.5vw,1rem)}.ch-tabs .ch-practice-link:focus-visible{outline:3px solid #175388;outline-offset:2px}
 </style></head><body>
 <header class="ch-top"><p class="ch-tag">Palais de mémoire · Échecs</p><h1>50 motifs tactiques</h1><p class="ch-lead">Regarde le coup. Imagine la scène. Retrouve le motif.</p></header>
 <main class="ch-page">
 <section class="ch-toolbar" aria-label="Choisir les fiches">
-<div class="ch-tabs"><button type="button" class="ch-btn" id="learn" aria-pressed="true">Apprendre</button><button type="button" class="ch-btn" id="quiz" aria-pressed="false">Se tester</button></div>
+<div class="ch-tabs"><button type="button" class="ch-btn" id="learn" aria-pressed="true">Apprendre</button><button type="button" class="ch-btn" id="quiz" aria-pressed="false">Se tester</button><a class="ch-btn ch-practice-link" href="exercices.html">S’entraîner</a></div>
 <div class="ch-pickers"><label for="group">Salle <select id="group"></select></label><label id="lookup" for="jump">Fiche <select id="jump"></select></label></div>
 <div class="ch-status" id="progress"></div>
 </section>
@@ -159,5 +160,5 @@ function render(){const d=queue[pos];if(!d)return;$('lookup').hidden=testing;$('
 function mode(v){if(testing===v)return;const keep=testing?queue[pos].i:null;testing=v;if(v){showHints=false;showGeometry=false;selectedSquare='';}$('learn').setAttribute('aria-pressed',!v);$('quiz').setAttribute('aria-pressed',v);load(keep)}
 function go(i){pos=i;reset();$('motif').focus({preventScroll:true});if($('motif').getBoundingClientRect().top<10)$('motif').scrollIntoView({block:'start'});}
 function grade(x){saved[queue[pos].i]=x;try{localStorage.setItem('palais-echecs-v1',JSON.stringify(saved))}catch{} go(pos===queue.length-1?0:pos+1)}
-$('learn').onclick=()=>mode(false);$('quiz').onclick=()=>mode(true);$('group').onchange=e=>{group=Number(e.target.value);load()};$('jump').onchange=e=>go(queue.findIndex(d=>d.i===Number(e.target.value)));$('reveal').onclick=()=>{revealed=true;render();$('motif').focus({preventScroll:true})};$('prev').onclick=()=>go(pos-1);$('next').onclick=()=>go(pos+1);$('shuffle').onclick=()=>go((pos+1+Math.floor(Math.random()*(queue.length-1)))%queue.length);$('firstMove').onclick=()=>{step=1;render();$('backStep').focus({preventScroll:true})};$('backStep').onclick=()=>{step--;render();if(!step)$('firstMove').focus({preventScroll:true})};$('nextStep').onclick=()=>{step++;render()};$('retry').onclick=()=>grade('again');$('known').onclick=()=>grade('known');load();
+$('learn').onclick=()=>mode(false);$('quiz').onclick=()=>mode(true);$('group').onchange=e=>{group=Number(e.target.value);load()};$('jump').onchange=e=>go(queue.findIndex(d=>d.i===Number(e.target.value)));$('reveal').onclick=()=>{revealed=true;render();$('motif').focus({preventScroll:true})};$('prev').onclick=()=>go(pos-1);$('next').onclick=()=>go(pos+1);$('shuffle').onclick=()=>go((pos+1+Math.floor(Math.random()*(queue.length-1)))%queue.length);$('firstMove').onclick=()=>{step=1;render();$('backStep').focus({preventScroll:true})};$('backStep').onclick=()=>{step--;render();if(!step)$('firstMove').focus({preventScroll:true})};$('nextStep').onclick=()=>{step++;render()};$('retry').onclick=()=>grade('again');$('known').onclick=()=>grade('known');if(location.hash==='#test')mode(true);else load();
 </script></body></html>
