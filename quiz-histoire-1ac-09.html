@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>تدريب: الدولة الأمويّة | أكاديمية لكويسي</title>
+<style>
+:root{--ink:#193229;--dim:#47564e;--green:#155643;--body:#f5efdf;--card:#fffdf8;--line:#d6d4c6;--ok:#e0f1e4;--bad:#feeae6}*{box-sizing:border-box}body{margin:0;background:var(--body);font:clamp(18px,2.4vw,22px)/1.65 system-ui,Arial,sans-serif;color:var(--ink);margin-inline:auto}header{background:var(--green);color:white;padding:1.05rem 1rem;border-bottom:4px solid #e3ba6f}header>div,main{max-width:720px;margin:auto}header p{margin:0;font-size:.82rem;color:#f3e3c4}h1{margin:.2rem 0 .1rem;font-size:1.55rem;line-height:1.35}main{padding:.75rem .7rem 2rem}section{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:clamp(.8rem,5vw,1.4rem)}h2{font-size:1.25rem;line-height:1.45;margin:.65rem 0 1rem}p{margin:.45rem 0 .8rem}button{display:block;width:100%;margin:.5rem 0;border-radius:10px;border:1px solid var(--line);font:inherit;font-size:1rem;padding:.6rem .8rem;min-height:48px;color:inherit;background:white;cursor:pointer;text-align:start}h2:focus{outline:none}button:focus-visible,a:focus-visible{outline:3px solid #a96a13;outline-offset:3px}button[disabled]{opacity:1;cursor:default}button[data-answer="yes"]{background:var(--ok);border:2px solid #427657}button[data-answer="no"]{background:var(--bad);border:2px solid #a03932}.primary{background:var(--green);color:white;text-align:center;font-weight:700;border:0}.count{font-size:.86rem;color:var(--dim);font-weight:700;margin:0}.notice{border-radius:9px;padding:.65rem;margin:.75rem 0;border-inline-start:4px solid var(--green);background:#eff4ea}.notice[data-kind="bad"]{border-color:#a03932;background:var(--bad)}progress{width:100%;height:.55rem;color:var(--green);accent-color:var(--green)}a{color:var(--green)}footer{max-width:720px;padding:0 .7rem 1rem;margin:auto;font-size:.82rem;color:var(--dim)}[hidden]{display:none!important}.points{font-size:1.3rem}.sub{color:var(--dim)}
+/* Large phone layout, aligned with the academy mobile sizing. */
+@media(max-width:820px),(pointer:coarse) and (max-height:820px){
+ html{font-size:20px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ header{padding:9px 12px 11px}header>div,main,footer{max-width:none}
+ header p{font-size:clamp(17px,4.7vw,21px);line-height:1.32}
+ h1{font-size:clamp(28px,8vw,40px);line-height:1.26;margin:.25rem 0}
+ main{padding:8px 8px 16px;width:100%}
+ section{padding:12px;border-radius:18px;width:100%}
+ h2{font-size:35px;line-height:1.45;margin:10px 0 14px;text-wrap:pretty}
+ button{font-size:30px;line-height:1.35;min-height:76px;padding:12px 13px;border-radius:16px;margin:0}
+ #options{display:grid;gap:10px} .primary{margin-top:12px}
+ .count{font-size:25px;line-height:1.35;margin:1px 0}
+ progress{height:12px;display:block;margin:7px 0 10px}
+ .notice{font-size:27px;line-height:1.5;padding:12px;margin:13px 0 10px}
+ #start p,#mistakes{font-size:25px;line-height:1.5}
+ .points{font-weight:750;font-size:31px;line-height:1.4;padding:14px 12px;background:var(--ok);border:1px solid #79a188;border-radius:14px}
+ footer{font-size:18px;line-height:1.45;padding:0 12px 14px}
+}
+.num{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:650}
+</style></head>
+<body><header><div><p>أكاديمية لكويسي | التاريخ، السنة الأولى الإعدادية (برنامج موريتانيا)</p><h1>الدولة الأمويّة</h1><p>تدريب على الدرس 9</p></div></header><main><section id="start"><h2>اختبر فهمك للدرس</h2><p>أجب عن 20 سؤالًا. بعد كل إجابة سترى التصحيح وسببَه، وفي النهاية تعرف نتيجتك وعدد أخطائك. يتغيّر ترتيب الأسئلة والخيارات عند الإعادة.</p><button id="begin" class="primary">ابدأ التدريب</button></section><section id="quiz" hidden><p class="count" id="count"></p><progress id="progress" max="20" value="0" aria-label="التقدّم في التدريب"></progress><h2 id="prompt" tabindex="-1"></h2><div id="options"></div><div id="feedback"><p id="notice" class="notice" role="status" hidden></p><button id="next" class="primary" hidden></button></div></section><section id="end" hidden><h2 id="summary" tabindex="-1">نتيجة التدريب</h2><p id="points" class="points"></p><p id="mistakes"></p><button class="primary" id="retry">أعد التدريب بترتيب جديد</button></section></main><footer>المصدر: كتاب التاريخ للسنة الأولى الإعدادية، المعهد التربوي الوطني، طبعة 2025، ص <bdi class="num" dir="ltr">54–57</bdi>. الأسئلة مستندة إلى الدرس المصوّر.</footer>
+<script>
+const bank=[
+  [
+    "ما عاصمة الدولة الأمويّة؟",
+    "دمشق",
+    "المدينة",
+    "الكوفة",
+    "بغداد",
+    "جعل معاوية دمشق، في بلاد الشام، عاصمة للدولة الأمويّة."
+  ],
+  [
+    "مَن كان أوّل خلفاء الدولة الأمويّة؟",
+    "معاوية بن أبي سفيان",
+    "عبد الملك بن مروان",
+    "عمر بن عبد العزيز",
+    "مروان بن محمد",
+    "بُويع معاوية بعد صلحه مع الحسن بن عليّ."
+  ],
+  [
+    "ما الحدثُ الذي سبق قيامَ الدولة الأمويّة؟",
+    "صلح الحسن ومعاوية",
+    "بناء الجامع الأمويّ",
+    "سكّ نقود عبد الملك",
+    "انتصار العبّاسيّين",
+    "مهّد الصلح لنقل الخلافة إلى معاوية وقيام الدولة الأمويّة."
+  ],
+  [
+    "في أيّ سنة هجريّة قامت الدولة الأمويّة؟",
+    "41 هـ",
+    "23 هـ",
+    "61 هـ",
+    "132 هـ",
+    "قامت سنة 41 هـ، الموافقة هنا لسنة 661 م."
+  ],
+  [
+    "إلى مَن يعود اسم الدولة الأمويّة؟",
+    "أميّة بن عبد شمس",
+    "الوليد بن عبد الملك",
+    "مروان بن محمد",
+    "عمر بن عبد العزيز",
+    "أميّة بن عبد شمس جدّ بني أميّة من قريش، وإليه نُسبت الدولة."
+  ],
+  [
+    "ما معنى الحكم الوراثيّ هنا؟",
+    "ينتقل الحكم داخل الأسرة",
+    "يتولى حاكمٌ من إقليم بعيد",
+    "ينتهي الحكم بعد سنة واحدة",
+    "يختار الحاكم عاصمة جديدة",
+    "تولّي يزيد بعد أبيه معاوية يوضّح انتقال الحكم داخل الأسرة."
+  ],
+  [
+    "لماذا يحفظ ديوان الخاتم نسخةً من الرسالة؟",
+    "للرجوع إليها إذا ضاعت",
+    "لتغيير لغة الكلام",
+    "لدفع المال إلى الوالي",
+    "لتحديد اتجاه القبلة",
+    "إذا ضاعت الرسالة المُرسلة، أمكن الرجوع إلى النسخة المحفوظة."
+  ],
+  [
+    "ماذا يعني تعريب الدواوين؟",
+    "استعمال العربيّة في سجلات الإدارة",
+    "إلغاء سجلات الدولة",
+    "نقل الأسواق إلى دمشق",
+    "ترميم مباني دمشق",
+    "استُخدمت العربيّة في دواوين الدولة في عهد عبد الملك."
+  ],
+  [
+    "ماذا نلاحظ على الدينار الأمويّ في الكتاب؟",
+    "كتابةً عربيّة",
+    "رسماً لخريطة الأندلس",
+    "اسم بحر السند",
+    "صورة الجامع الأمويّ",
+    "في صورة الدِّينار ص 56 نقشٌ بالكتابة العربيّة."
+  ],
+  [
+    "في عهد مَن بُني الجامع الأمويّ في دمشق؟",
+    "الوليد بن عبد الملك",
+    "معاوية بن أبي سفيان",
+    "عمر بن عبد العزيز",
+    "مروان بن محمد",
+    "بُني الجامع الأمويّ في دمشق في عهد الوليد بن عبد الملك."
+  ],
+  [
+    "أيّ عملٍ يدلّ على إصلاح عمر بن عبد العزيز؟",
+    "عزل الولاة الذين ظلموا الناس",
+    "إنشاء ديوان الخاتم",
+    "جعل دمشق عاصمة",
+    "بناء الجامع الأمويّ",
+    "عزل بعض الولاة الظالمين وعيّن بدلهم ولاة عُرفوا بالصلاح."
+  ],
+  [
+    "ماذا يعني تدوين الحديث هنا؟",
+    "كتابة الحديث وحفظه",
+    "جمع القرآن في صحفٍ",
+    "سكّ دينارٍ جديد",
+    "استبدال سجلات البريد",
+    "أمر عمر بن عبد العزيز بجمع الحديث وتدوينه. وهذا غير جمع القرآن في الصحف في عهد أبي بكر."
+  ],
+  [
+    "أيُّ موضعٍ يقع غرب دمشق؟",
+    "الأندلس",
+    "السِّند",
+    "خراسان",
+    "سمرقند",
+    "الأندلس غرب دمشق، أي إلى اليسار عندما يكون الشمال أعلى الخريطة."
+  ],
+  [
+    "ما المنطقتان اللتان امتدّ إليهما الحكم في الشرق؟",
+    "السِّند وما وراء النهر",
+    "شمال إفريقيا والأندلس",
+    "الأندلس والسِّند",
+    "القسطنطينيّة وشمال إفريقيا",
+    "في الشرق السِّند وما وراء النهر، وفي الغرب شمال إفريقيا والأندلس."
+  ],
+  [
+    "أين تقع بلاد ما وراء النهر؟",
+    "في جزءٍ من آسيا الوسطى",
+    "في شبه الجزيرة الإيبيريّة",
+    "في غرب البحر المتوسّط",
+    "في شمال إفريقيا",
+    "بلاد ما وراء النهر جزءٌ من آسيا الوسطى."
+  ],
+  [
+    "ما المدينة التي حاول الأمويّون فتحها فلم يفتحوها؟",
+    "القسطنطينيّة",
+    "دمشق",
+    "قرطبة",
+    "سمرقند",
+    "القسطنطينيّة كانت عاصمة البيزنطيين. حاول الأمويّون فتحها ولم ينجحوا."
+  ],
+  [
+    "أيُّ سببٍ ساهم في ضعف الدولة الأمويّة؟",
+    "التنافس على النفوذ والمناصب",
+    "كتابة العربيّة على النقود",
+    "تنظيم نقل الرسائل",
+    "توسعة المسجد النبويّ",
+    "التنافس على الحكم والمناصب مع الاضطرابات والثورات أضعف الدولة."
+  ],
+  [
+    "أين بدأت الحركة العباسيّة التي أسقطت الحكم الأمويّ في المشرق؟",
+    "خراسان",
+    "دمشق",
+    "القسطنطينيّة",
+    "الأندلس",
+    "بدأت في خراسان، ثم انتصر العبّاسيّون في معركة الزاب الكبير."
+  ],
+  [
+    "مَن كان آخر خليفةٍ أمويٍّ في المشرق؟",
+    "مروان بن محمد",
+    "الوليد بن عبد الملك",
+    "عبد الملك بن مروان",
+    "عمر بن عبد العزيز",
+    "كان مروان بن محمد الخليفة الأمويّ الأخير في المشرق."
+  ],
+  [
+    "في أيّ سنتين هجريّتين قامت الدولة الأمويّة ثم سقط حكمها في المشرق؟",
+    "41 هـ ثم 132 هـ",
+    "132 هـ ثم 41 هـ",
+    "23 هـ ثم 41 هـ",
+    "61 هـ ثم 132 هـ",
+    "قامت سنة 41 هـ، وانتقلت السلطة إلى العباسيّين سنة 132 هـ، أي 750 م."
+  ]
+];
+const e=id=>document.getElementById(id);let order=[],i=0,score=0,done=false;
+const put=(n,s)=>{n.replaceChildren();const re=/\d+(?:[,.]\d+)*(?:\s+(?:ق\.م|هـ|م)(?=[\s،.؛؟!)]|$))?/g;let at=0;for(const m of s.matchAll(re)){n.append(s.slice(at,m.index));const u=document.createElement('bdi');u.className='num';u.dir=/[\u0600-\u06ff]/.test(m[0])?'rtl':'ltr';u.textContent=m[0];n.append(u);at=m.index+m[0].length}n.append(s.slice(at))};
+const shuffle=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function start(){order=shuffle(bank);i=0;score=0;e('start').hidden=true;e('end').hidden=true;e('quiz').hidden=false;draw()}
+function draw(){done=false;const [q,...choices]=order[i];put(e('count'),`السؤال ${i+1} من ${order.length}`);e('progress').value=i;put(e('prompt'),q);e('notice').hidden=true;e('notice').textContent='';e('options').replaceChildren();e('next').hidden=true;for(const [s,k] of shuffle(choices.slice(0,4).map((s,k)=>[s,k]).filter(([s])=>s))){const b=document.createElement('button');b.type='button';put(b,s);b.dataset.key=k;b.onclick=()=>answer(k,choices[4]);e('options').append(b)}e('prompt').focus()}
+function answer(k,why){if(done)return;done=true;if(k===0)score++;for(const b of e('options').children){b.disabled=true;if(+b.dataset.key===0){b.dataset.answer='yes';b.append(' ✓')}else if(+b.dataset.key===k){b.dataset.answer='no';b.append(' ×')}}const n=e('notice');n.dataset.kind=k===0?'ok':'bad';n.hidden=false;put(n,(k===0?'صحيح. ':'ليست الإجابة الصحيحة. ')+why);e('progress').value=i+1;e('next').hidden=false;e('next').textContent=i===order.length-1?'اعرض النتيجة':'السؤال التالي';e('feedback').scrollIntoView({block:'center',behavior:'instant'})}
+e('begin').onclick=e('retry').onclick=start;e('next').onclick=()=>{if(!done)return;if(++i<order.length)return draw();e('quiz').hidden=true;e('end').hidden=false;put(e('points'),`الإجابات الصحيحة: ${score} من ${order.length}`);put(e('mistakes'),`الأخطاء: ${order.length-score} من ${order.length}`);e('summary').focus()};
+</script></body></html>
