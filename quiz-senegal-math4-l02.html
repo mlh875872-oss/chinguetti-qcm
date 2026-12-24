@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="اختبار تفاعلي من 20 سؤالًا عن طريقة المقصّ لتحليل العبارة التربيعية الثلاثية. الصف الرابع الإعدادي، برنامج السنغال."><title>طريقة المقصّ لتحليل العبارة التربيعية الثلاثية | أكاديمية لكويسي</title>
+<style>
+:root{color-scheme:dark;--base:#0b1424;--panel:#15233a;--border:#415470;--text:#f8fafc;--muted:#c1cde3;--mint:#80f1d4;--gold:#ffe19a;--bad:#ffcfcb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#162e46,var(--base) 70%);color:var(--text);font:500 20px/1.65 system-ui,Arial,sans-serif;min-height:100vh}main{width:min(720px,100%);margin:auto;padding:16px 13px 30px}header{padding:0 6px 14px}.brand{color:var(--mint);font-size:17px;font-weight:750}h1{font-size:clamp(25px,6.3vw,37px);line-height:1.42;margin:4px 0;color:var(--gold)}.level{margin:0;color:var(--muted);font-size:16px}article{background:var(--panel);border:1px solid var(--border);border-radius:21px;padding:16px;box-shadow:0 14px 35px #040b1580}h2{font-size:clamp(23px,5.8vw,30px);margin:10px 0 4px;line-height:1.45}.fr{font-size:16px;line-height:1.5;display:block;direction:ltr;text-align:left;color:var(--muted);margin:4px 0 8px}.expr{display:block;text-align:center;direction:rtl;unicode-bidi:isolate;font:bold clamp(21px,5.2vw,29px)/1.45 system-ui,Arial,sans-serif;margin:11px 0;color:var(--mint);white-space:nowrap}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--muted)}progress{height:9px;width:47%;accent-color:var(--mint)}.opts{display:grid;gap:9px;margin-top:11px}button{background:#20334e;color:var(--text);font:inherit;text-align:start;border:1px solid #506781;border-radius:13px;min-height:54px;padding:8px 13px;cursor:pointer;width:100%;line-height:1.45}button:hover:not(:disabled){background:#2c4765}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{cursor:default}button .fr{margin:4px 0 0;font-size:15px}button .expr{margin:1px 0;color:inherit}button.ok{background:#165046;border-color:#80f1d4}button.bad{background:#593131;border-color:#ffcfcb}#feedback:not(:empty){margin:12px 0 3px;padding:9px 12px;border-radius:9px;background:#0e1b2d;font-size:18px}#feedback strong{color:var(--mint)}#feedback strong.bad{color:var(--bad)}.next{background:var(--mint);color:#112333;font-weight:800;text-align:center;border:0;margin-top:12px}.next:hover:not(:disabled){background:#aff9e7}#errors{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}.score{font-size:clamp(24px,6.6vw,32px);font-weight:bold;color:var(--gold);margin:7px 0}small{display:block;margin:13px 0 0;text-align:center;color:var(--muted);font-size:15px}[hidden]{display:none!important}@media(max-width:350px){article{padding:12px}main{padding-inline:9px}.expr{font-size:19px}}
+</style></head>
+<body><main><header><div class="brand">أكاديمية لكويسي · اختبر نفسك</div><h1>طريقة المقصّ لتحليل العبارة التربيعية الثلاثية</h1><p class="level">الدرس 2 · الرابع الإعدادي · برنامج السنغال</p></header>
+<article id="quiz" aria-label="الاختبار"><div class="top"><span id="position"></span><progress id="bar" max="20" value="0" aria-label="التقدّم"></progress></div><h2 id="question" tabindex="-1"></h2><span class="fr" lang="fr" id="french"></span><span class="expr" id="formula" dir="rtl"></span><div id="opts" class="opts" role="group" aria-label="الأجوبة"></div><div id="feedback" role="status" aria-live="polite"></div><button class="next" id="next" hidden>السؤال التالي</button></article>
+<article id="result" hidden><h2 tabindex="-1" id="done">انتهى الاختبار</h2><p class="score">عدد الأخطاء: <bdi id="errors" dir="ltr"></bdi></p><p id="advice"></p><button class="next" id="restart">أعد المحاولة بترتيب جديد</button></article><small>20 سؤالًا · تصحيح فوري بعد كل إجابة</small></main>
+<script>
+const qs = [
+ [
+  "ما معامل الحد التربيعي؟",
+  "Quel est le coefficient du terme de degré 2 ?",
+  "2س² + 5س + 3",
+  [
+   "2",
+   "5",
+   "3"
+  ],
+  "معامل الحد التربيعي هو العدد الذي يضرب مربع المتغيّر."
+ ],
+ [
+  "أي عاملين حاصل ضربهما هو الحد التربيعي؟",
+  "Quels facteurs donnent le terme de degré 2 ?",
+  "6م² − 5م − 6",
+  [
+   "3م × 2م",
+   "3م × 2",
+   "6م × 6م"
+  ],
+  "ثلاثة ميم في اثنين ميم يساوي ستة ميم تربيع."
+ ],
+ [
+  "ماذا نجمع لإيجاد الحد الأوسط؟",
+  "Que faut-il additionner pour retrouver le terme du milieu ?",
+  "",
+  [
+   [
+    "الضربين المتقاطعين",
+    "Les deux produits en croix"
+   ],
+   [
+    "الضربين العموديين",
+    "Les deux produits verticaux"
+   ],
+   [
+    "الحد الأول والحد الثابت",
+    "Le premier terme et le terme constant"
+   ]
+  ],
+  "الضربان العموديان يعطيان الحدّين الأوّل والأخير. نجمع ناتجي الضربين المتقاطعين للحدّ الأوسط."
+ ],
+ [
+  "ما الحد الأوسط بعد النشر؟",
+  "Quel est le terme du milieu après développement ?",
+  "(2س + 3)(س + 1)",
+  [
+   "5س",
+   "6س",
+   "3س"
+  ],
+  "مجموع الضربين المتقاطعين هو اثنان سين زائد ثلاثة سين."
+ ],
+ [
+  "ما الحد الثابت بعد النشر؟",
+  "Quel est le terme constant après développement ?",
+  "(3ص − 2)(ص − 3)",
+  [
+   "6",
+   "−6",
+   "−5"
+  ],
+  "حاصل ضرب سالب اثنين وسالب ثلاثة هو موجب ستة."
+ ],
+ [
+  "ما مجموع الضربين المتقاطعين؟",
+  "Quelle est la somme des deux produits en croix ?",
+  "(2س + 1)(س + 3)",
+  [
+   "7س",
+   "5س",
+   "6س"
+  ],
+  "اثنان سين في ثلاثة يعطي ستة سين، وواحد في سين يعطي سين."
+ ],
+ [
+  "ما إشارة العددين الثابتين في القوسين؟",
+  "Quels sont les signes des deux constantes dans les facteurs ?",
+  "5ع² + 8ع − 4",
+  [
+   [
+    "مختلفتان",
+    "Opposés"
+   ],
+   [
+    "موجبتان",
+    "Tous les deux positifs"
+   ],
+   [
+    "سالبتان",
+    "Tous les deux négatifs"
+   ]
+  ],
+  "الحد الثابت سالب، لذلك يكون أحد العددين موجبًا والآخر سالبًا."
+ ],
+ [
+  "ما الحد الأوسط بعد النشر؟",
+  "Quel est le terme du milieu après développement ?",
+  "(3م + 2)(2م − 3)",
+  [
+   "−5م",
+   "5م",
+   "−13م"
+  ],
+  "سالب تسعة ميم زائد أربعة ميم يساوي سالب خمسة ميم."
+ ],
+ [
+  "أي تحليل صحيح؟",
+  "Quelle factorisation est correcte ?",
+  "2س² + 5س + 3",
+  [
+   "( 2س + 3 ) × ( س + 1 )",
+   "( 2س + 1 ) × ( س + 3 )",
+   "( 2س − 3 ) × ( س − 1 )"
+  ],
+  "الضربان المتقاطعان هما اثنان سين وثلاثة سين، ومجموعهما خمسة سين."
+ ],
+ [
+  "أي تحليل صحيح؟",
+  "Quelle factorisation est correcte ?",
+  "3ص² − 11ص + 6",
+  [
+   "( 3ص − 2 ) × ( ص − 3 )",
+   "( 3ص − 3 ) × ( ص − 2 )",
+   "( 3ص + 2 ) × ( ص + 3 )"
+  ],
+  "حاصل ضرب الثابتين ستة، ومجموع الضربين المتقاطعين سالب أحد عشر صاد."
+ ],
+ [
+  "أي تحليل صحيح؟",
+  "Quelle factorisation est correcte ?",
+  "5ع² + 8ع − 4",
+  [
+   "( 5ع − 2 ) × ( ع + 2 )",
+   "( 5ع + 2 ) × ( ع − 2 )",
+   "( 5ع + 2 ) × ( ع + 2 )"
+  ],
+  "الضربان المتقاطعان هما عشرة عين وسالب اثنين عين."
+ ],
+ [
+  "أي تحليل صحيح؟",
+  "Quelle factorisation est correcte ?",
+  "6م² − 5م − 6",
+  [
+   "( 3م + 2 ) × ( 2م − 3 )",
+   "( 3م − 3 ) × ( 2م + 2 )",
+   "( 3م − 2 ) × ( 2م + 3 )"
+  ],
+  "نأخذ ثلاثة ميم مع اثنين، واثنين ميم مع سالب ثلاثة."
+ ],
+ [
+  "كيف تكتب التحليل على صورة مربع؟",
+  "Comment écrire la factorisation sous forme de carré ?",
+  "4ك² + 12ك + 9",
+  [
+   "(2ك + 3)²",
+   "(2ك − 3)²",
+   "(4ك + 3)²"
+  ],
+  "القوس اثنان كاف زائد ثلاثة يتكرّر مرتين، فنكتب مربعه."
+ ],
+ [
+  "أي تحليل صحيح؟",
+  "Quelle factorisation est correcte ?",
+  "7ن² + 20ن − 3",
+  [
+   "( 7ن − 1 ) × ( ن + 3 )",
+   "( 7ن + 3 ) × ( ن − 1 )",
+   "( 7ن + 1 ) × ( ن − 3 )"
+  ],
+  "واحد وعشرون نون ناقص نون يعطينا عشرين نون."
+ ],
+ [
+  "ما حاصل ضرب الحدّين المتقاطعين كلٌّ على حدة؟",
+  "Quels sont les deux produits en croix, pris séparément ?",
+  "(2س − 3)(س + 5)",
+  [
+   "10س ؛ −3س",
+   "2س² ؛ −15",
+   "−10س ؛ 3س"
+  ],
+  "اثنان سين في خمسة يعطي عشرة سين، وسالب ثلاثة في سين يعطي سالب ثلاثة سين."
+ ],
+ [
+  "هذه مساحة مثلث، وارتفاعه سين زائد خمسة. ما طول القاعدة؟",
+  "Voici l’aire d’un triangle de hauteur « sin plus 5 ». Quelle est sa base ?",
+  "½ × (2س − 3) × (س + 5)",
+  [
+   "2س − 3",
+   "س + 5",
+   "2س + 3"
+  ],
+  "هذه مساحة المثلث وارتفاعه سين زائد خمسة؛ الباقي بعد حذف عامل الارتفاع وعامل النصف هو القاعدة."
+ ],
+ [
+  "لماذا يمكن القسمة على الارتفاع؟",
+  "Pourquoi peut-on diviser par la hauteur ?",
+  "",
+  [
+   [
+    "لأن الارتفاع طول موجب",
+    "Parce que la hauteur est une longueur strictement positive"
+   ],
+   [
+    "لأن الارتفاع يساوي صفرًا",
+    "Parce que la hauteur vaut zéro"
+   ],
+   [
+    "لأن المساحة تساوي الارتفاع دائمًا",
+    "Parce que l’aire est toujours égale à la hauteur"
+   ]
+  ],
+  "الارتفاع الموجب لا يساوي صفرًا، لذلك تجوز القسمة عليه."
+ ],
+ [
+  "أي تحليل صحيح؟",
+  "Quelle factorisation est correcte ?",
+  "3س² + 14س + 8",
+  [
+   "( 3س + 2 ) × ( س + 4 )",
+   "( 3س + 4 ) × ( س + 2 )",
+   "( 3س + 1 ) × ( س + 8 )"
+  ],
+  "اثنا عشر سين زائد اثنين سين يساوي أربعة عشر سين، وحاصل ضرب الثابتين ثمانية."
+ ],
+ [
+  "أي تحليل صحيح؟",
+  "Quelle factorisation est correcte ?",
+  "2ص² + 7ص + 6",
+  [
+   "( 2ص + 3 ) × ( ص + 2 )",
+   "( 2ص + 2 ) × ( ص + 3 )",
+   "( 2ص + 1 ) × ( ص + 6 )"
+  ],
+  "أربعة صاد زائد ثلاثة صاد يساوي سبعة صاد، وحاصل ضرب ثلاثة واثنين ستة."
+ ],
+ [
+  "أي تحليل صحيح؟",
+  "Quelle factorisation est correcte ?",
+  "6ع² + 7ع − 3",
+  [
+   "( 3ع − 1 ) × ( 2ع + 3 )",
+   "( 3ع + 3 ) × ( 2ع − 1 )",
+   "( 3ع + 1 ) × ( 2ع − 3 )"
+  ],
+  "تسعة عين ناقص اثنين عين يساوي سبعة عين، وحاصل ضرب سالب واحد وثلاثة سالب ثلاثة."
+ ]
+];
+const $=id=>document.getElementById(id);const shuffle=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let order=[], optCache=new Map(), pos=0, mistakes=0, locked=false;
+function noRepeat(items,old){const a=shuffle(items);if(old&&a.every((v,i)=>v===old[i]))a.push(a.shift());return a}
+function begin(first=false){order=noRepeat(qs,order);pos=0;mistakes=0;$('result').hidden=true;$('quiz').hidden=false;render(first)}
+const toDigits=s=>s;
+function showMath(el,text){
+  el.replaceChildren(); el.dir='rtl';
+  // Operators and factors are in textbook reading order. Isolate each number so ٢١ is never ١٢.
+  const nodes=text.replace(/\)\(/g,') × (').replace(/\( | \)/g,m=>m.trim()).split(/([0-9]+|²)/);
+  for(const a of nodes){
+    if(a==='²'){const sup=document.createElement('sup');sup.textContent='2';el.append(sup)}
+    else if(/^[0-9]+$/.test(a)){const num=document.createElement('bdi');num.dir='ltr';num.textContent=toDigits(a);el.append(num)}
+    else el.append(document.createTextNode(a));
+  }
+  el.style.unicodeBidi='isolate-override';
+}
+function render(first){locked=false;const q=order[pos];$('position').textContent=`السؤال ${toDigits(String(pos+1))} من ${toDigits(String(qs.length))}`;$('bar').value=pos;$('question').textContent=q[0];$('french').textContent=q[1];showMath($('formula'),q[2]);$('formula').hidden=!q[2];$('feedback').replaceChildren();$('next').hidden=true;$('opts').replaceChildren();
+const indices=noRepeat([0,1,2],optCache.get(q));optCache.set(q,indices);
+for(const i of indices){const b=document.createElement('button');const o=q[3][i];b.dataset.choice=i;if(Array.isArray(o)){const a=document.createElement('span');a.textContent=o[0];const f=document.createElement('span');f.lang='fr';f.className='fr';f.textContent=o[1];b.append(a,f)}else{const s=document.createElement('span');s.className='expr';showMath(s,o);b.append(s)}b.onclick=()=>answer(q,i,b);$('opts').append(b)}if(!first)$('question').focus()}
+function answer(q,i,b){if(locked)return;locked=true;for(const button of $('opts').children){button.disabled=true;if(button.dataset.choice==='0'){button.className='ok';button.setAttribute('aria-label',button.textContent+'، الإجابة الصحيحة')}}if(i!==0){mistakes++;b.className='bad'}const s=document.createElement('strong');s.className=i===0?'':'bad';s.textContent=i===0?'صحيح! ':'ليست هذه الإجابة الصحيحة. ';$('feedback').append(s,document.createTextNode(q[4]));$('bar').value=pos+1;$('next').textContent=pos===qs.length-1?'اعرض النتيجة':'السؤال التالي';$('next').hidden=false;$('next').focus()}
+$('next').onclick=()=>{if(!locked)return;if(++pos<qs.length){render(false);return}$('quiz').hidden=true;$('result').hidden=false;$('errors').textContent=toDigits(`${mistakes} / ${qs.length}`);$('advice').textContent=mistakes===0?'أحسنت! تحقّقت من الحدَّين الأوّل والثابت ومن مجموع الضربين المتقاطعين.':'راجع المنتجات العمودية ومجموع الضربين المتقاطعين، ثم أعد المحاولة.';$('done').focus()};$('restart').onclick=()=>begin();begin(true);
+</script></body></html>
