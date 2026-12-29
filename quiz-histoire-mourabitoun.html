@@ -1,65 +1,105 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>تعلّم واختبر: دولة المرابطين | أكاديمية لكويسي</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="theme-color" content="#155643"><title>تعلّم واختبر: دولة المرابطين | أكاديمية لكويسي</title>
 <style>
-:root{--ink:#193229;--dim:#47564e;--green:#155643;--body:#f5efdf;--card:#fffdf8;--line:#d6d4c6;--ok:#e0f1e4;--bad:#feeae6;--gold:#a96a13}*{box-sizing:border-box}body{margin:0;background:var(--body);font:clamp(18px,2.4vw,22px)/1.65 system-ui,Arial,sans-serif;color:var(--ink);margin-inline:auto}header{background:var(--green);color:white;padding:1.05rem 1rem;border-bottom:4px solid #e3ba6f}header>div,main{max-width:720px;margin:auto}header p{margin:0;font-size:.82rem;color:#f3e3c4}h1{margin:.2rem 0 .1rem;font-size:1.55rem;line-height:1.35}main{padding:.75rem .7rem 2rem}section{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:clamp(.8rem,5vw,1.4rem)}h2{font-size:1.25rem;line-height:1.45;margin:.65rem 0 1rem}h3{font-size:1.1rem;line-height:1.4;margin:.4rem 0 .5rem}p{margin:.45rem 0 .8rem}button{display:block;width:100%;margin:.5rem 0;border-radius:10px;border:1px solid var(--line);font:inherit;font-size:1rem;padding:.6rem .8rem;min-height:48px;color:inherit;background:white;cursor:pointer;text-align:start}h2:focus{outline:none}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button[disabled]{opacity:1;cursor:default}button[data-answer="yes"]{background:var(--ok);border:2px solid #427657}button[data-answer="no"]{background:var(--bad);border:2px solid #a03932}.primary{background:var(--green);color:white;text-align:center;font-weight:700;border:0}.count{font-size:.86rem;color:var(--dim);font-weight:700;margin:0}.notice{border-radius:9px;padding:.65rem;margin:.75rem 0;border-inline-start:4px solid var(--green);background:#eff4ea}.notice[data-kind="bad"]{border-color:#a03932;background:var(--bad)}progress{width:100%;height:.55rem;color:var(--green);accent-color:var(--green)}a{color:var(--green)}footer{max-width:720px;padding:0 .7rem 1rem;margin:auto;font-size:.82rem;color:var(--dim)}[hidden]{display:none!important}.points{font-size:1.3rem}.sub{color:var(--dim)}
-details.card{border:1px solid var(--line);border-radius:12px;background:#fffefb;margin:.55rem 0;overflow:hidden}
-details.card>summary{cursor:pointer;padding:.7rem .8rem;font-weight:700;font-size:1.05rem;line-height:1.4;background:#eff4ea;border-inline-start:5px solid var(--green);list-style:none}
+:root{--ink:#193229;--dim:#47564e;--green:#155643;--body:#f5efdf;--card:#fffdf8;--line:#d6d4c6;--ok:#e0f1e4;--bad:#feeae6;--gold:#a96a13}
+*{box-sizing:border-box}
+html{font-size:22px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--body);font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:1.05rem;line-height:1.62;color:var(--ink);overflow-x:hidden}
+header{background:var(--green);color:#fff;padding:14px 14px 16px;border-bottom:5px solid #e3ba6f}
+header p{margin:0;font-size:.86rem;line-height:1.4;color:#f3e3c4}
+h1{margin:.2rem 0 .15rem;font-size:1.58rem;line-height:1.3}
+main{padding:12px 12px 28px;max-width:920px;margin:0 auto}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px}
+h2{font-size:1.62rem;line-height:1.4;margin:.4rem 0 .9rem;text-wrap:pretty}
+h3{font-size:1.3rem;line-height:1.4;margin:.4rem 0 .5rem}
+p{margin:.5rem 0 .9rem}
+button{display:block;width:100%;margin:.6rem 0;border-radius:16px;border:1px solid var(--line);font:inherit;font-size:1.32rem;line-height:1.36;padding:14px 13px;min-height:78px;color:inherit;background:#fff;cursor:pointer;text-align:start}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+h2:focus{outline:none}
+button[disabled]{opacity:1;cursor:default}
+button[data-answer="yes"]{background:var(--ok);border:3px solid #427657}
+button[data-answer="no"]{background:var(--bad);border:3px solid #a03932}
+.primary{background:var(--green);color:#fff;text-align:center;font-weight:700;border:0}
+.count{font-size:1.12rem;line-height:1.35;color:var(--dim);font-weight:700;margin:.2rem 0}
+.notice{border-radius:14px;padding:12px;margin:13px 0 10px;font-size:1.2rem;line-height:1.5;border-inline-start:6px solid var(--green);background:#eff4ea}
+.notice[data-kind="bad"]{border-color:#a03932;background:var(--bad)}
+progress{width:100%;height:12px;color:var(--green);accent-color:var(--green);display:block;margin:8px 0 12px}
+a{color:var(--green)}
+footer{max-width:920px;padding:0 14px 20px;margin:0 auto;font-size:.9rem;line-height:1.45;color:var(--dim)}
+[hidden]{display:none!important}
+.points{font-size:1.42rem;font-weight:750;line-height:1.4;padding:14px 13px;background:var(--ok);border:2px solid #79a188;border-radius:16px}
+.sub{color:var(--dim)}
+details.card{border:1px solid var(--line);border-radius:16px;background:#fffefb;margin:.7rem 0;overflow:hidden}
+details.card>summary{cursor:pointer;padding:15px 14px;font-weight:700;font-size:1.22rem;line-height:1.4;background:#eff4ea;border-inline-start:7px solid var(--green);list-style:none}
 details.card>summary::-webkit-details-marker{display:none}
-details.card>summary::after{content:"+";float:left;font-weight:800;color:var(--green)}
+details.card>summary::after{content:"+";float:left;font-weight:800;color:var(--green);font-size:1.5rem;line-height:1}
 details.card[open]>summary::after{content:"–"}
-details.card .body{padding:.6rem .8rem .8rem}
+details.card .body{padding:12px 14px 16px}
 details.card ul{margin:.3rem 0 .5rem;padding-inline-start:1.15rem}
-details.card li{margin:.3rem 0}
-.fig{margin:.6rem 0 .2rem;background:#f8f4e9;border:1px dashed #c9c3ae;border-radius:12px;padding:.4rem}
+details.card li{font-size:1.14rem;line-height:1.58;margin:.6rem 0}
+.fig{margin:.8rem 0 .2rem;background:#f8f4e9;border:1px dashed #c9c3ae;border-radius:16px;padding:8px}
 .fig svg{display:block;width:100%;height:auto}
-.fig figcaption{font-size:.82rem;color:var(--dim);margin-top:.25rem;line-height:1.4}
-.why{margin:-.2rem 0 .55rem;padding:.6rem .7rem;border-radius:10px;background:#eff4ea;border:1px solid #9dbfa8;font-size:.97rem;line-height:1.55}
+.fig figcaption{font-size:.95rem;line-height:1.45;color:var(--dim);margin-top:.4rem}
+.why{margin:.1rem 0 .9rem;padding:12px 13px;border-radius:14px;background:#eff4ea;border:2px solid #9dbfa8;font-size:1.1rem;line-height:1.55}
 .why b{color:var(--green)}
-.tag{display:inline-block;background:#efe3c4;color:#5b4310;border-radius:999px;padding:.1rem .55rem;font-size:.78rem;font-weight:700;margin-inline-end:.35rem}
-#options{display:grid;gap:10px}
-@media(max-width:820px),(pointer:coarse) and (max-height:820px){
- html{font-size:20px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
- header{padding:9px 12px 11px}header>div,main,footer{max-width:none}
- header p{font-size:clamp(17px,4.7vw,21px);line-height:1.32}
- h1{font-size:clamp(28px,8vw,40px);line-height:1.26;margin:.25rem 0}
- main{padding:8px 8px 16px;width:100%}
- section{padding:12px;border-radius:18px;width:100%}
- h2{font-size:35px;line-height:1.45;margin:10px 0 14px;text-wrap:pretty}
- h3{font-size:30px;line-height:1.4}
- button{font-size:30px;line-height:1.35;min-height:76px;padding:12px 13px;border-radius:16px;margin:0}
- #options{gap:10px} .primary{margin-top:12px}
- .count{font-size:25px;line-height:1.35;margin:1px 0}
- progress{height:12px;display:block;margin:7px 0 10px}
- .notice{font-size:27px;line-height:1.5;padding:12px;margin:13px 0 10px}
- #start p,#end p,#learn>p{font-size:25px;line-height:1.5}
- .points{font-weight:750;font-size:31px;line-height:1.4;padding:14px 12px;background:var(--ok);border:1px solid #79a188;border-radius:14px}
- footer{font-size:18px;line-height:1.45;padding:0 12px 14px}
- details.card>summary{font-size:28px;line-height:1.4;padding:14px 13px}
- details.card .body{padding:10px 13px 14px}
- details.card ul{padding-inline-start:1.2rem}
- details.card li{font-size:26px;line-height:1.5;margin:8px 0}
- .why{font-size:26px;line-height:1.5;padding:12px;border-radius:14px}
- .fig figcaption{font-size:19px;line-height:1.45}
- .tag{font-size:20px;padding:2px 12px}
-}
+.tag{display:inline-block;background:#efe3c4;color:#5b4310;border-radius:999px;padding:.15rem .7rem;font-size:.9rem;font-weight:700;margin-inline-end:.35rem}
+#options{display:grid;gap:12px}
 .num{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:650}
 </style></head>
 <body>
+<script>
+/* If the browser lays the page out on a wide viewport (desktop mode / zoomed-out),
+   bring the phone layout back: the real screen is much narrower than innerWidth. */
+(function(){
+  try{
+    var q=/[?&]fit=([\d.]+)/.exec(location.search);
+    if(q){document.documentElement.style.zoom=q[1];return}
+    var fit=function(){
+      var d=Math.min(screen.width||0,screen.height||0);
+      var v=Math.min(window.innerWidth||0,window.innerHeight||0);
+      if(!d||!v)return;
+      var z=v/d;
+      if(z>1.25){document.documentElement.style.zoom=Math.min(z,3.2)}
+      else{document.documentElement.style.zoom=''}
+    };
+    fit();
+    window.addEventListener('resize',fit,{passive:true});
+    window.addEventListener('orientationchange',fit,{passive:true});
+  }catch(e){}
+})();
+</script>
 <header><div><p>أكاديمية لكويسي | التاريخ الإسلامي — السنة الأولى الإعدادية (برنامج موريتانيا)</p><h1>دولة المرابطين</h1><p>تعلّم ثم اختبر — صفحة 4 من الكتاب</p></div></header>
 <main>
 
 <section id="learn">
 <h2>تعلّم أولًا: خلاصة الدرس</h2>
-<p>افتح كل بطاقة واقرأ الخلاصة، ثم اختبر نفسك في 20 سؤالًا. كل ما هنا مأخوذ من صفحة الدرس نفسها.</p>
+<p>افتح كل بطاقة واقرأ الخلاصة، ثم اختبر نفسك في <b class="num" dir="ltr">30</b> سؤالًا. كل ما هنا مأخوذ من صفحة الدرس نفسها.</p>
 
 <details class="card"><summary>1. التأسيس وظروف قيامها</summary><div class="body">
 <ul>
 <li><b>اتحاد قبائل الصنهاجة:</b> أقامت قبائل الصنهاجة مملكة <b>أُوغُسْت</b> (أوداغست) وازدهرت خلال <b>القرن الثامن الميلادي</b>.</li>
-<li>ثم سقطت تحت ضربات <b>تحالف غانة والزنتيين</b>، فتفرقت الصنهاجة في الصحراء.</li>
-<li>وفي <b>الثلث الأول من القرن 11م</b> اتخذ الصنهاجة إمارة لهم، لكن أميرهم استُشهد في بعض غزواته.</li>
+<li>ثم سقطت تحت ضربات <b>تحالف غانة والزناتيين</b>، فتفرّقت الصنهاجة في الصحراء.</li>
+<li>وفي <b>الثلث الأول من القرن 11م</b> اتخذ الصنهاجة على إمارة <b>أبي عبد الله محمد تيفاوت</b>، لكنه استُشهد في بعض غزواته.</li>
 <li>فاتفقوا على إمارة صهره <b>يحيى ابن إبراهيم الكدالي</b> سنة <b>429هـ</b>.</li>
 </ul>
+<figure class="fig">
+<svg viewBox="0 0 340 250" width="340" height="250" role="img" aria-label="فريز زمني: القرن الثامن الميلادي مملكة أُوغُسْت، ثم الثلث الأول من القرن 11م إمارة الصنهاجة، ثم سنة 429هـ إمارة يحيى ابن إبراهيم الكدالي">
+<line x1="300" y1="26" x2="300" y2="222" stroke="#9dbfa8" stroke-width="5" stroke-linecap="round"/>
+<g font-family="system-ui,Arial" fill="#193229" text-anchor="middle">
+<circle cx="300" cy="42" r="10" fill="#a96a13"/>
+<text x="165" y="38" font-size="19" font-weight="700" fill="#155643">القرن الثامن الميلادي</text>
+<text x="165" y="63" font-size="18">مملكة أُوغُسْت وازدهارها</text>
+<circle cx="300" cy="122" r="10" fill="#155643"/>
+<text x="165" y="118" font-size="19" font-weight="700" fill="#155643">الثلث الأول من القرن 11م</text>
+<text x="165" y="143" font-size="18">إمارة الصنهاجة، واستشهاد أميرهم</text>
+<circle cx="300" cy="202" r="10" fill="#155643"/>
+<text x="165" y="198" font-size="19" font-weight="700" fill="#155643">سنة 429هـ</text>
+<text x="165" y="223" font-size="18">إمارة يحيى ابن إبراهيم الكدالي</text>
+</g>
+</svg>
+<figcaption>التواريخ الثلاثة التي ذكرها الدرس، بالترتيب.</figcaption>
+</figure>
 </div></details>
 
 <details class="card"><summary>2. رحلة يحيى ابن إبراهيم إلى الحج</summary><div class="body">
@@ -69,17 +109,30 @@ details.card li{margin:.3rem 0}
 <li>فأرسله أبو عمران الفاسي إلى <b>السوس</b> حيث تلميذه <b>وجاج ابن زلو</b>، فأوفد ابن زلو مع <b>عبد الله ابن ياسين</b>.</li>
 </ul>
 <figure class="fig">
-<svg viewBox="0 0 420 120" role="img" aria-label="سلسلة الدعوة: يحيى ابن إبراهيم ثم أبو عمران الفاسي ثم وجاج ابن زلو ثم عبد الله ابن ياسين">
-<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#155643"/></marker></defs>
+<svg viewBox="0 0 340 330" width="340" height="330" role="img" aria-label="سلسلة الدعوة: يحيى ابن إبراهيم، ثم أبو عمران الفاسي في القيروان، ثم وجاج ابن زلو في السوس، ثم عبد الله ابن ياسين إلى الصحراء">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#155643"/></marker></defs>
 <g font-family="system-ui,Arial" text-anchor="middle">
-<g><rect x="290" y="34" width="120" height="52" rx="10" fill="#e0f1e4" stroke="#427657" stroke-width="2"/><text x="350" y="57" font-size="14" fill="#193229">يحيى ابن</text><text x="350" y="74" font-size="14" fill="#193229">إبراهيم</text></g>
-<g><rect x="152" y="34" width="118" height="52" rx="10" fill="#fffdf8" stroke="#155643" stroke-width="2"/><text x="211" y="57" font-size="13" fill="#193229">أبو عمران</text><text x="211" y="74" font-size="13" fill="#193229">الفاسي (القيروان)</text></g>
-<g><rect x="20" y="34" width="112" height="52" rx="10" fill="#fffdf8" stroke="#155643" stroke-width="2"/><text x="76" y="57" font-size="13" fill="#193229">وجاج ابن زلو</text><text x="76" y="74" font-size="13" fill="#193229">(السوس)</text></g>
-<path d="M286,60 L276,60" stroke="#155643" stroke-width="2.5" marker-end="url(#ar)" stroke-dasharray="6 5"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.6s" repeatCount="indefinite"/></path>
-<path d="M148,60 L138,60" stroke="#155643" stroke-width="2.5" marker-end="url(#ar)" stroke-dasharray="6 5"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.6s" repeatCount="indefinite"/></path>
-<text x="211" y="20" font-size="13" fill="#47564e">رحلة الحج: يطلب العلم والدعوة</text>
-<text x="211" y="106" font-size="13" fill="#155643" font-weight="700">ثم أوفد وجاج ابن زلو معه عبد الله ابن ياسين ← إلى الصحراء</text>
-</g></svg>
+<rect x="20" y="10" width="300" height="56" rx="14" fill="#e0f1e4" stroke="#427657" stroke-width="3"/>
+<text x="170" y="36" font-size="20" font-weight="700" fill="#193229">يحيى ابن إبراهيم</text>
+<text x="170" y="58" font-size="16" fill="#47564e">رحلة الحج: يطلب العلم والدعوة</text>
+
+<rect x="20" y="90" width="300" height="52" rx="14" fill="#fffdf8" stroke="#155643" stroke-width="3"/>
+<text x="170" y="113" font-size="20" fill="#193229">أبو عمران الفاسي</text>
+<text x="170" y="133" font-size="16" fill="#47564e">في القيروان</text>
+
+<rect x="20" y="166" width="300" height="52" rx="14" fill="#fffdf8" stroke="#155643" stroke-width="3"/>
+<text x="170" y="189" font-size="20" fill="#193229">وجاج ابن زلو</text>
+<text x="170" y="209" font-size="16" fill="#47564e">في السوس</text>
+
+<rect x="20" y="242" width="300" height="56" rx="14" fill="#e0f1e4" stroke="#427657" stroke-width="3"/>
+<text x="170" y="268" font-size="20" font-weight="700" fill="#193229">عبد الله ابن ياسين</text>
+<text x="170" y="289" font-size="16" fill="#47564e">إلى الصحراء</text>
+
+<path d="M170,70 L170,86" stroke="#155643" stroke-width="4" marker-end="url(#ar)"/>
+<path d="M170,146 L170,162" stroke="#155643" stroke-width="4" marker-end="url(#ar)"/>
+<path d="M170,222 L170,238" stroke="#155643" stroke-width="4" marker-end="url(#ar)"/>
+</g>
+</svg>
 <figcaption>سلسلة الدعوة كما وردت في الدرس: من يحيى ابن إبراهيم إلى عبد الله ابن ياسين.</figcaption>
 </figure>
 </div></details>
@@ -92,29 +145,28 @@ details.card li{margin:.3rem 0}
 <li><b>اختلف المؤرخون في مكان الرباط:</b> يرى البعض أنه في <b>مصب نهر السنغال قرب مدينة إنذر</b>، ويرى البعض أنه في <b>مدينة بدور السنغالية</b>، بينما يرى الآخرون أنه في <b>ساحل المحيط بين انواكشوط وانواذيبو</b>.</li>
 </ul>
 <figure class="fig">
-<svg viewBox="0 0 220 180" role="img" aria-label="خريطة تخطيطية مبسطة لمواضع مذكورة في الدرس: الأندلس والمغرب وفاس ومراكش والسوس والصحراء وأُوغُسْت ونهر السنغال والقيروان">
-<rect x="0" y="0" width="220" height="180" fill="#dbe9f0"/>
-<text x="44" y="66" font-size="7.5" fill="#3b6b83" font-family="system-ui,Arial" text-anchor="middle">المحيط</text>
-<text x="44" y="76" font-size="7.5" fill="#3b6b83" font-family="system-ui,Arial" text-anchor="middle">الأطلسي</text>
-<path d="M128,10 L180,8 L197,26 L190,40 L162,46 L136,38 Z" fill="#efe4cf" stroke="#b9a98a" stroke-width="1.4"/>
-<text x="162" y="26" font-size="9" fill="#193229" font-family="system-ui,Arial" text-anchor="middle">الأندلس</text>
-<path d="M110,50 L220,44 L220,180 L85,180 C80,160 80,130 84,110 C88,85 96,60 110,50 Z" fill="#efe4cf" stroke="#b9a98a" stroke-width="1.4"/>
-<g font-family="system-ui,Arial" font-size="8" fill="#193229">
-<circle cx="150" cy="62" r="2.2" fill="#155643"/><text x="150" y="57" text-anchor="middle">فاس</text>
-<circle cx="128" cy="80" r="2.2" fill="#155643"/><text x="128" y="75" text-anchor="middle">مراكش</text>
-<circle cx="110" cy="96" r="2.2" fill="#155643"/><text x="106" y="92" text-anchor="middle">السوس</text>
-<circle cx="198" cy="62" r="2.2" fill="#a96a13"/><text x="197" y="57" text-anchor="middle">القيروان</text>
-<text x="150" y="112" text-anchor="middle" fill="#7a6a4a" font-size="9">الصحراء</text>
-<circle cx="126" cy="132" r="2.2" fill="#155643"/><text x="126" y="128" text-anchor="middle">أُوغُسْت</text>
-<circle cx="94" cy="118" r="2" fill="#3b6b83"/><text x="93" y="114" text-anchor="middle">انواذيبو</text>
-<circle cx="92" cy="138" r="2" fill="#3b6b83"/><text x="91" y="134" text-anchor="middle">انواكشوط</text>
+<svg viewBox="0 0 340 345" width="340" height="345" role="img" aria-label="خريطة تخطيطية مبسطة: الأندلس وفاس ومراكش والسوس والقيروان وأُوغُسْت وانواذيبو وانواكشوط ونهر السنغال، مع سهمين لاتجاه توسع المرابطين">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a03932"/></marker></defs>
+<rect x="0" y="0" width="340" height="345" fill="#dbe9f0"/>
+<text x="44" y="150" font-size="15" fill="#3b6b83" font-family="system-ui,Arial" text-anchor="middle">المحيط</text>
+<text x="44" y="170" font-size="15" fill="#3b6b83" font-family="system-ui,Arial" text-anchor="middle">الأطلسي</text>
+<path d="M196,8 L320,6 L334,32 L298,56 L230,50 Z" fill="#efe4cf" stroke="#b9a98a" stroke-width="2"/>
+<text x="264" y="36" font-size="18" fill="#193229" font-family="system-ui,Arial" text-anchor="middle">الأندلس</text>
+<path d="M104,60 L340,52 L340,345 L92,345 C86,310 86,262 92,226 C98,170 100,94 104,60 Z" fill="#efe4cf" stroke="#b9a98a" stroke-width="2"/>
+<g font-family="system-ui,Arial" font-size="17" fill="#193229" text-anchor="middle">
+<circle cx="286" cy="96" r="4" fill="#155643"/><text x="286" y="86">فاس</text>
+<circle cx="302" cy="150" r="4" fill="#a96a13"/><text x="302" y="140" fill="#8a5a10">القيروان</text>
+<circle cx="232" cy="128" r="4" fill="#155643"/><text x="232" y="118">مراكش</text>
+<circle cx="186" cy="172" r="4" fill="#155643"/><text x="186" y="162">السوس</text>
+<circle cx="232" cy="228" r="4" fill="#155643"/><text x="232" y="218">أُوغُسْت</text>
+<text x="170" y="280" fill="#7a6a4a">الصحراء</text>
+<circle cx="120" cy="212" r="4" fill="#3b6b83"/><text x="126" y="202" fill="#2c5871">انواذيبو</text>
+<circle cx="114" cy="252" r="4" fill="#3b6b83"/><text x="120" y="242" fill="#2c5871">انواكشوط</text>
 </g>
-<path d="M88,158 C110,162 140,164 168,162" fill="none" stroke="#3b6b83" stroke-width="1.8"/>
-<text x="140" y="172" font-size="8" fill="#3b6b83" font-family="system-ui,Arial" text-anchor="middle">نهر السنغال</text>
-<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a03932"/></marker></defs>
-<path d="M134,124 L142,96" stroke="#a03932" stroke-width="1.6" fill="none" marker-end="url(#ar2)" stroke-dasharray="5 4"><animate attributeName="stroke-dashoffset" from="18" to="0" dur="2s" repeatCount="indefinite"/></path>
-<path d="M146,74 L154,52" stroke="#a03932" stroke-width="1.6" fill="none" marker-end="url(#ar2)" stroke-dasharray="5 4"><animate attributeName="stroke-dashoffset" from="18" to="0" dur="2s" repeatCount="indefinite"/></path>
-<text x="176" y="146" font-size="8" fill="#47564e" font-family="system-ui,Arial" text-anchor="middle">المغرب الأقصى</text>
+<path d="M96,304 C150,318 212,320 270,312" fill="none" stroke="#3b6b83" stroke-width="4"/>
+<text x="196" y="338" font-size="15" fill="#2c5871" font-family="system-ui,Arial" text-anchor="middle">نهر السنغال</text>
+<path d="M234,212 L242,166" stroke="#a03932" stroke-width="3.4" fill="none" marker-end="url(#ar2)" stroke-dasharray="7 5"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="2s" repeatCount="indefinite"/></path>
+<path d="M248,112 L266,66" stroke="#a03932" stroke-width="3.4" fill="none" marker-end="url(#ar2)" stroke-dasharray="7 5"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="2s" repeatCount="indefinite"/></path>
 </svg>
 <figcaption>خريطة تخطيطية مبسّطة لبعض المواضع المذكورة في الدرس (المواضع تقريبية، والسهمان يبيّنان اتجاه توسّع المرابطين).</figcaption>
 </figure>
@@ -143,10 +195,10 @@ details.card li{margin:.3rem 0}
 </ul>
 </div></details>
 
-<button id="begin" class="primary">ابدأ الاختبار (20 سؤالًا)</button>
+<button id="begin" class="primary">ابدأ الاختبار (30 سؤالًا)</button>
 </section>
 
-<section id="quiz" hidden><p class="count" id="count"></p><progress id="progress" max="20" value="0" aria-label="التقدّم في الاختبار"></progress><h2 id="prompt" tabindex="-1"></h2><div id="options"></div><div id="feedback"><p id="notice" class="notice" role="status" hidden></p><button id="next" class="primary" hidden></button></div></section>
+<section id="quiz" hidden><p class="count" id="count"></p><progress id="progress" max="30" value="0" aria-label="التقدّم في الاختبار"></progress><h2 id="prompt" tabindex="-1"></h2><div id="options"></div><div id="feedback"><p id="notice" class="notice" role="status" hidden></p><button id="next" class="primary" hidden></button></div></section>
 
 <section id="end" hidden><h2 id="summary" tabindex="-1">النتيجة</h2><p id="points" class="points"></p><p id="mistakes"></p><button class="primary" id="retry">أعد الاختبار بترتيب جديد</button><button id="backlearn">عد إلى خلاصة الدرس</button></section>
 
@@ -162,21 +214,36 @@ const bank=[
 ["أين أقامت قبائل الصنهاجة مملكتها التي ازدهرت خلال القرن الثامن الميلادي؟",
 "في أُوغُسْت","في مراكش","في فاس","في القيروان",
 "أقامت قبائل الصنهاجة مملكة أُوغُسْت (أوداغست)، وازدهرت خلال القرن الثامن الميلادي. أما مراكش وفاس فبناهما يوسف ابن تاشفين بعد قرون، والقيروان مدينة التقى فيها يحيى ابن إبراهيم بأبي عمران الفاسي."],
+["أي القبائل أقامت مملكة أُوغُسْت؟",
+"قبائل الصنهاجة","قبائل الزناتيين","قبائل غانة","أمراء الطوائف",
+"تقول الصفحة: «أقامت قبائل الصنهاجة مملكة أُوغُسْت وازدهرت خلال القرن الثامن الميلادي». والزناتيون إنما جاءوا لاحقًا في تحالف مع غانة ضدّ هذه المملكة، وأمراء الطوائف ذُكروا في شأن الأندلس."],
 ["خلال أي قرن ميلادي ازدهرت مملكة أُوغُسْت؟",
 "القرن الثامن الميلادي","القرن 11م","القرن العاشر الميلادي","القرن الخامس الميلادي",
 "تذكر الصفحة أن مملكة أُوغُسْت ازدهرت خلال القرن الثامن الميلادي؛ أما القرن 11م فهو زمن قيام إمارة الصنهاجة وحركة المرابطين."],
 ["ما الذي أدّى إلى سقوط مملكة أُوغُسْت وتفرّق الصنهاجة في الصحراء؟",
-"ضربات تحالف غانة والزنتيين","معركة الزلاقة","ظهور حركة الموحدين","غزوات يوسف ابن تاشفين",
-"سقطت مملكة أُوغُسْت تحت ضربات تحالف غانة والزنتيين، ثم تفرّقت الصنهاجة في الصحراء. أما الزلاقة والموحدون فيأتيان في آخر الدرس."],
+"ضربات تحالف غانة والزناتيين","معركة الزلاقة","ظهور حركة الموحدين","غزوات يوسف ابن تاشفين",
+"سقطت مملكة أُوغُسْت تحت ضربات تحالف غانة والزناتيين، ثم تفرّقت الصنهاجة في الصحراء. أما الزلاقة والموحدون فيأتيان في آخر الدرس."],
+["ماذا حدث للصنهاجة بعد سقوط مملكة أُوغُسْت؟",
+"تفرّقت في الصحراء","اجتمعت في مراكش","انتقلت إلى الأندلس","بنَت مدينة فاس",
+"تقول الصفحة: «ثم سقطت تحت ضربات تحالف غانة والزناتيين، ثم تفرّقت الصنهاجة في الصحراء». ومراكش وفاس والأندلس تأتي في الدرس بعد ذلك بزمن."],
+["من كان أمير الصنهاجة الذي استُشهد في بعض غزواته، فاتفقوا بعدها على إمارة يحيى ابن إبراهيم؟",
+"أبو عبد الله محمد تيفاوت","أبو بكر ابن عمر","عبد الله ابن ياسين","وجاج ابن زلو",
+"في الثلث الأول من القرن 11م اتخذ الصنهاجة على إمارة أبي عبد الله محمد تيفاوت، لكنه استُشهد في بعض غزواته، فاتفقوا على إمارة صهره يحيى ابن إبراهيم الكدالي سنة 429هـ. وأبو بكر ابن عمر من خلفاء الدولة، وابن ياسين وابن زلو من أهل الدعوة."],
 ["على إمارة مَن اتفق الصنهاجة سنة 429هـ؟",
 "يحيى ابن إبراهيم الكدالي","عبد الله ابن ياسين","أبو عمران الفاسي","يوسف ابن تاشفين",
-"في الثلث الأول من القرن 11م اتخذ الصنهاجة إمارة، وبعد أن استُشهد أميرهم في بعض غزواته اتفقوا على إمارة صهره يحيى ابن إبراهيم الكدالي سنة 429هـ."],
+"بعد استشهاد أميرهم في بعض غزواته اتفق الصنهاجة على إمارة صهره يحيى ابن إبراهيم الكدالي سنة 429هـ."],
 ["لماذا توجّه يحيى ابن إبراهيم إلى مكة المكرمة؟",
-"لأداء فريضة الحج","للتجارة في القيروان","لطلب العلم في السوس","لقتال الزنتيين",
+"لأداء فريضة الحج","للتجارة في القيروان","لطلب العلم في السوس","لقتال الزناتيين",
 "توجّه يحيى ابن إبراهيم إلى مكة المكرمة لأداء فريضة الحج، ووكّل ابنه إبراهيم على الإمارة في غيابه."],
+["من وكّل إليه يحيى ابن إبراهيم الإمارة حين توجّه إلى الحج؟",
+"ابنه إبراهيم","صهره تيفاوت","تلميذه وجاج ابن زلو","أخوه أبو بكر",
+"تقول الصفحة: «وكّل يحيى ابن إبراهيم إلى ابنه إبراهيم الإمارة، وتوجّه إلى مكة المكرمة لأداء فريضة الحج». وتيفاوت هو الأمير الذي استُشهد قبله، ووجاج ابن زلو في السوس."],
 ["بمن التقى يحيى ابن إبراهيم في القيروان في عودته من الحج؟",
 "بالفقيه المالكي أبي عمران الفاسي","بوجاج ابن زلو","بعبد الله ابن ياسين","بيوسف ابن تاشفين",
 "في عودته مرّ بالقيروان والتقى بالفقيه المالكي أبي عمران الفاسي، وشرح له أحوال الصحراء واحتياج أهلها إلى الدعوة وتعليم دينهم."],
+["ماذا شرح يحيى ابن إبراهيم لأبي عمران الفاسي في القيروان؟",
+"أحوال الصحراء واحتياج أهلها إلى الدعوة وتعليم دينهم","خطة فتح الأندلس","أحوال التجارة في غانة","تاريخ مملكة أُوغُسْت",
+"شرح له أحوال الصحراء واحتياج أهلها إلى الدعوة وتعليم دينهم، فأرسله أبو عمران الفاسي إلى السوس حيث تلميذه وجاج ابن زلو."],
 ["إلى مَن أرسل أبو عمران الفاسي يحيى ابن إبراهيم؟",
 "إلى تلميذه وجاج ابن زلو في السوس","إلى ابنه إبراهيم في الصحراء","إلى يوسف ابن تاشفين في مراكش","إلى أمراء الطوائف في الأندلس",
 "أرسله أبو عمران الفاسي إلى السوس حيث تلميذه وجاج ابن زلو، فأوفد ابن زلو مع عبد الله ابن ياسين إلى الصحراء."],
@@ -187,11 +254,17 @@ const bank=[
 "ألّف قلوبهم، وسوّى الناس، وطبّق الشريعة الإسلامية، ووضع حدًّا لظلمهم","بنى مدينة مراكش وجعلها مركزًا له","قاد معركة الزلاقة في الأندلس","وحّد شمال إفريقيا مع الأندلس",
 "لما وصل عبد الله ابن ياسين استطاع أن يؤلّف قلوبهم، وسوّى الناس، وطبّق الشريعة الإسلامية، ووضع حدًّا لظلمهم."],
 ["ما سبب إقامة الرباط كما يذكره الدرس؟",
-"ثورة الناس على عبد الله ابن ياسين وهدم بيته","الحاجة إلى حصن ضد تحالف غانة والزنتيين","طلب أمراء الطوائف في الأندلس","بناء مدينة مراكش",
+"ثورة الناس على عبد الله ابن ياسين وهدم بيته","الحاجة إلى حصن ضد تحالف غانة والزناتيين","طلب أمراء الطوائف في الأندلس","بناء مدينة مراكش",
 "أدّى وضعُه حدًّا لظلمهم إلى ثورة الناس عليه وهدم بيته، وهذا هو سبب إقامة الرباط الذي بفضله شملت غزواتهم الصحراء وتوسّعت الفتوحات إلى المغرب الأقصى والأندلس."],
 ["بمَ اختلف المؤرخون في شأن الرباط؟",
 "في مكانه","في تاريخ بنائه","في اسم بانيه","في عدد بناياته",
 "اختلف المؤرخون في مكان الرباط: يرى البعض أنه في مصب نهر السنغال قرب مدينة إنذر، ويرى البعض أنه في مدينة بدور السنغالية، بينما يرى الآخرون أنه في ساحل المحيط بين انواكشوط وانواذيبو."],
+["أيّ العبارات التالية من آراء المؤرخين في مكان الرباط كما وردت في الدرس؟",
+"في مصب نهر السنغال قرب مدينة إنذر","في مدينة مراكش عند جبلها","على ساحل البحر المتوسط قرب فاس","في القيروان عند جامعها",
+"آراء المؤرخين في الدرس ثلاثة: مصب نهر السنغال قرب مدينة إنذر، أو مدينة بدور السنغالية، أو ساحل المحيط بين انواكشوط وانواذيبو. ولا يذكر الدرس مراكش ولا فاس ولا القيروان في مكان الرباط."],
+["بفضل إقامة الرباط، إلى أين توسّعت الفتوحات؟",
+"إلى المغرب الأقصى والأندلس","إلى القيروان ومكة المكرمة","إلى غانة وبلاد الزناتيين","إلى مصر والشام",
+"تقول الصفحة إن هذا هو سبب إقامة الرباط «الذي بفضله شملت غزواتهم الصحراء وتوسّعت الفتوحات إلى المغرب الأقصى والأندلس»."],
 ["ما المنطقة التي وحّدتها دولة المرابطين وربطتها بالصحراء؟",
 "شمال إفريقيا","الأندلس","غرب إفريقيا","الجزيرة العربية",
 "وحّدت دولة المرابطين شمال إفريقيا وربطت بين الصحراء والمغرب، ففتح يوسف ابن تاشفين مدينة فاس ومناطق المغرب ونشر فيها الإسلام."],
@@ -201,9 +274,15 @@ const bank=[
 ["كيف ساهم المرابطون في نشر الإسلام في غرب إفريقيا؟",
 "عبر التجارة والدعوة السلمية، مع حماية الطرق التجارية","عبر الفتوحات العسكرية في المدن الكبرى","عبر بناء الرباط في القيروان","عبر ضمّ الأندلس إلى دولتهم",
 "ساهم المرابطون في نشر الإسلام في مناطق واسعة من غرب إفريقيا عبر التجارة والدعوة السلمية، وساهموا في حماية الطرق التجارية التي تربط شمال إفريقيا بغربها."],
+["ما الذي حرص المرابطون على حمايته في غرب إفريقيا؟",
+"الطرق التجارية التي تربط شمال إفريقيا بغربها","مدينة مراكش وضواحيها","الرباط الذي بنوه في السوس","ثغور الأندلس الشمالية",
+"ساهم المرابطون في نشر الإسلام في غرب إفريقيا عبر التجارة والدعوة السلمية، وساهموا في حماية الطرق التجارية التي تربط شمال إفريقيا بغربها."],
 ["في أي معركة قطع يوسف ابن تاشفين المدّ المسيحي في الأندلس، وبمن استنجد قبلها؟",
 "معركة الزلاقة — استنجد به أمراء طوائف المسلمين في الأندلس","معركة أُوغُسْت — استنجد به أهل السوس","معركة القيروان — استنجد به أبو عمران الفاسي","معركة السوس — استنجدت به قبائل الصنهاجة",
 "قطع يوسف ابن تاشفين المدّ المسيحي في الأندلس في معركة الزلاقة، بعدما استنجد به أمراء طوائف المسلمين فيها، ثم ضمّ المرابطون الأندلس إلى دولتهم لتوحيد الصف الإسلامي."],
+["لماذا ضمّ المرابطون الأندلس إلى دولتهم؟",
+"لتوحيد الصف الإسلامي في مواجهة الخطر المسيحي","لحماية الطرق التجارية مع غرب إفريقيا","لنشر المذهب المالكي في القيروان","لتكون مراكش مركزًا لهم",
+"بعد معركة الزلاقة، ومع مرور الوقت، ضمّ المرابطون الأندلس إلى دولتهم لتوحيد الصف الإسلامي في مواجهة الخطر المسيحي."],
 ["من هو أول خلفاء المرابطين في القائمة التي ذكرها الدرس؟",
 "أبو بكر ابن عمر","يوسف ابن تاشفين","علي ابن يوسف","إسحاق ابن علي",
 "ترتيب الخلفاء في الدرس: أبو بكر ابن عمر، ثم يوسف ابن تاشفين، ثم علي ابن يوسف."],
@@ -216,8 +295,11 @@ const bank=[
 ["ما السبب الذي يذكره الدرس لضعف الدولة بعد موت ابن تاشفين؟",
 "الاعتماد المفرط على الفقهاء","نشوب ثورات كثيرة في المغرب والأندلس","اهتمام الحكام بالترفيه في المدن الكبرى","ظهور حركة الموحدين",
 "بعد موت ابن تاشفين ضعفت الدولة بسبب الاعتماد المفرط على الفقهاء؛ أما الثورات والترفيه وظهور الموحدين فأسباب أخرى للسقوط ذكرها الدرس."],
+["أيّ مظهر من مظاهر اهتمام الحكام يذكره الدرس سببًا للسقوط؟",
+"الترفيه في المدن الكبرى مثل مراكش","بناء الرباط في الصحراء","حماية الطرق التجارية","فتح مدينة فاس",
+"من أسباب السقوط والانهيار: اهتمام الحكام على الترفيه في المدن الكبرى مثل مراكش. أما الرباط وحماية الطرق وفتح فاس فمن أعمال قيام الدولة وازدهارها."],
 ["ما الحركة التي دعت إلى إصلاح ديني شامل؟",
-"حركة الموحدين","حركة المرابطين","حركة الصنهاجة","حركة الزنتيين",
+"حركة الموحدين","حركة المرابطين","حركة الصنهاجة","حركة الزناتيين",
 "من أسباب السقوط والانهيار: ظهور حركة الموحدين التي دعت إلى إصلاح ديني شامل، مع نشوب ثورات كثيرة في المغرب والأندلس."]
 ];
 const e=id=>document.getElementById(id);let order=[],i=0,score=0,done=false;
