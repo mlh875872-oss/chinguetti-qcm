@@ -251,12 +251,23 @@ const LB=(function(){
    c.fillStyle='rgba(255,70,70,0.10)';c.fillRect(X0,Y0,X1-X0,Y1-Y0);
   }
  }
+ function start(marks){
+  s=1;tx=0;ty=0;apply();
+  const baseW=cv.clientWidth||area.clientWidth,baseH=cv.clientHeight||(baseW*cv.height/Math.max(1,cv.width));
+  const R=area.getBoundingClientRect();
+  let ns=Math.min(3.2,Math.max(1.4,(R.height*0.5)/Math.max(1,baseH)));
+  if(marks&&marks.length){const r=marks[0];s=ns;
+   const cx=((r[0]+r[2])/2/100)*baseW,cy=((r[1]+r[3])/2/100)*baseH;
+   tx=s*(baseW/2-cx);ty=s*(baseH/2-cy)}
+  else{s=ns;tx=0;ty=0}
+  clamp();apply();
+ }
  function open(url,D,marks,pg){
   lab.textContent='المصدر: الكتاب، ص '+pg;
   root.hidden=false;document.body.style.overflow='hidden';
   s=1;tx=0;ty=0;apply();
   const img=cache[url]||(cache[url]=new Image());
-  const go=()=>{paint(img,marks);s=1;tx=0;ty=0;clamp();apply()};
+  const go=()=>{paint(img,marks);start(marks)};
   if(img.dataset.ready){go();return}
   img.onload=()=>{img.dataset.ready='1';go()};
   img.onerror=()=>{lab.textContent='تعذر تحميل صورة المصدر'};
