@@ -57,6 +57,23 @@ details.card li{font-size:1.03rem;line-height:1.5;margin:.45rem 0}
 #lb .lbarea{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none}
 #lb canvas{display:block;width:100%;height:auto;transform-origin:50% 50%;will-change:transform}
 #lb .lbhint{padding:6px 10px 8px;background:#0b0d0c;color:#aebbb3;font-size:.78rem;line-height:1.35;text-align:center}
+
+#tabs{position:sticky;top:0;z-index:40;display:flex;gap:8px;padding:8px 10px;background:var(--body);border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+#tabs button{flex:1;min-height:52px;border-radius:12px;border:2px solid var(--green);background:#fff;color:var(--green);font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer}
+#tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+#tabsnote{margin:6px 2px 0;font-size:.8rem;color:var(--dim);text-align:center}
+#cards .fccard{display:block;width:100%;margin:12px 0 0;padding:16px;background:var(--card);border:2px solid var(--line);border-radius:16px;text-align:right;cursor:pointer;min-height:220px}
+#cards .fcface{display:none}
+#cards .fccard:not(.back) .fcfront{display:block}
+#cards .fccard.back .fcback{display:block}
+#cards .fctag{display:inline-block;font-size:.8rem;font-weight:800;color:var(--green);background:var(--ok);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+#cards .fcq{display:block;font-size:1.26rem;font-weight:800;line-height:1.5}
+#cards .fca{display:block;font-size:1.18rem;font-weight:800;line-height:1.5;color:var(--green)}
+#cards .fcwhy{display:block;margin-top:10px;font-size:.95rem;line-height:1.55;color:var(--dim)}
+#cards .fchint{display:block;margin-top:16px;font-size:.84rem;color:#7a8a81}
+#cards .fcnav{display:flex;gap:8px;margin-top:10px}
+#cards .fcnav button{flex:1;min-height:50px;border-radius:12px;border:2px solid var(--green);background:#fff;color:var(--green);font:inherit;font-size:1rem;font-weight:800;cursor:pointer}
+#cards .fcnav button:disabled{opacity:.4}
 </style></head>
 <body>
 <script>
@@ -80,7 +97,7 @@ details.card li{font-size:1.03rem;line-height:1.5;margin:.45rem 0}
   }catch(e){}
 })();
 </script>
-<header><div><p>أكاديمية لكويسي | التاريخ الإسلامي — السنة الأولى الإعدادية (برنامج موريتانيا)</p><h1>الإمبراطورية العثمانية</h1><p>تعلّم ثم اختبر — صفحتا 5 و6 من الكتاب</p></div></header>
+<header><div><p>أكاديمية لكويسي | التاريخ الإسلامي — السنة الأولى الإعدادية (برنامج موريتانيا)</p><h1>الإمبراطورية العثمانية</h1><p>تعلّم ثم اختبر — صفحتا 5 و6 من الكتاب</p></div></header><div id="tabs" role="tablist" aria-label="التبديل بين الاختبار والبطاقات"><button id="tabquiz" type="button" role="tab" aria-selected="true" class="on">الاختبار</button><button id="tabcards" type="button" role="tab" aria-selected="false">البطاقات</button></div><p id="tabsnote">يمكنك التبديل في أي وقت: تقدّمك في الاختبار محفوظ.</p>
 <main>
 
 <section id="learn">
@@ -191,7 +208,7 @@ details.card li{font-size:1.03rem;line-height:1.5;margin:.45rem 0}
 
 <section id="end" hidden><h2 id="summary" tabindex="-1">النتيجة</h2><p id="points" class="points"></p><p id="mistakes"></p><button class="primary" id="retry">أعد الاختبار بترتيب جديد</button><button id="backlearn">عد إلى خلاصة الدرس</button></section>
 
-</main>
+<section id="cards" hidden><p class="count" id="ccount"></p><div class="fccard" id="fccard" role="button" tabindex="0" aria-label="بطاقة المراجعة: المس البطاقة لعرض الجواب"><span class="fcface fcfront"><span class="fctag">السؤال</span><span class="fcq" id="fcq"></span><span class="fchint">المس البطاقة لرؤية الجواب</span></span><span class="fcface fcback"><span class="fctag">الجواب</span><span class="fca" id="fca"></span><span class="fcwhy" id="fcwhy"></span><span class="fchint">المس البطاقة للعودة إلى السؤال</span></span></div><div class="fcnav"><button type="button" id="fcprev">السابق</button><button type="button" id="fcflip">اقلب</button><button type="button" id="fcnext">التالي</button></div></section></main>
 <footer>المصدر: كتاب التاريخ الإسلامي (المواد الاجتماعية)، السنة الأولى الإعدادية — المحور الأول: التاريخ الإسلامي، درس «الإمبراطورية العثمانية»، ص <bdi class="num" dir="ltr">5–6</bdi>. الأسئلة كلها مستندة إلى نصّ هاتين الصفحتين وحدهما.</footer>
 <script>
 /* visit counter: no cookies, no personal data, fails silently */
@@ -292,5 +309,29 @@ const LB=(function(){
  area.addEventListener('pointerup',up);area.addEventListener('pointercancel',up);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!root.hidden)close()});
  return {open:open,close:close};
+})();
+
+(function(){
+ const g=id=>document.getElementById(id);
+ const card=g('fccard'),q=g('fcq'),a=g('fca'),why=g('fcwhy'),cnt=g('ccount'),
+       prev=g('fcprev'),next=g('fcnext'),flipb=g('fcflip');
+ let i=0;
+ function render(){const c=bank[i];put(q,c[0]);put(a,c[1]);put(why,c[5]);
+  card.classList.remove('back');cnt.textContent='البطاقة '+(i+1)+' من '+bank.length;
+  prev.disabled=(i===0);next.disabled=(i===bank.length-1);}
+ function flip(){card.classList.toggle('back')}
+ card.onclick=flip;
+ card.onkeydown=ev=>{if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();flip()}};
+ flipb.onclick=flip;
+ prev.onclick=()=>{if(i>0){i--;render()}};
+ next.onclick=()=>{if(i<bank.length-1){i++;render()}};
+ const tabq=g('tabquiz'),tabc=g('tabcards');
+ let cur='learn';
+ function paint(t){const cards=(t==='cards');tabq.classList.toggle('on',!cards);tabc.classList.toggle('on',cards);
+  tabq.setAttribute('aria-selected',String(!cards));tabc.setAttribute('aria-selected',String(cards))}
+ function toCards(){cur=['learn','quiz','end'].find(x=>!g(x).hidden)||'learn';
+  g(cur).hidden=true;g('cards').hidden=false;render();paint('cards');window.scrollTo(0,0)}
+ function toQuiz(){g('cards').hidden=true;g(cur).hidden=false;paint('quiz');window.scrollTo(0,0)}
+ tabq.onclick=toQuiz;tabc.onclick=toCards;paint('quiz');
 })();
 </script></body></html>
